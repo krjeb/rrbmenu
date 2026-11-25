@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Generated content (built from Sanity at build time)
+app/public/content/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.vercel/
+
+# Sanity
+studio/.sanity/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.log

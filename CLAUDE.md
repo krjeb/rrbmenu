@@ -1,0 +1,29 @@
+# RRB Multilingual Menu (MLM)
+
+Offline-capable landscape PWA for Rice Republic Bali's counter tablet: language picker (S1), filterable dish cards, full-screen dish popup, sold-out cards and an idle reset. Content comes from Sanity and is baked into each build; only the sold-out list is fetched at runtime.
+
+- Requirements: `docs/SPEC.md`. **Where Figma mockups differ from the spec, follow the spec.**
+- Build plan and milestones: `docs/plans/BUILD-PLAN.md`
+- Design reference PNGs: `docs/design/`
+
+## Commands (run from the repo root)
+- `npm run dev`: app dev server (http://localhost:5173)
+- `npm run build`: type-check and build the app
+- `npm run lint`: oxlint
+- `npm test`: Vitest
+
+## Stack
+- `app/`: Vite + React + TypeScript (npm workspace `@rrb/app`)
+- Planned: `studio/` (Sanity Studio), `scripts/` (content build, import, DeepL)
+- Hosting: Vercel Hobby (`rrb-menu.vercel.app`). All services must stay on free plans.
+
+## Rules
+- Keep business logic (ordering, popup navigation, idle timer, translation resolution, sync) in pure, unit-tested modules, separate from React components.
+- Never change what's on screen while a customer is browsing: queue availability and app updates, then apply them on S1.
+- No fallback language: a released language with missing text must fail the build.
+- English dish names are canonical. Non-English cards show the translated name large with the English name small at the bottom-left; the popup shows English above the translation.
+- Never put invented dish descriptions in launch content. Mark sample or reused content with `isSample`.
+- Never commit secrets (`.env*`, Sanity tokens, DeepL key). Keep the DeepL key out of chat.
+- Translatable interface text lives in `app/src/i18n/<lang>.json`; never hard-code UI strings in components. Exception: "Rate us 5 stars on Google Reviews" stays English.
+- Design is fixed at 1366×1024 in Figma but must also fit 16:10 (about 1280×800 CSS px, Galaxy Tab S7 FE).
+- Figma MCP is on a Starter plan with a low call limit: work from `docs/design/` PNGs and ask the user for exports before calling Figma.
