@@ -1,0 +1,47 @@
+.s1 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Logo and first button row positions match the 1366×1024 frame. */
+  padding-top: 232px;
+}
+
+.s1__updated {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+
+/* The logo file has transparent padding; at 328 px its artwork spans 585–783 × 312–465. */
+.s1__logo {
+  width: 328px;
+  height: 328px;
+}
+
+.s1__languages {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 60px;
+  /* Four buttons per row, as designed for 8 languages. */
+  max-width: calc(4 * 200px + 3 * 60px);
+  margin-top: 17px;
+}
+
+.s1__language {
+  width: 200px;
+  height: 60px;
+  background: var(--orange-2);
+  color: var(--white);
+  border: var(--border);
+  box-shadow: var(--hard-shadow);
+}
+
+.s1__language.is-pressed {
+  background: var(--yellow);
+  color: var(--black);
+  border-radius: 30px;
+}

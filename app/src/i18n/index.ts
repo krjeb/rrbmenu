@@ -1,0 +1,27 @@
+import type { LangCode } from '../config/languages'
+import en from './en.json'
+import id from './id.json'
+
+export type UiKey = keyof typeof en
+type UiStrings = Partial<Record<UiKey, string>>
+
+/** Manual interface translations. Unreleased languages are added with their release (V2–V5). */
+export const UI_STRINGS: Partial<Record<LangCode, UiStrings>> = { en, id }
+
+/** English-only text, by design: shown on S1 before a language is chosen, or kept in English everywhere. */
+export const FIXED_EN = {
+  googleReviews: 'Rate us 5 stars on Google Reviews',
+} as const
+
+/** Marks missing text on screen during development. The content build (M4) fails instead. */
+export const missing = (lang: LangCode, key: string) => `⟦${lang}: ${key}⟧`
+
+export function t(lang: LangCode, key: UiKey): string {
+  return UI_STRINGS[lang]?.[key] ?? missing(lang, key)
+}
+
+/** Interface keys a language lacks, for the release check. */
+export function missingUiKeys(lang: LangCode): UiKey[] {
+  const strings = UI_STRINGS[lang] ?? {}
+  return (Object.keys(en) as UiKey[]).filter((k) => !strings[k]?.trim())
+}

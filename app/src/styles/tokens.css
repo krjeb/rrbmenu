@@ -1,0 +1,136 @@
+/*
+ * Design tokens. All sizes are in design pixels of the 1366×1024 Figma frame;
+ * the app root is zoomed to fit the screen (see useDesignScale).
+ * Letter spacing values from the design are in em.
+ */
+:root {
+  --orange: #fe6305;
+  --orange-2: #ff6827;
+  --yellow: #ffed05;
+  --black: #000;
+  --white: #fff;
+  --red: #ff0000;
+  --grey: #999;
+
+  --border: 2px solid var(--black);
+  --hard-shadow: 4px 4px 0 var(--black);
+  --dim-popup: rgb(0 0 0 / 80%);
+  --dim-sidebar: rgb(0 0 0 / 40%);
+  --dim-idle: rgb(0 0 0 / 20%);
+  --dim-sold-out: rgb(0 0 0 / 40%);
+}
+
+/* Latin and Cyrillic: Inter (EN, ID, RU, FR, ES) */
+:root,
+:lang(en),
+:lang(id),
+:lang(ru),
+:lang(fr),
+:lang(es) {
+  --font: 'Inter', system-ui, sans-serif;
+  --h2: 600 84px/1 var(--font);
+  --h2-ls: -0.04em;
+  --h3: 700 42px/1 var(--font);
+  --h3-ls: 0;
+  --h4: 500 36px/1 var(--font);
+  --h4-ls: -0.04em;
+  --h5: 500 32px/1 var(--font);
+  --h5-ls: 0;
+  --subtitle: 600 24px/1 var(--font);
+  --subtitle-ls: 0;
+  --bd-md: 500 24px/1.35 var(--font);
+  --bd-md-ls: 0;
+  --bd-sm: 500 16px/1.35 var(--font);
+  --bd-sm-ls: 0;
+  --cp-md: 600 14px/1 var(--font);
+  --cp-md-ls: 0;
+  --cp-sm: 600 14px/1.35 var(--font);
+  --cp-sm-ls: 0.06em;
+}
+
+/* Simplified Chinese: Noto Sans SC (font files added with V3) */
+:lang(zh) {
+  --font: 'Noto Sans SC', 'Inter', sans-serif;
+  --h2: 700 84px/1.15 var(--font);
+  --h2-ls: -0.06em;
+  --h3: 700 42px/1 var(--font);
+  --h3-ls: -0.04em;
+  --h4: 500 36px/1 var(--font);
+  --h4-ls: -0.04em;
+  --h5: 500 32px/1 var(--font);
+  --h5-ls: 0;
+  --subtitle: 700 24px/1 var(--font);
+  --subtitle-ls: 0;
+  --bd-md: 500 26px/1.35 var(--font);
+  --bd-md-ls: 0;
+  --bd-sm: 500 18px/1.35 var(--font);
+  --bd-sm-ls: -0.02em;
+  --cp-md: 500 16px/1 var(--font);
+  --cp-md-ls: 0;
+  --cp-sm: 500 16px/1.35 var(--font);
+  --cp-sm-ls: 0.06em;
+}
+
+/* Korean: Noto Sans KR (font files added with V4) */
+:lang(ko) {
+  --font: 'Noto Sans KR', 'Inter', sans-serif;
+  --h2: 700 84px/1.15 var(--font);
+  --h2-ls: -0.04em;
+  --h3: 700 42px/1 var(--font);
+  --h3-ls: -0.04em;
+  --h4: 500 36px/1 var(--font);
+  --h4-ls: -0.04em;
+  --h5: 500 32px/1 var(--font);
+  --h5-ls: 0;
+  --subtitle: 700 24px/1 var(--font);
+  --subtitle-ls: 0;
+  --bd-md: 500 26px/1.35 var(--font);
+  --bd-md-ls: 0;
+  --bd-sm: 500 18px/1.35 var(--font);
+  --bd-sm-ls: 0;
+  --cp-md: 500 16px/1 var(--font);
+  --cp-md-ls: 0;
+  --cp-sm: 700 16px/1.35 var(--font);
+  --cp-sm-ls: 0.06em;
+}
+
+/* Japanese: Noto Sans JP (font files added with V5) */
+:lang(ja) {
+  --font: 'Noto Sans JP', 'Inter', sans-serif;
+  --h2: 700 84px/1 var(--font);
+  --h2-ls: -0.04em;
+  --h3: 700 42px/1 var(--font);
+  --h3-ls: -0.04em;
+  --h4: 500 36px/1 var(--font);
+  --h4-ls: -0.04em;
+  --h5: 500 32px/1 var(--font);
+  --h5-ls: 0;
+  --subtitle: 700 24px/1 var(--font);
+  --subtitle-ls: 0;
+  --bd-md: 500 26px/1.35 var(--font);
+  --bd-md-ls: 0;
+  --bd-sm: 500 16px/1.35 var(--font);
+  --bd-sm-ls: 0;
+  --cp-md: 500 16px/1 var(--font);
+  --cp-md-ls: 0;
+  --cp-sm: 700 16px/1.35 var(--font);
+  --cp-sm-ls: 0.06em;
+}
+
+.t-h2 { font: var(--h2); letter-spacing: var(--h2-ls); }
+.t-h3 { font: var(--h3); letter-spacing: var(--h3-ls); }
+.t-h4 { font: var(--h4); letter-spacing: var(--h4-ls); }
+.t-h5 { font: var(--h5); letter-spacing: var(--h5-ls); }
+.t-subtitle { font: var(--subtitle); letter-spacing: var(--subtitle-ls); }
+.t-bd-md { font: var(--bd-md); letter-spacing: var(--bd-md-ls); }
+.t-bd-sm { font: var(--bd-sm); letter-spacing: var(--bd-sm-ls); }
+.t-cp-md { font: var(--cp-md); letter-spacing: var(--cp-md-ls); }
+.t-cp-sm { font: var(--cp-sm); letter-spacing: var(--cp-sm-ls); }
+
+.upper { text-transform: uppercase; }
+
+/* Black outline drawn outside the glyphs (keeps small white text readable on orange). */
+.outline {
+  paint-order: stroke fill;
+  -webkit-text-stroke: var(--stroke, 3px) var(--black);
+}

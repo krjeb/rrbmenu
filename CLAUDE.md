@@ -11,6 +11,10 @@ Offline-capable landscape PWA for Rice Republic Bali's counter tablet: language 
 - `npm run build`: type-check and build the app
 - `npm run lint`: oxlint
 - `npm test`: Vitest
+- `node scripts/prepare-assets.mjs`: copy tag icons and the logo from the client folders next to the repo, and make the git-ignored sample photos in `app/public/fixtures/` (run once per machine)
+
+## Fonts
+Inter (EN, ID, RU, FR, ES), Noto Sans SC (zh), Noto Sans KR (ko), Noto Sans JP (ja), all self-hosted via `@fontsource` so they work offline. The type scale per font lives in `app/src/styles/tokens.css` and switches by the `lang` attribute. Add the Noto packages only when that language is released (they are large).
 
 ## Stack
 - `app/`: Vite + React + TypeScript (npm workspace `@rrb/app`)

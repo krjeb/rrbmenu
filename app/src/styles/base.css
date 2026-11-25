@@ -1,0 +1,67 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--orange);
+}
+
+body {
+  font: var(--bd-md);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  /* Kiosk: no text selection, callouts, pull-to-refresh or double-tap zoom. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+img {
+  display: block;
+  -webkit-user-drag: none;
+}
+
+p,
+h1,
+h2,
+h3,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* Fixed design canvas: width and height in design px, zoomed to the screen. */
+.stage {
+  position: relative;
+  width: calc(100vw / var(--u, 1));
+  height: calc(100dvh / var(--u, 1));
+  zoom: var(--u, 1);
+  overflow: hidden;
+  background: var(--orange);
+}
+
+/* Hard-shadowed box used by buttons and cards. */
+.box {
+  border: var(--border);
+  box-shadow: var(--hard-shadow);
+}

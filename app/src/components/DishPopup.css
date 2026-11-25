@@ -1,0 +1,147 @@
+.popup {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: var(--dim-popup);
+  color: var(--white);
+  touch-action: none;
+}
+
+/* Content uses the 1366×1024 frame positions, centred on wider screens. */
+.popup__frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1366px;
+  margin-left: -683px;
+}
+
+.popup__photo {
+  position: absolute;
+  left: -28px;
+  top: 154px;
+  width: 716px;
+  height: 716px;
+  object-fit: contain;
+}
+
+.popup__header {
+  position: absolute;
+  left: 83px;
+  top: 164px;
+  right: 120px;
+}
+
+.popup__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.popup__english {
+  --stroke: 3px;
+  margin-right: 8px;
+  color: var(--white);
+}
+
+.popup__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px 0 8px;
+  border: var(--border);
+  border-radius: 15px;
+  background: var(--white);
+  color: var(--black);
+}
+
+.popup__chip img {
+  width: 14px;
+  height: 14px;
+}
+
+.popup__name {
+  --stroke: 6px;
+  position: relative;
+  margin-top: 4px;
+  color: var(--orange-2);
+  text-shadow: 4px 4px 0 var(--black);
+}
+
+.popup__text {
+  position: absolute;
+  left: 653px;
+  top: 348px;
+  width: 536px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.popup__addons-heading {
+  margin-top: 20px;
+  color: var(--yellow);
+}
+
+.popup__addons {
+  margin: -8px 0 0;
+  padding-left: 1.2em;
+}
+
+.popup__close {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  color: var(--white);
+}
+
+.popup__close svg {
+  width: 56px;
+  height: 56px;
+}
+
+.popup__nav {
+  position: absolute;
+  right: 65px;
+  bottom: 61px;
+  display: flex;
+  gap: 20px;
+}
+
+.popup__nav button {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--black);
+}
+
+.popup__nav svg {
+  width: 36px;
+  height: 36px;
+}
+
+.popup__counter {
+  position: absolute;
+  right: 65px;
+  bottom: 18px;
+  width: 148px;
+  text-align: center;
+}
+
+.popup__allergen {
+  --stroke: 2.5px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  text-align: center;
+}
