@@ -6,18 +6,17 @@ import { LanguagePicker } from './components/LanguagePicker'
 import { MenuGrid } from './components/MenuGrid'
 import { Sidebar } from './components/Sidebar'
 import { languageConfig, type LangCode } from './config/languages'
-import { sampleMenu, sampleSoldOut } from './fixtures/sampleMenu'
 import { useDesignScale } from './hooks/useDesignScale'
 import { useIdle } from './hooks/useIdle'
+import type { MenuData } from './menu/model'
 import { popupPosition, stepDish } from './menu/navigation'
 import { dishesForFilter, filterCount } from './menu/ordering'
 import type { Filter } from './menu/types'
 
-// M1: sample content. M4 replaces this with menu.json; M5 adds live availability.
-const menu = sampleMenu
-const soldOut = sampleSoldOut
+// M5 replaces this with the live sold-out list.
+const soldOut: ReadonlySet<string> = new Set()
 
-export default function App() {
+export default function App({ menu }: { menu: MenuData }) {
   useDesignScale()
   const [screen, setScreen] = useState<'s1' | 'menu'>('s1')
   const [lang, setLang] = useState<LangCode>('en')
@@ -45,10 +44,10 @@ export default function App() {
     document.documentElement.lang = screen === 's1' ? 'en' : htmlLang
   }, [htmlLang, screen])
 
-  const dishes = useMemo(() => dishesForFilter(menu.dishes, filter, soldOut), [filter])
+  const dishes = useMemo(() => dishesForFilter(menu.dishes, filter, soldOut), [menu, filter])
   const orderedIds = useMemo(() => dishes.map((d) => d.id), [dishes])
   const openDish = openDishId ? menu.dishes.find((d) => d.id === openDishId) : undefined
-  const thumbnail = dishes.find((d) => !soldOut.has(d.id))?.photo ?? null
+  const thumbnail = dishes.find((d) => !soldOut.has(d.id))?.photo?.card ?? null
 
   if (screen === 's1') {
     return (

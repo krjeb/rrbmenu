@@ -54,11 +54,13 @@ export function DishPopup({
       {/* Positions from the 1366×1024 frame, centred on wider screens. */}
       <div className="absolute inset-y-0 left-1/2 -ml-[683px] w-[1366px]">
         {/* Layers: the large dish name is behind the photo; the row above it (z-2) stays in front. */}
-        <img
-          className="absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain"
-          src={dish.photo}
-          alt=""
-        />
+        {dish.photo && (
+          <img
+            className="absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain"
+            src={dish.photo.popup}
+            alt=""
+          />
+        )}
         <div className="absolute top-[164px] right-[120px] left-[83px]">
           <div className="relative z-2 flex min-h-[36px] flex-wrap items-center gap-[8px]">
             {!isEnglish && (
@@ -89,7 +91,9 @@ export function DishPopup({
         </div>
         <div className="absolute top-[348px] left-[653px] flex w-[536px] flex-col gap-[20px]">
           {note && <p className="t-bd-md">{localize(note, lang)}</p>}
-          <p className="t-bd-md">{localize(dish.description, lang)}</p>
+          {dish.description && (
+            <p className="t-bd-md">{localize(dish.description, lang)}</p>
+          )}
           {addOns.length > 0 && (
             <>
               <h3 className="mt-[20px] text-yellow t-h5 text-stroke-4">

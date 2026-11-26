@@ -30,19 +30,23 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
       }
     >
       {/* Transparent plate cutout, cropped by the card's right edge. */}
-      <img
-        className="absolute top-[-63px] left-[151px] size-[352px] object-contain"
-        src={dish.photo}
-        alt=""
-        loading="lazy"
-      />
+      {dish.photo && (
+        <img
+          className="absolute top-[-63px] left-[151px] size-[352px] object-contain"
+          src={dish.photo.card}
+          alt=""
+          loading="lazy"
+        />
+      )}
       {/* At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow". */}
       <h3 className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] p-[2px] text-balance text-orange-2 t-h3 uppercase text-stroke-2.5">
         {localize(dish.name, lang)}
       </h3>
-      <p className="relative mt-[12px] ml-[18px] line-clamp-5 w-[236px] t-bd-sm">
-        {localize(dish.description, lang)}
-      </p>
+      {dish.description && (
+        <p className="relative mt-[12px] ml-[18px] line-clamp-5 w-[236px] t-bd-sm">
+          {localize(dish.description, lang)}
+        </p>
+      )}
       {!isEnglish && (
         // Non-English: the canonical English name, small, bottom-left.
         <p

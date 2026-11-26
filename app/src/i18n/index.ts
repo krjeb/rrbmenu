@@ -13,7 +13,7 @@ export const FIXED_EN = {
   googleReviews: 'Rate us 5 stars on Google Reviews',
 } as const
 
-/** Marks missing text on screen during development. The content build (M4) fails instead. */
+/** Marks missing text on screen during development. A normal content build fails instead. */
 export const missing = (lang: LangCode, key: string) => `⟦${lang}: ${key}⟧`
 
 export function t(lang: LangCode, key: UiKey): string {
