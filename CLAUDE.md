@@ -11,6 +11,9 @@ Offline-capable landscape PWA for Rice Republic Bali's counter tablet: language 
 - `npm run build`: type-check and build the app
 - `npm run lint`: oxlint
 - `npm test`: Vitest
+- `npm run studio:dev`: Sanity Studio dev server (http://localhost:3333)
+- `npm run studio:check`: type-check, schema validation and build for the Studio
+- `npm run studio:deploy`: publish the Studio to `*.sanity.studio` (staff use it; ask first)
 - `node scripts/prepare-assets.mjs`: copy tag icons and the logo from the client folders next to the repo, and make the git-ignored sample photos in `app/public/fixtures/` (run once per machine)
 
 ## Fonts
@@ -19,7 +22,8 @@ Inter (EN, ID, RU, FR, ES), Noto Sans SC (zh), Noto Sans KR (ko), Noto Sans JP (
 ## Stack
 - `app/`: Vite + React + TypeScript (npm workspace `@rrb/app`)
 - Styling: Tailwind CSS v4 (`@tailwindcss/vite`), utility classes in the components; no per-component CSS files. Colours and shadows are in the `@theme` block of `app/src/styles/tokens.css`. The same file defines the text styles (`t-h2` … `t-cp-sm`) and `text-stroke-<px>`. Global rules are in `base.css`. Write sizes as design pixels (`w-[425px]`) so they match Figma; Tailwind's spacing scale (`w-4` = 16 px) is not used for layout.
-- Planned: `studio/` (Sanity Studio), `scripts/` (content build, import, DeepL)
+- `studio/`: Sanity Studio (npm workspace `@rrb/studio`). Project ID, dataset and hostname are in `studio/project.ts`. It imports the language, food type and tag lists and their English names from `app/src`, so change them there. The `availability` document ID must not contain a dot (a public dataset hides such documents).
+- Planned: `scripts/` (content build, import, DeepL)
 - Hosting: Vercel Hobby (`rrb-menu.vercel.app`). All services must stay on free plans.
 
 ## Rules
