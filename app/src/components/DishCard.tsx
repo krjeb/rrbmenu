@@ -58,12 +58,16 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
       )}
       {soldOut && (
         <>
-          {/* Sold out: dimmed card with a red ban sign. The label is only for screen readers. */}
+          {/* Sold out: dimmed card, red ban sign over the photo, translated "SOLD OUT" bottom-left. */}
           <span className="absolute inset-0 bg-dim-sold-out" />
           <BanIcon
             className="absolute top-[-10px] left-[202px] size-[250px] text-red"
             strokeWidth={0.5}
           />
+          {/* In other languages it may cover the small English name (spec section 5). */}
+          <span className="absolute bottom-[2px] left-[8px] whitespace-nowrap text-red t-h3 uppercase text-stroke-3">
+            {t(lang, "soldOut")}
+          </span>
         </>
       )}
       <TagIcons

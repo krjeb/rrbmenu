@@ -8,6 +8,8 @@ const ORANGE = '#fe6305'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // IPv4: by default the preview may listen only on ::1, which the tablet's `adb reverse` didn't reach.
+  preview: { host: '127.0.0.1' },
   plugins: [
     react(),
     tailwindcss(),
