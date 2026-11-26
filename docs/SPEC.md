@@ -1,6 +1,6 @@
 # RRB Multilingual Menu (MLM): Product Spec
 
-Last updated: 2026-11-25. Source: requirements interview with the developer.
+Last updated: 2026-11-26. Source: requirements interview with the developer.
 The client's rough PRD is outdated. This spec takes precedence over it.
 
 ## 1. Problem and objectives
@@ -248,7 +248,7 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 Available now: all 32 English dish names, 31 photos, about 1–3 descriptions, tag icons, and the Recommended, Spicy and Vegetarian lists.
 
 Photo files (checked 2026-11-25, in the parent folder):
-- `rrb_dish imgs/<group>/NN-Name-transparent.png`: 31 transparent cutouts, the style used in the mockups. The number prefix gives a starting order within each group. **Tofu Chow Mein has no cutout.**
+- `rrb_dish imgs/<group>/NN-Name-transparent.png`: 31 transparent cutouts, the style used in the mockups. The number prefix gives a starting order within each group. **XO Fried Kway Teow has no cutout.** (Corrected 2026-11-26: there is no Tofu Chow Mein.)
 - `rrb_menu photos_edited/`: 30 rectangular JPGs, not used by the current design.
 - Assets: `rrb_dish icons/` (8 tag SVGs), `rrb_logo/` (4 PNGs), `font-family/` (Lazy Dog only; the mockups' other fonts are still to be supplied).
 

@@ -16,7 +16,8 @@
     "test": "npm run test -w app",
     "studio:dev": "npm run dev -w studio --",
     "studio:check": "npm run typecheck -w studio && npm run validate -w studio && npm run build -w studio",
-    "studio:deploy": "npm run deploy -w studio --"
+    "studio:deploy": "npm run deploy -w studio --",
+    "import:dishes": "npm run import-dishes -w studio --"
   },
   "devDependencies": {
     "sharp": "^0.35.5"

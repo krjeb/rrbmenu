@@ -8,7 +8,8 @@
     "build": "sanity build",
     "typecheck": "tsc --noEmit",
     "validate": "sanity schemas validate",
-    "deploy": "sanity deploy"
+    "deploy": "sanity deploy",
+    "import-dishes": "sanity exec ../scripts/import-dishes.ts --with-user-token"
   },
   "dependencies": {
     "react": "^19.3.1",

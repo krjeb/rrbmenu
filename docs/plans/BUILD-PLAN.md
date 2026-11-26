@@ -53,7 +53,7 @@ Vercel deploy hook ──> build: fetch content → resolve translations → dow
 
 **M2. Sanity project and Studio.** You run `! npx sanity login`; I create the project and dataset, schemas, the "Sold out today" singleton and Studio structure, then deploy the Studio. Add CORS origins for `http://localhost:5173` and `https://rrb-menu.vercel.app`.
 
-**M3. Bulk import.** `import-dishes.ts` creates 32 dishes from `../rrb_dish imgs/<group>/NN-Name-transparent.png`. The number prefix gives the initial order. It also adds the group notes and the "Upgrade to jumbo size" add-on. Tofu Chow Mein has no cutout, so a reused photo is marked `isSample`. You enter descriptions and Indonesian text in Studio.
+**M3. Bulk import.** `import-dishes.ts` creates 32 dishes from `../rrb_dish imgs/<group>/NN-Name-transparent.png`. The number prefix gives the initial order. It also adds the group notes, the 13 add-ons and each dish's tags and add-ons, as confirmed on 2026-11-26 (`scripts/import/menuData.ts`). XO Fried Kway Teow has no cutout, so the Republic Fried Kway Teow photo is reused and the dish is marked `isSample`. You enter descriptions and Indonesian text in Studio.
 
 **M4. Content build.** `build-content.ts` fetches published content, applies the translation rule, downloads WebP images from Sanity (two widths), writes `menu.json` and runs the missing-text check. With `LAUNCH_CHECKS=1`, it also fails on `isSample` content or missing photos and descriptions.
 
@@ -76,4 +76,4 @@ Vercel deploy hook ──> build: fetch content → resolve translations → dow
 - **Manual translations can go stale** when the English changes. The Studio field help reminds editors to update them.
 - **Figma MCP quota** is low, so I'll work from PNG exports and ask for more when needed.
 - **Text fitting**, the **sidebar height on 16:10** and **popup readability** are confirmed through live tests.
-- **SPEC correction:** 31 transparent cutouts exist; Tofu Chow Mein lacks one. 30 edited JPGs exist but aren't used by the design.
+- **SPEC correction:** 31 transparent cutouts exist; XO Fried Kway Teow lacks one. 30 edited JPGs exist but aren't used by the design.
