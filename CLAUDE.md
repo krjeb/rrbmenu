@@ -20,13 +20,8 @@ Offline-capable landscape PWA for Rice Republic Bali's counter tablet: language 
 - `node scripts/prepare-assets.mjs`: copy tag icons and the logo from the client folders next to the repo (only when those change)
 - `node scripts/make-icons.mjs`: remake the app icons in `app/public/icons/` from the committed logo
 
-## Fonts
-Inter (EN, ID, RU, FR, ES), Noto Sans SC (zh), Noto Sans KR (ko), Noto Sans JP (ja), all self-hosted via `@fontsource` so they work offline. The type scale per font lives in `app/src/styles/tokens.css` and switches by the `lang` attribute. Add the Noto packages only when that language is released (they are large).
-
 ## Stack
 - `app/`: Vite + React + TypeScript (npm workspace `@rrb/app`)
-- Styling: Tailwind CSS v4 (`@tailwindcss/vite`), utility classes in the components; no per-component CSS files. Colours and shadows are in the `@theme` block of `app/src/styles/tokens.css`. The same file defines the text styles (`t-h2` … `t-cp-sm`) and `text-stroke-<px>`. Global rules are in `base.css`. Write sizes as design pixels (`w-[425px]`) so they match Figma; Tailwind's spacing scale (`w-4` = 16 px) is not used for layout.
-- PWA: `vite-plugin-pwa` only generates the service worker (it precaches everything) and the manifest (`app/vite.config.ts`). Runtime code is in `app/src/sync/`: sold-out polling, app updates (our own registration, not the plugin's helper), Wake Lock and "Last updated"
 - `studio/`: Sanity Studio (npm workspace `@rrb/studio`). Project ID, dataset and hostname are in `studio/project.ts`. It imports the language, food type and tag lists and their English names from `app/src`, so change them there. The `availability` document ID must not contain a dot (a public dataset hides such documents).
 - `scripts/`: content build (`build-content.ts`, with its tested logic in `content/`) and bulk import. Planned: DeepL
 - Hosting: Cloudflare Workers Free (`rrbmenu.ricerepublic.workers.dev`), static files only, configured in `wrangler.jsonc`; pushes to `main` deploy. All services must stay on free plans. Deploy setup, webhook, backups and restore: `docs/DEPLOY.md`.
