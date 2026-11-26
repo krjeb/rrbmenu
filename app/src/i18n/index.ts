@@ -13,6 +13,8 @@ export const FIXED_EN = {
   googleReviews: 'Rate us 5 stars on Google Reviews',
 } as const
 
+export const lastUpdatedText = (ago: string) => `Last updated ${ago}`
+
 /** Marks missing text on screen during development. A normal content build fails instead. */
 export const missing = (lang: LangCode, key: string) => `⟦${lang}: ${key}⟧`
 
