@@ -5,9 +5,9 @@ Rice Republic Bali's paper menu has no photos or descriptions, so customers depe
 
 **Decisions made in planning:** Vite + React (TypeScript). Staff use Sanity Studio as **Administrators**, because Sanity Free has only Administrator and Viewer roles.
 
-## Free-plan limits that shape the design (official pages, checked 2026-11-25)
+## Free-plan limits that shape the design (official pages; Sanity checked 2026-11-25, Cloudflare 2026-11-26)
 - **Sanity Free:** 20 seats; only Administrator and Viewer roles; 2 public datasets; 10k documents; 250k API and 1M API CDN requests a month; 100 GB bandwidth; 2 GROQ webhooks; free Studio hosting on `*.sanity.studio`; draft history 3 days, no complete history. At a limit, the public API is **blocked** (HTTP 402) rather than billed. A browser app reading the dataset needs its origin added under CORS; build-time fetches don't.
-- **Vercel Hobby:** 100 deployments a day; 1 concurrent build; 45-minute build limit; 100 GB transfer; 1M CDN requests; 5 deploy hooks per project (60 triggers an hour). At a limit, the feature is blocked for 30 days. The terms restrict Hobby to personal or non-commercial use; you chose to accept this. Git connection must be to a personal (not organization) GitHub account.
+- **Cloudflare Workers Free:** 3,000 build minutes a month; 1 concurrent build; 20-minute build limit; deploy hooks limited to 10 builds a minute per Worker and 100 per account; requests for static files are free and unlimited. Its terms on business use have not been checked. (It replaced Vercel Hobby on 2026-11-26: Vercel's account verification couldn't be completed.)
 - **Expected use:** one tablet polling availability every 60 seconds for about 14 hours a day is about 25k CDN requests a month, well within the limits.
 
 ## Architecture
@@ -15,7 +15,7 @@ Rice Republic Bali's paper menu has no photos or descriptions, so customers depe
 Sanity Studio (rrb-menu.sanity.studio) ──publish──> Sanity dataset (public)
    │ webhook (content types only)                     │ apicdn query (sold-out list only)
    ▼                                                  ▼
-Vercel deploy hook ──> build: fetch content → resolve translations → download images
+Cloudflare deploy hook ─> build: fetch content → resolve translations → download images
                         → menu.json + WebP images → vite build (PWA, precached)
                                                       ▼
                          Tablet PWA: content baked in, works offline;
@@ -51,7 +51,7 @@ Vercel deploy hook ──> build: fetch content → resolve translations → dow
 
 **M1. Interface from fixture data** (no Sanity yet). Build S1, the sidebar with filters, cards (including sold-out and English-under-translation layouts, tags at the bottom-right), the dish popup (counter "3 / 32", swipe and arrows, loops, skips sold-out), the language menu (changing language keeps the view), and the idle popup (60 seconds, then 8 seconds; only the button dismisses it; never on S1). Use your PNG exports and SVG icons. Lay it out for both 1366×1024 and 16:10 (about 1280×800 CSS pixels). The sidebar must fit the shorter height. **Needs:** the font names, weights and files used in the mockups (only Lazy Dog is in `font-family`), plus PNG exports of S1 and the language menu.
 
-**M2. Sanity project and Studio.** You run `! npx sanity login`; I create the project and dataset, schemas, the "Sold out today" singleton and Studio structure, then deploy the Studio. Add CORS origins for `http://localhost:5173` and `https://rrb-menu.vercel.app`.
+**M2. Sanity project and Studio.** You run `! npx sanity login`; I create the project and dataset, schemas, the "Sold out today" singleton and Studio structure, then deploy the Studio. Add CORS origins for `http://localhost:5173` and the live site (M6 changed its address).
 
 **M3. Bulk import.** `import-dishes.ts` creates 32 dishes from `../rrb_dish imgs/<group>/NN-Name-transparent.png`. The number prefix gives the initial order. It also adds the group notes, the 13 add-ons and each dish's tags and add-ons, as confirmed on 2026-11-26 (`scripts/import/menuData.ts`). XO Fried Kway Teow has no cutout, so the Republic Fried Kway Teow photo is reused and the dish is marked `isSample`. You enter descriptions and Indonesian text in Studio.
 
@@ -59,7 +59,7 @@ Vercel deploy hook ──> build: fetch content → resolve translations → dow
 
 **M5. PWA and sync.** Precache everything; manifest (landscape, standalone, icons from the logo); Wake Lock while visible; availability polling (60 seconds, applied on S1); app updates applied on S1; "Last updated … ago" from the last successful sync.
 
-**M6. Deploy.** Create the Vercel project `rrb-menu`, connected to GitHub, with environment variables. Add a deploy hook and a Sanity webhook filtered with `_type in ["dish","dishNote","addOn"]` (only the types the content build reads, so sold-out changes, the translation cache and photo uploads don't rebuild). Add the weekly backup Action (`sanity dataset export`, kept as a 90-day artifact). Install the app on the Tab S7 FE. Steps: `docs/DEPLOY.md`.
+**M6. Deploy.** Create the Cloudflare Worker `rrb-menu` (static files only, `wrangler.jsonc`), connected to GitHub, at `rrb-menu.ricerepublic.workers.dev`. Add that address to Sanity's CORS origins. Add a deploy hook and a Sanity webhook filtered with `_type in ["dish","dishNote","addOn"]` (only the types the content build reads, so sold-out changes, the translation cache and photo uploads don't rebuild). Add the weekly backup Action (`sanity dataset export`, kept as a 90-day artifact). Install the app on the Tab S7 FE. Steps: `docs/DEPLOY.md`.
 
 **M7. DeepL (after your API key tests in SPEC section 12).** DeepL client using `api-free` or `api` (from your test); glossary sync; `context` and protected terms (`translate="no"`); cache in Sanity; `npm run translate:preview -- --lang id` writes a review file for Gemini without publishing. Switch a language to `deepl` mode when you're satisfied. Design the credit placement first.
 

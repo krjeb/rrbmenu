@@ -1,28 +1,53 @@
 # Deploying the menu
 
-- **Site:** Vercel Hobby, project `rrb-menu` (https://rrb-menu.vercel.app), built from `main` of `krjeb/rrb-mlm`. Build settings are in `vercel.json`.
-- **Rebuilds:** a push to `main`, or publishing menu content in the Studio (Sanity webhook → Vercel deploy hook). Marking dishes sold out does not rebuild.
-- **A failed build changes nothing.** The previous version stays live. Read the reason in the Vercel build log.
+- **Site:** Cloudflare Workers (Free plan), Worker `rrb-menu`, https://rrb-menu.ricerepublic.workers.dev, built from `main` of `krjeb/rrb-mlm`. It serves static files only: `wrangler.jsonc` uploads `app/dist` and there is no Worker script.
+- **Rebuilds:** a push to `main`, or publishing menu content in the Studio (Sanity webhook → Cloudflare deploy hook). Marking dishes sold out does not rebuild.
+- **A failed build isn't deployed,** so the previous version stays live. Read the reason in the build log (**Workers & Pages → rrb-menu**).
 - **Backups:** `.github/workflows/backup.yml`, weekly, kept 90 days.
-- **Environment variables:** none yet. The Sanity project ID and dataset are public (`studio/project.ts`). M7 adds the DeepL key and M8 adds `LAUNCH_CHECKS=1`.
+- **Build variables:** none yet. The Sanity project ID and dataset are public (`studio/project.ts`). M7 adds the DeepL key (as a secret) and M8 adds `LAUNCH_CHECKS=1`. Cloudflare sets `WORKERS_CI=1`, which blocks `--allow-missing`.
+
+Vercel was the first choice, but its account verification couldn't be completed (2026-11-26).
 
 ## First-time setup (in this order)
 
 ### 1. Enter the missing text
-The build fails while a released language has missing text. In the Studio, enter and publish it. To list what is left, run `npm run content`.
+The build fails while a released language has missing text. In the Studio, enter and publish it. To list what is left, run `npm run content`. For group notes, the list names each note by its editor label (for example "Chow Mein"). Translate the note's **Text**, not the label.
 
 Do this before step 3, or each publish starts a build that fails.
 
-### 2. Create the Vercel project
-In the Vercel dashboard, on your personal account: **Add New → Project**, then import `krjeb/rrb-mlm` (allow the Vercel GitHub app to access this repository).
+### 2. Create the Cloudflare account and Worker
+`wrangler.jsonc` must be on `main` before you connect the repository. Without it, Cloudflare tries to set up the project itself in a pull request.
 
-- Project name: `rrb-menu`
-- Root directory: the repository root. Leave the build settings as they are; `vercel.json` sets them.
+1. Sign up at https://dash.cloudflare.com/sign-up and verify your email. Stay on the Free plan. If it asks for payment details, stop.
+2. In **Workers & Pages**, set **Your subdomain** to `ricerepublic`. It is part of the public address.
+3. **Create application → GitHub.** Install the **Cloudflare Workers & Pages** GitHub app on your personal account with **Only select repositories** → `rrb-mlm`.
+4. Select `rrb-mlm` and set:
 
-After the first deployment, check that the address is `https://rrb-menu.vercel.app`. If it differs, add the real address in sanity.io/manage → **API → CORS origins** (without credentials), or the tablet can't load the sold-out list.
+| Setting | Value |
+|---|---|
+| Worker (project) name | `rrb-menu` (must match `name` in `wrangler.jsonc`, or the build fails) |
+| Git branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | the repository root |
+| API token | the default |
+| Build variables and secrets | none |
 
-### 3. Rebuild when content is published
-1. Vercel: **Project → Settings → Git → Deploy Hooks**. Name `sanity-publish`, branch `main`. Copy the URL. **Anyone with this URL can start builds:** keep it out of chat and the repository.
+5. **Save and Deploy.** If the setup screen doesn't show every setting, check them afterwards under the Worker's **Settings → Build**.
+
+In the first build log, check that dependencies installed for all workspaces and that the Node version is 22.12 or later (Cloudflare's default was 24.22.1 on 2026-11-26).
+
+### 3. Let the app load the sold-out list
+Add the site to Sanity's CORS origins, without credentials. From `studio/`:
+
+```sh
+npx sanity cors add https://rrb-menu.ricerepublic.workers.dev --no-credentials
+```
+
+Or use sanity.io/manage → project `t8samvw2` → **API → CORS origins**. Without this, the tablet can't load the sold-out list. If the site's address ever changes, add the new one. The unused `https://rrb-menu.vercel.app` origin can be removed.
+
+### 4. Rebuild when content is published
+1. Cloudflare: **Workers & Pages → rrb-menu → Settings → Builds → Deploy Hooks**. Name `sanity-publish`, branch `main`. Create it and copy the URL. **Anyone with this URL can start builds:** keep it out of chat and the repository.
 2. sanity.io/manage → project `t8samvw2` → **API → Webhooks → Create webhook**:
 
 | Field | Value |
@@ -38,11 +63,11 @@ After the first deployment, check that the address is `https://rrb-menu.vercel.a
 
 The filter lists the types the content build reads (`CONTENT_QUERY` in `scripts/content/buildMenu.ts`). Add any new content type to it. "Sold out today" (`availability`) and `translationCache` must stay out.
 
-Test it: publish a small change to a dish and check that Vercel starts a deployment. Then change "Sold out today" and check that it doesn't.
+Test it: publish a small change to a dish and check that Cloudflare starts a build. Then change "Sold out today" and check that it doesn't.
 
-Vercel Hobby allows 100 deployments a day, and each publish uses one.
+The Free plan includes 3,000 build minutes a month, one build at a time. A deploy hook accepts up to 10 builds a minute per Worker. A repeat call doesn't add a build while the previous one is still waiting to start.
 
-### 4. Turn on backups
+### 5. Turn on backups
 1. sanity.io/manage → **API → Tokens → Add API token**. Name `GitHub backup`, permission **Viewer**.
 2. In your own terminal: `gh secret set SANITY_AUTH_TOKEN --repo krjeb/rrb-mlm`, then paste the token at the prompt. Don't paste it in chat.
 3. After the workflow is on `main`, run it once: `gh workflow run backup.yml`, then `gh run watch`.
@@ -51,8 +76,8 @@ One backup was about 29 MB on 2026-11-26, so 13 weekly copies take about 380 MB.
 
 GitHub emails you if a scheduled run fails.
 
-### 5. Install on the tablet
-In Chrome on the tablet, open https://rrb-menu.vercel.app, then **⋮ → Add to Home screen → Install**. Check:
+### 6. Install on the tablet
+In Chrome on the tablet, open https://rrb-menu.ricerepublic.workers.dev, then **⋮ → Add to Home screen → Install**. The installed app is tied to this address: if it changes, install it again. Check:
 
 - [ ] It opens from the home screen without browser bars, in landscape.
 - [ ] The screen stays awake while the menu is open.
@@ -61,6 +86,9 @@ In Chrome on the tablet, open https://rrb-menu.vercel.app, then **⋮ → Add to
 - [ ] Publish a dish text change. After the build finishes, the tablet shows it the next time it is on S1.
 
 Turn "Sold out today" back and undo the test change afterwards.
+
+## Testing the hosting locally
+After `npm run build`, `npx wrangler dev` serves `app/dist` the way Cloudflare does, without an account (http://localhost:8787). `npx wrangler deploy --dry-run` checks the config and uploads nothing. The sold-out list doesn't load locally, because port 8787 isn't a CORS origin. After stopping `wrangler dev`, check that the port has closed: its child processes can keep running.
 
 ## Restoring from a backup
 Download the artifact from the workflow run (**Actions → Sanity backup**) and unzip it to get `sanity-production.tar.gz`. From `studio/`:

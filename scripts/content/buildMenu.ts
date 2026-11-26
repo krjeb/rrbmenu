@@ -230,7 +230,8 @@ export function blockingProblems(result: BuildResult, options: BuildOptions) {
 /** `--allow-missing` must never produce a menu that customers see. */
 export function optionsError(options: BuildOptions, env: Record<string, string | undefined>): string | null {
   if (!options.allowMissing) return null
-  if (env.VERCEL) return '--allow-missing is for local development and cannot be used on Vercel.'
+  // Set by Cloudflare Workers Builds, which deploys.
+  if (env.WORKERS_CI) return '--allow-missing is for local development and cannot be used on Cloudflare.'
   if (options.launchChecks) return '--allow-missing cannot be combined with LAUNCH_CHECKS=1.'
   return null
 }

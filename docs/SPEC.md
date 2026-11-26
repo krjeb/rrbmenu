@@ -221,20 +221,20 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 - Installable PWA. It opens without browser bars, in landscape.
 - The screen stays awake while the menu is open.
 - The tablet is not locked to the menu; it has other uses.
-- Hosting: Vercel Hobby, intended address `rrb-menu.vercel.app` (availability not checked). The developer has decided to use Hobby and asked that its non-commercial-use condition be disregarded.
+- Hosting: Cloudflare Workers Free (static files only), address `rrb-menu.ricerepublic.workers.dev`. It replaced Vercel Hobby on 2026-11-26 because Vercel's account verification couldn't be completed. Cloudflare's terms on business use have not been checked.
 - All services must be strictly free.
 - Counter tablet: bought, unused, in the restaurant. Model, screen size, resolution and Android version are unknown.
 - Main development tablet: Samsung Galaxy Tab S7 FE (16:10). The Android Studio emulator is a secondary prototyping and test environment.
 - Team: the developer with Claude. The developer maintains it after launch.
 - No deadline; finish as soon as practical.
 - Framework: Vite + React + TypeScript, with `vite-plugin-pwa` for offline support. Build plan: `docs/plans/BUILD-PLAN.md`.
-- Architecture: content and translations are baked into each build; only the sold-out list is fetched at runtime. Content edits trigger a rebuild through a Sanity webhook and a Vercel deploy hook.
+- Architecture: content and translations are baked into each build; only the sold-out list is fetched at runtime. Content edits trigger a rebuild through a Sanity webhook and a Cloudflare deploy hook.
 
-### Free-plan limits (official pages, checked 2026-11-25)
+### Free-plan limits (official pages; Sanity checked 2026-11-25, Cloudflare 2026-11-26)
 | Service | Limits that matter here |
 |---|---|
 | Sanity Free | 20 seats; **only Administrator and Viewer roles** (Viewer is read-only); 2 public datasets; 10k documents; 250k API and 1M API CDN requests a month; 100 GB bandwidth; 2 GROQ webhooks; free Studio hosting; draft history 3 days, no complete history. At a limit the public API is blocked (HTTP 402), not billed. |
-| Vercel Hobby | 100 deployments a day; 1 concurrent build; 45-minute build limit; 100 GB transfer; 1M CDN requests; 5 deploy hooks per project. At a limit the feature is blocked for 30 days. Git connection must be to a personal GitHub account, not an organization. |
+| Cloudflare Workers Free | 3,000 build minutes a month; 1 concurrent build; 20-minute build limit; deploy hooks limited to 10 builds a minute per Worker and 100 per account; requests for static files are free and unlimited. |
 
 **Staff access decision:** staff use Sanity Studio as **Administrators**, the only Free role that can edit. Administrators can also delete content, invite users and change settings. Mitigations: weekly automatic backups (GitHub Actions `sanity dataset export`), a single "Sold out today" document for daily availability, a staff guide, and signing out after changes.
 
