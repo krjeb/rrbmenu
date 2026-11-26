@@ -3,7 +3,8 @@
  *
  * Real: the 32 English dish names, their groups and starting order (from the photo
  * file prefixes), the four group notes (from the paper menu) and the jumbo add-on.
- * Sample (never launch): descriptions, Indonesian dish names and notes, tags, and
+ * Real: also Republic Fried Rice's description (English and Indonesian).
+ * Sample (never launch): the other descriptions, Indonesian dish names and notes, tags, and
  * the sold-out list. Protein tags follow the dish names; Recommended, Spicy and
  * Vegetarian are placeholders until the client's lists are entered.
  */
@@ -24,7 +25,13 @@ function dish(
   foodType: FoodType,
   order: number,
   en: string,
-  opts: { tags?: Tag[]; id?: string; photoSlug?: string; note?: string } = {},
+  opts: {
+    tags?: Tag[]
+    id?: string
+    photoSlug?: string
+    note?: string
+    description?: MenuDish['description']
+  } = {},
 ): MenuDish {
   const slug = slugOf(en)
   const proteins = PROTEINS.filter((p) => en.toLowerCase().includes(p))
@@ -34,7 +41,7 @@ function dish(
     order,
     tags: [...(opts.tags ?? []), ...proteins],
     name: { en, id: opts.id ?? `[ID sample] ${en}` },
-    description: {
+    description: opts.description ?? {
       en: '[Sample] The client’s description of this dish will appear here.',
       id: '[ID sample] The Indonesian description will appear here.',
     },
@@ -50,7 +57,15 @@ const SF = 'stir-fry'
 
 export const sampleMenu: MenuData = {
   dishes: [
-    dish(FR, 1, 'Republic Fried Rice', { tags: ['recommended', 'spicy'], id: 'Nasi Goreng Republic', note: 'fried-rice' }),
+    dish(FR, 1, 'Republic Fried Rice', {
+      tags: ['recommended', 'spicy'],
+      id: 'Nasi Goreng Republic',
+      note: 'fried-rice',
+      description: {
+        en: 'Dry egg noodles infused with caramelized soy sauce, wok-tossed with chicken, egg, carrots, choy sum, and cabbage.',
+        id: 'Mi telur kering yang dibumbui kecap manis karamel, ditumis di wajan dengan ayam, telur, wortel, sawi choy, dan kubis.',
+      },
+    }),
     dish(FR, 2, 'Wagyu Fried Rice', { tags: ['recommended'], note: 'fried-rice' }),
     dish(FR, 3, 'Yangzhou Fried Rice', { note: 'fried-rice' }),
     dish(FR, 4, 'Kampung Fried Rice', { tags: ['spicy'], note: 'fried-rice' }),

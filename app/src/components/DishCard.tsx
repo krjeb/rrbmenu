@@ -1,43 +1,71 @@
-import type { LangCode } from '../config/languages'
-import { t } from '../i18n'
-import { localize, type MenuDish } from '../menu/model'
-import { BanIcon } from './icons'
-import { TagIcons } from './TagIcons'
-import './DishCard.css'
+import type { LangCode } from "../config/languages";
+import { t } from "../i18n";
+import { localize, type MenuDish } from "../menu/model";
+import { BanIcon } from "./icons";
+import { TagIcons } from "./TagIcons";
 
 interface Props {
-  dish: MenuDish
-  lang: LangCode
-  soldOut: boolean
-  onOpen: (id: string) => void
+  dish: MenuDish;
+  lang: LangCode;
+  soldOut: boolean;
+  onOpen: (id: string) => void;
 }
 
 export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
-  const isEnglish = lang === 'en'
+  const isEnglish = lang === "en";
   return (
     <div
       role="button"
       tabIndex={soldOut ? -1 : 0}
-      className={`dish-card box${soldOut ? ' is-sold-out' : ''}`}
+      // 425×251 card from the 1366×1024 frame.
+      className={`relative block h-[251px] w-[425px] overflow-hidden border-2 border-black bg-white text-left text-black drop-shadow-[3px_3px_0_var(--color-black)] ${
+        soldOut ? "cursor-default" : ""
+      }`}
       onClick={() => !soldOut && onOpen(dish.id)}
       aria-disabled={soldOut}
+      aria-label={
+        soldOut
+          ? `${localize(dish.name, lang)}, ${t(lang, "soldOut")}`
+          : undefined
+      }
     >
-      <img className="dish-card__photo" src={dish.photo} alt="" loading="lazy" />
-      <h3 className="dish-card__name t-h3 upper outline">{localize(dish.name, lang)}</h3>
-      <p className="dish-card__description t-bd-sm">{localize(dish.description, lang)}</p>
+      {/* Transparent plate cutout, cropped by the card's right edge. */}
+      <img
+        className="absolute top-[-63px] left-[151px] size-[352px] object-contain"
+        src={dish.photo}
+        alt=""
+        loading="lazy"
+      />
+      {/* At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow". */}
+      <h3 className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] p-[2px] text-balance text-orange-2 t-h3 uppercase text-stroke-2.5">
+        {localize(dish.name, lang)}
+      </h3>
+      <p className="relative mt-[12px] ml-[18px] line-clamp-5 w-[236px] t-bd-sm">
+        {localize(dish.description, lang)}
+      </p>
       {!isEnglish && (
-        <p className="dish-card__english upper outline" lang="en">
+        // Non-English: the canonical English name, small, bottom-left.
+        <p
+          className="absolute -bottom-[1px] left-[1px] max-w-[340px] truncate font-[Inter,sans-serif] text-[20px] leading-none font-bold tracking-[-0.02em] text-orange-2 uppercase text-stroke-1"
+          lang="en"
+        >
           {dish.name.en}
         </p>
       )}
       {soldOut && (
         <>
-          <span className="dish-card__overlay" />
-          <BanIcon className="dish-card__ban" strokeWidth={2.2} />
-          <span className="dish-card__sold-out t-h3 upper outline">{t(lang, 'soldOut')}</span>
+          {/* Sold out: dimmed card with a red ban sign. The label is only for screen readers. */}
+          <span className="absolute inset-0 bg-dim-sold-out" />
+          <BanIcon
+            className="absolute top-[-10px] left-[202px] size-[250px] text-red"
+            strokeWidth={0.5}
+          />
         </>
       )}
-      <TagIcons className="dish-card__tags" tags={dish.tags} />
+      <TagIcons
+        className="absolute right-[10px] bottom-[12px] flex gap-[8px] [&_img]:size-[28px]"
+        tags={dish.tags}
+      />
     </div>
-  )
+  );
 }

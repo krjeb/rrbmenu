@@ -1,35 +1,44 @@
-import { RELEASED_LANGUAGES, languageConfig, type LangCode } from '../config/languages'
-import { t } from '../i18n'
-import { ChevronDownIcon, ChevronUpIcon } from './icons'
-import './LanguageControl.css'
+import {
+  RELEASED_LANGUAGES,
+  languageConfig,
+  type LangCode,
+} from "../config/languages";
+import { t } from "../i18n";
+import { ChevronDownIcon, ChevronUpIcon } from "./icons";
 
 interface Props {
-  lang: LangCode
-  open: boolean
-  onToggle: (open: boolean) => void
-  onChange: (lang: LangCode) => void
+  lang: LangCode;
+  open: boolean;
+  onToggle: (open: boolean) => void;
+  onChange: (lang: LangCode) => void;
 }
 
 /** Persistent bottom-left language button. Changing language keeps the current view. */
 export function LanguageControl({ lang, open, onToggle, onChange }: Props) {
-  const current = languageConfig(lang)
-  const others = RELEASED_LANGUAGES.filter((l) => l.code !== lang)
+  const current = languageConfig(lang);
+  const others = RELEASED_LANGUAGES.filter((l) => l.code !== lang);
 
   return (
     <>
-      {open && <div className="lang-control__catcher" onClick={() => onToggle(false)} />}
-      <div className="lang-control">
+      {open && (
+        <div
+          className="absolute inset-0 z-20"
+          onClick={() => onToggle(false)}
+        />
+      )}
+      {/* Same share of the width as in Figma (20 and 260 of 1366), so it grows with the sidebar. */}
+      <div className="@container absolute bottom-[16px] left-[1.47%] z-21 w-[19.03%]">
         {open && (
-          <ul className="lang-control__menu">
+          <ul className="mb-[10px] flex flex-col gap-[8px]">
             {others.map((l) => (
               <li key={l.code}>
                 <button
                   type="button"
                   lang={l.htmlLang}
-                  className="lang-control__option box t-subtitle"
+                  className="h-[clamp(58px,22cqw,64px)] w-full border-2 border-black bg-orange-2 text-white shadow-hard t-subtitle text-[length:clamp(24px,9.2cqw,30px)]! pt-0.5"
                   onClick={() => {
-                    onChange(l.code)
-                    onToggle(false)
+                    onChange(l.code);
+                    onToggle(false);
                   }}
                 >
                   {l.endonym}
@@ -40,17 +49,24 @@ export function LanguageControl({ lang, open, onToggle, onChange }: Props) {
         )}
         <button
           type="button"
-          className="lang-control__button box"
+          className="relative flex h-[clamp(60px,23cqw,68px)] w-full items-center justify-center rounded-full border-2 border-black bg-yellow text-black drop-shadow-[3px_4px_0px_black] pt-0.5"
           aria-expanded={open}
-          aria-label={t(lang, 'a11y.changeLanguage')}
+          aria-label={t(lang, "a11y.changeLanguage")}
           onClick={() => onToggle(!open)}
         >
-          <span className="t-subtitle" lang={current.htmlLang}>
+          <span
+            className="t-subtitle text-[length:clamp(24px,9.2cqw,30px)]!"
+            lang={current.htmlLang}
+          >
             {current.endonym}
           </span>
-          {open ? <ChevronDownIcon /> : <ChevronUpIcon />}
+          {open ? (
+            <ChevronDownIcon className="absolute right-[7.7cqw] size-[clamp(26px,10cqw,32px)]" />
+          ) : (
+            <ChevronUpIcon className="absolute right-[7.7cqw] size-[clamp(26px,10cqw,32px)]" />
+          )}
         </button>
       </div>
     </>
-  )
+  );
 }
