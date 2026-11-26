@@ -14,7 +14,8 @@ app/public/content/
 .env.*
 !.env.example
 .claude/settings.local.json
-.vercel/
+.wrangler/
+.dev.vars*
 
 # Sanity
 studio/.sanity/

@@ -198,8 +198,8 @@ describe('optionsError', () => {
 
   it('allows missing text only in local builds without launch checks', () => {
     expect(optionsError(allow, {})).toBeNull()
-    expect(optionsError(allow, { VERCEL: '1' })).toMatch(/Vercel/)
+    expect(optionsError(allow, { WORKERS_CI: '1' })).toMatch(/Cloudflare/)
     expect(optionsError({ ...allow, launchChecks: true }, {})).toMatch(/LAUNCH_CHECKS/)
-    expect(optionsError(strict, { VERCEL: '1' })).toBeNull()
+    expect(optionsError(strict, { WORKERS_CI: '1' })).toBeNull()
   })
 })

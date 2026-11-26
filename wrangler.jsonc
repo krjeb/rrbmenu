@@ -1,0 +1,11 @@
+// Cloudflare Workers hosting: static files only, no Worker script. Setup: docs/DEPLOY.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard, or the build fails.
+  "name": "rrb-menu",
+  "compatibility_date": "2026-11-24",
+  "assets": {
+    "directory": "./app/dist"
+  },
+  "workers_dev": true
+}
