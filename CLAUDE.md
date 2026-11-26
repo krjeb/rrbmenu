@@ -18,6 +18,7 @@ Inter (EN, ID, RU, FR, ES), Noto Sans SC (zh), Noto Sans KR (ko), Noto Sans JP (
 
 ## Stack
 - `app/`: Vite + React + TypeScript (npm workspace `@rrb/app`)
+- Styling: Tailwind CSS v4 (`@tailwindcss/vite`), utility classes in the components; no per-component CSS files. Colours and shadows are in the `@theme` block of `app/src/styles/tokens.css`. The same file defines the text styles (`t-h2` … `t-cp-sm`) and `text-stroke-<px>`. Global rules are in `base.css`. Write sizes as design pixels (`w-[425px]`) so they match Figma; Tailwind's spacing scale (`w-4` = 16 px) is not used for layout.
 - Planned: `studio/` (Sanity Studio), `scripts/` (content build, import, DeepL)
 - Hosting: Vercel Hobby (`rrb-menu.vercel.app`). All services must stay on free plans.
 
