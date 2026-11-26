@@ -221,7 +221,7 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 - Installable PWA. It opens without browser bars, in landscape.
 - The screen stays awake while the menu is open.
 - The tablet is not locked to the menu; it has other uses.
-- Hosting: Cloudflare Workers Free (static files only), address `rrb-mlm.ricerepublic.workers.dev`. It replaced Vercel Hobby on 2026-11-26 because Vercel's account verification couldn't be completed. Cloudflare's terms on business use have not been checked.
+- Hosting: Cloudflare Workers Free (static files only), address `rrbmenu.ricerepublic.workers.dev`. It replaced Vercel Hobby on 2026-11-26 because Vercel's account verification couldn't be completed. Cloudflare's terms on business use have not been checked.
 - All services must be strictly free.
 - Counter tablet: bought, unused, in the restaurant. Model, screen size, resolution and Android version are unknown.
 - Main development tablet: Samsung Galaxy Tab S7 FE (16:10). The Android Studio emulator is a secondary prototyping and test environment.

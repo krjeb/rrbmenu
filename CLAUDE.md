@@ -29,7 +29,7 @@ Inter (EN, ID, RU, FR, ES), Noto Sans SC (zh), Noto Sans KR (ko), Noto Sans JP (
 - PWA: `vite-plugin-pwa` only generates the service worker (it precaches everything) and the manifest (`app/vite.config.ts`). Runtime code is in `app/src/sync/`: sold-out polling, app updates (our own registration, not the plugin's helper), Wake Lock and "Last updated"
 - `studio/`: Sanity Studio (npm workspace `@rrb/studio`). Project ID, dataset and hostname are in `studio/project.ts`. It imports the language, food type and tag lists and their English names from `app/src`, so change them there. The `availability` document ID must not contain a dot (a public dataset hides such documents).
 - `scripts/`: content build (`build-content.ts`, with its tested logic in `content/`) and bulk import. Planned: DeepL
-- Hosting: Cloudflare Workers Free (`rrb-mlm.ricerepublic.workers.dev`), static files only, configured in `wrangler.jsonc`; pushes to `main` deploy. All services must stay on free plans. Deploy setup, webhook, backups and restore: `docs/DEPLOY.md`.
+- Hosting: Cloudflare Workers Free (`rrbmenu.ricerepublic.workers.dev`), static files only, configured in `wrangler.jsonc`; pushes to `main` deploy. All services must stay on free plans. Deploy setup, webhook, backups and restore: `docs/DEPLOY.md`.
 
 ## Rules
 - Keep business logic (ordering, popup navigation, idle timer, translation resolution, sync) in pure, unit-tested modules, separate from React components.
