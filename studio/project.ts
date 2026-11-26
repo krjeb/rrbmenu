@@ -2,4 +2,4 @@
 export const PROJECT_ID = 't8samvw2'
 export const DATASET = 'production'
 /** Studio address: https://<STUDIO_HOST>.sanity.studio */
-export const STUDIO_HOST = 'rrb-menu'
+export const STUDIO_HOST = 'rrbmenu'

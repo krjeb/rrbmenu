@@ -1,6 +1,7 @@
 # Deploying the menu
 
-- **Site:** Cloudflare Workers (Free plan), Worker `rrbmenu`, https://rrbmenu.ricerepublic.workers.dev, built from `main` of `krjeb/rrb-mlm`. It serves static files only: `wrangler.jsonc` uploads `app/dist` and there is no Worker script.
+- **Site:** Cloudflare Workers (Free plan), Worker `rrbmenu`, https://rrbmenu.ricerepublic.workers.dev, built from `main` of `krjeb/rrbmenu`. It serves static files only: `wrangler.jsonc` uploads `app/dist` and there is no Worker script.
+- **Studio:** https://rrbmenu.sanity.studio, deployed by hand with `npm run studio:deploy`.
 - **Rebuilds:** a push to `main`, or publishing menu content in the Studio (Sanity webhook → Cloudflare deploy hook). Marking dishes sold out does not rebuild.
 - **A failed build isn't deployed,** so the previous version stays live. Read the reason in the build log (**Workers & Pages → rrbmenu**).
 - **Branch builds:** Cloudflare also builds other branches and runs `npx wrangler preview` (open beta), which needs the `previews` block in `wrangler.jsonc`. A preview is a separate copy of the site. Its sold-out list doesn't load, because its address isn't a CORS origin.
@@ -21,8 +22,8 @@ Do this before step 3, or each publish starts a build that fails.
 
 1. Sign up at https://dash.cloudflare.com/sign-up and verify your email. Stay on the Free plan. If it asks for payment details, stop.
 2. In **Workers & Pages**, set **Your subdomain** to `ricerepublic`. It is part of the public address.
-3. **Create application → GitHub.** Install the **Cloudflare Workers & Pages** GitHub app on your personal account with **Only select repositories** → `rrb-mlm`.
-4. Select `rrb-mlm` and set:
+3. **Create application → GitHub.** Install the **Cloudflare Workers & Pages** GitHub app on your personal account with **Only select repositories** → `rrbmenu`.
+4. Select `rrbmenu` and set:
 
 | Setting | Value |
 |---|---|
@@ -70,7 +71,7 @@ The Free plan includes 3,000 build minutes a month, one build at a time. A deplo
 
 ### 5. Turn on backups
 1. sanity.io/manage → **API → Tokens → Add API token**. Name `GitHub backup`, permission **Viewer**.
-2. In your own terminal: `gh secret set SANITY_AUTH_TOKEN --repo krjeb/rrb-mlm`, then paste the token at the prompt. Don't paste it in chat.
+2. In your own terminal: `gh secret set SANITY_AUTH_TOKEN --repo krjeb/rrbmenu`, then paste the token at the prompt. Don't paste it in chat.
 3. After the workflow is on `main`, run it once: `gh workflow run backup.yml`, then `gh run watch`.
 
 One backup was about 29 MB on 2026-11-26, so 13 weekly copies take about 380 MB. GitHub Free includes 500 MB of artifact storage for private repositories. Replaced photos can make backups grow. If storage runs short, lower `retention-days`.

@@ -12,7 +12,7 @@ Rice Republic Bali's paper menu has no photos or descriptions, so customers depe
 
 ## Architecture
 ```
-Sanity Studio (rrb-menu.sanity.studio) ──publish──> Sanity dataset (public)
+Sanity Studio (rrbmenu.sanity.studio) ──publish──> Sanity dataset (public)
    │ webhook (content types only)                     │ apicdn query (sold-out list only)
    ▼                                                  ▼
 Cloudflare deploy hook ─> build: fetch content → resolve translations → download images
