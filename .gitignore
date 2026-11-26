@@ -25,3 +25,7 @@ studio/.sanity/
 .DS_Store
 Thumbs.db
 *.log
+
+# Design reference images (client material, not for the repo)
+docs/design/
+docs/live-design/
