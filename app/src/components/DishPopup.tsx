@@ -1,74 +1,101 @@
-import { useRef } from 'react'
-import type { LangCode } from '../config/languages'
-import { t } from '../i18n'
-import { localize, type MenuData, type MenuDish } from '../menu/model'
-import type { PopupPosition } from '../menu/navigation'
-import { TAGS } from '../menu/types'
-import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from './icons'
-import { TAG_ICONS } from './tagIconUrls'
-import './DishPopup.css'
+import { useRef } from "react";
+import type { LangCode } from "../config/languages";
+import { t } from "../i18n";
+import { localize, type MenuData, type MenuDish } from "../menu/model";
+import type { PopupPosition } from "../menu/navigation";
+import { TAGS } from "../menu/types";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons";
+import { TAG_ICONS } from "./tagIconUrls";
 
 interface Props {
-  dish: MenuDish
-  menu: MenuData
-  lang: LangCode
-  position: PopupPosition | null
-  onStep: (direction: 1 | -1) => void
-  onClose: () => void
+  dish: MenuDish;
+  menu: MenuData;
+  lang: LangCode;
+  position: PopupPosition | null;
+  onStep: (direction: 1 | -1) => void;
+  onClose: () => void;
 }
 
-const SWIPE_MIN_PX = 60
+const SWIPE_MIN_PX = 60;
 
 /** Full-screen dish detail. Closes only with the X; swipe or arrows move within the active filter. */
-export function DishPopup({ dish, menu, lang, position, onStep, onClose }: Props) {
-  const start = useRef<{ x: number; y: number } | null>(null)
-  const isEnglish = lang === 'en'
-  const note = dish.noteId ? menu.notes[dish.noteId] : undefined
-  const addOns = dish.addOnIds.map((id) => menu.addOns[id]).filter(Boolean)
-  const tags = TAGS.filter((tag) => dish.tags.includes(tag))
-  const canStep = (position?.total ?? 0) > 1
+export function DishPopup({
+  dish,
+  menu,
+  lang,
+  position,
+  onStep,
+  onClose,
+}: Props) {
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const isEnglish = lang === "en";
+  const note = dish.noteId ? menu.notes[dish.noteId] : undefined;
+  const addOns = dish.addOnIds.map((id) => menu.addOns[id]).filter(Boolean);
+  const tags = TAGS.filter((tag) => dish.tags.includes(tag));
+  const canStep = (position?.total ?? 0) > 1;
 
   return (
     <div
-      className="popup"
+      className="absolute inset-0 z-10 touch-none bg-dim-popup text-white"
       role="dialog"
       aria-modal="true"
       aria-label={dish.name.en}
       onPointerDown={(e) => (start.current = { x: e.clientX, y: e.clientY })}
       onPointerUp={(e) => {
-        const s = start.current
-        start.current = null
-        if (!s || !canStep) return
-        const dx = e.clientX - s.x
-        const dy = e.clientY - s.y
-        if (Math.abs(dx) >= SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy)) onStep(dx < 0 ? 1 : -1)
+        const s = start.current;
+        start.current = null;
+        if (!s || !canStep) return;
+        const dx = e.clientX - s.x;
+        const dy = e.clientY - s.y;
+        if (Math.abs(dx) >= SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy))
+          onStep(dx < 0 ? 1 : -1);
       }}
     >
-      <div className="popup__frame">
-        <img className="popup__photo" src={dish.photo} alt="" />
-        <div className="popup__header">
-          <div className="popup__meta">
+      {/* Positions from the 1366×1024 frame, centred on wider screens. */}
+      <div className="absolute inset-y-0 left-1/2 -ml-[683px] w-[1366px]">
+        {/* Layers: the large dish name is behind the photo; the row above it (z-2) stays in front. */}
+        <img
+          className="absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain"
+          src={dish.photo}
+          alt=""
+        />
+        <div className="absolute top-[164px] right-[120px] left-[83px]">
+          <div className="relative z-2 flex min-h-[36px] flex-wrap items-center gap-[8px]">
             {!isEnglish && (
-              <p className="popup__english t-h4 upper outline" lang="en">
+              <p
+                className="mr-[8px] text-white t-h4 uppercase text-stroke-3 drop-shadow-[3px_3px_0_var(--color-black)]"
+                lang="en"
+              >
                 {dish.name.en}
               </p>
             )}
             {tags.map((tag) => (
-              <span key={tag} className="popup__chip t-cp-md upper">
-                <img src={TAG_ICONS[tag]} alt="" />
+              <span
+                key={tag}
+                className="inline-flex h-[36px] items-center gap-[6px] rounded-[100px] border-2 border-black bg-white pr-[12px] pl-[12px] pt-[4px] text-black text-[18px] font-semibold uppercase"
+              >
+                <img
+                  className="size-[18px] -mt-1"
+                  src={TAG_ICONS[tag]}
+                  alt=""
+                />
                 {t(lang, `tag.${tag}`)}
               </span>
             ))}
           </div>
-          <h2 className="popup__name t-h2 upper outline">{localize(dish.name, lang)}</h2>
+          <h2 className="relative mt-[4px] text-orange-2 t-h2 uppercase text-shadow-hard text-stroke-6">
+            {localize(dish.name, lang)}
+          </h2>
         </div>
-        <div className="popup__text">
+        <div className="absolute top-[348px] left-[653px] flex w-[536px] flex-col gap-[20px]">
           {note && <p className="t-bd-md">{localize(note, lang)}</p>}
           <p className="t-bd-md">{localize(dish.description, lang)}</p>
           {addOns.length > 0 && (
             <>
-              <h3 className="popup__addons-heading t-h5">{t(lang, 'addOns.heading')}</h3>
-              <ul className="popup__addons t-bd-md">
+              <h3 className="mt-[20px] text-yellow t-h5 text-stroke-4">
+                {t(lang, "addOns.heading")}
+              </h3>
+              <ul className="-mt-[8px] list-disc pl-[1.2em] t-bd-md">
                 {addOns.map((a) => (
                   <li key={a.en}>{localize(a, lang)}</li>
                 ))}
@@ -78,26 +105,49 @@ export function DishPopup({ dish, menu, lang, position, onStep, onClose }: Props
         </div>
       </div>
 
-      <button type="button" className="popup__close" aria-label={t(lang, 'a11y.close')} onClick={onClose}>
-        <CloseIcon />
+      <button
+        type="button"
+        className="absolute top-[28px] right-[28px] size-[56px] text-white"
+        aria-label={t(lang, "a11y.close")}
+        onClick={onClose}
+      >
+        <CloseIcon className="size-[56px]" />
       </button>
 
       {canStep && (
-        <div className="popup__nav">
-          <button type="button" aria-label={t(lang, 'a11y.previousDish')} onClick={() => onStep(-1)}>
-            <ChevronLeftIcon />
+        <div className="absolute right-[120px] bottom-[120px] flex gap-[20px]">
+          <button
+            type="button"
+            className="grid size-[80px] place-items-center rounded-full bg-white text-black"
+            aria-label={t(lang, "a11y.previousDish")}
+            onClick={() => onStep(-1)}
+          >
+            <ChevronLeftIcon
+              className="size-[52px] -ml-1 mt-1"
+              strokeWidth={2.5}
+            />
           </button>
-          <button type="button" aria-label={t(lang, 'a11y.nextDish')} onClick={() => onStep(1)}>
-            <ChevronRightIcon />
+          <button
+            type="button"
+            className="grid size-[80px] place-items-center rounded-full bg-white text-black"
+            aria-label={t(lang, "a11y.nextDish")}
+            onClick={() => onStep(1)}
+          >
+            <ChevronRightIcon
+              className="size-[52px] -mr-1 mt-1"
+              strokeWidth={2.5}
+            />
           </button>
         </div>
       )}
       {position && (
-        <p className="popup__counter t-cp-md">
+        <p className="absolute -left-[36px] top-[18px] w-[148px] text-center text-[20px]">
           {position.index} / {position.total}
         </p>
       )}
-      <p className="popup__allergen t-cp-sm outline">{t(lang, 'allergen')}</p>
+      <p className="absolute inset-x-0 bottom-[24px] text-center t-cp-sm text-stroke-2.5">
+        {t(lang, "allergen")}
+      </p>
     </div>
-  )
+  );
 }
