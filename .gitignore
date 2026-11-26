@@ -26,9 +26,6 @@ studio/.sanity/
 Thumbs.db
 *.log
 
-# Design reference images (client material, not for the repo)
-docs/design/
-docs/live-design/
 
 # Local Claude Code folder (settings, worktrees), not for the repo
 .claude/
