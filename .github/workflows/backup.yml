@@ -1,0 +1,42 @@
+# Weekly copy of the Sanity dataset (documents, drafts and photos). Staff are Sanity
+# Administrators and Sanity Free keeps no full history. Restoring: docs/DEPLOY.md.
+name: Sanity backup
+
+on:
+  schedule:
+    # Sundays 19:17 UTC: Monday 03:17 in Bali.
+    - cron: '17 19 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --workspace studio --include-workspace-root
+      - name: Export the production dataset
+        working-directory: studio
+        env:
+          # A Viewer token is enough (repository secret).
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+        run: |
+          if [ -z "$SANITY_AUTH_TOKEN" ]; then
+            echo "::error::The SANITY_AUTH_TOKEN repository secret is not set (docs/DEPLOY.md)."
+            exit 1
+          fi
+          npx --no sanity datasets export production "$RUNNER_TEMP/sanity-production.tar.gz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sanity-production-${{ github.run_id }}
+          path: ${{ runner.temp }}/sanity-production.tar.gz
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error

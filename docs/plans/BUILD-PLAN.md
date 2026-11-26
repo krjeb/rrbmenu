@@ -59,7 +59,7 @@ Vercel deploy hook ──> build: fetch content → resolve translations → dow
 
 **M5. PWA and sync.** Precache everything; manifest (landscape, standalone, icons from the logo); Wake Lock while visible; availability polling (60 seconds, applied on S1); app updates applied on S1; "Last updated … ago" from the last successful sync.
 
-**M6. Deploy.** Create the Vercel project `rrb-menu`, connected to GitHub, with environment variables. Add a deploy hook and a Sanity webhook filtered with `!(_type in ["availability","translationCache"])`. Add the weekly backup Action (`sanity dataset export`, kept as a 90-day artifact). Install the app on the Tab S7 FE.
+**M6. Deploy.** Create the Vercel project `rrb-menu`, connected to GitHub, with environment variables. Add a deploy hook and a Sanity webhook filtered with `_type in ["dish","dishNote","addOn"]` (only the types the content build reads, so sold-out changes, the translation cache and photo uploads don't rebuild). Add the weekly backup Action (`sanity dataset export`, kept as a 90-day artifact). Install the app on the Tab S7 FE. Steps: `docs/DEPLOY.md`.
 
 **M7. DeepL (after your API key tests in SPEC section 12).** DeepL client using `api-free` or `api` (from your test); glossary sync; `context` and protected terms (`translate="no"`); cache in Sanity; `npm run translate:preview -- --lang id` writes a review file for Gemini without publishing. Switch a language to `deepl` mode when you're satisfied. Design the credit placement first.
 
