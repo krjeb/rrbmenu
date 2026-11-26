@@ -78,12 +78,12 @@ export const sampleMenu: MenuData = {
     dish(FR, 11, 'Pineapple Fried Rice', { note: 'fried-rice' }),
     dish('noodles', 1, 'Republic Fried Noodles', { tags: ['recommended'] }),
     dish('noodles', 2, 'Republic Fried Kway Teow'),
-    dish('noodles', 3, 'Tofu Fried Noodles', { tags: ['vegetarian'] }),
+    // No cutout photo exists yet: reuses the Republic Fried Kway Teow photo.
+    dish('noodles', 3, 'XO Fried Kway Teow', { photoSlug: 'republic-fried-kway-teow' }),
+    dish('noodles', 4, 'Tofu Fried Noodles', { tags: ['vegetarian'] }),
     dish('chow-mein', 1, 'Chicken Chow Mein', { note: 'chow-mein' }),
     dish('chow-mein', 2, 'Shrimp Chow Mein', { note: 'chow-mein' }),
     dish('chow-mein', 3, 'Pork Chow Mein', { note: 'chow-mein' }),
-    // No cutout photo exists yet: reuses the Chicken Chow Mein photo.
-    dish('chow-mein', 4, 'Tofu Chow Mein', { tags: ['vegetarian'], note: 'chow-mein', photoSlug: 'chicken-chow-mein' }),
     dish('pad-thai', 1, 'Chicken Pad Thai', { tags: ['recommended'], note: 'pad-thai' }),
     dish('pad-thai', 2, 'Tofu Pad Thai', { tags: ['vegetarian'], note: 'pad-thai' }),
     dish('pad-thai', 3, 'Shrimp Pad Thai', { note: 'pad-thai' }),
