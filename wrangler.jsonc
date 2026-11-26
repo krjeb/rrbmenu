@@ -7,5 +7,7 @@
   "assets": {
     "directory": "./app/dist"
   },
-  "workers_dev": true
+  "workers_dev": true,
+  // Required by `wrangler preview`, which Cloudflare runs for branches other than main.
+  "previews": {}
 }

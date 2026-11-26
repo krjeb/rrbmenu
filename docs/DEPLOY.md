@@ -3,6 +3,7 @@
 - **Site:** Cloudflare Workers (Free plan), Worker `rrb-mlm`, https://rrb-mlm.ricerepublic.workers.dev, built from `main` of `krjeb/rrb-mlm`. It serves static files only: `wrangler.jsonc` uploads `app/dist` and there is no Worker script.
 - **Rebuilds:** a push to `main`, or publishing menu content in the Studio (Sanity webhook → Cloudflare deploy hook). Marking dishes sold out does not rebuild.
 - **A failed build isn't deployed,** so the previous version stays live. Read the reason in the build log (**Workers & Pages → rrb-mlm**).
+- **Branch builds:** Cloudflare also builds other branches and runs `npx wrangler preview` (open beta), which needs the `previews` block in `wrangler.jsonc`. A preview is a separate copy of the site. Its sold-out list doesn't load, because its address isn't a CORS origin.
 - **Backups:** `.github/workflows/backup.yml`, weekly, kept 90 days.
 - **Build variables:** none yet. The Sanity project ID and dataset are public (`studio/project.ts`). M7 adds the DeepL key (as a secret) and M8 adds `LAUNCH_CHECKS=1`. Cloudflare sets `WORKERS_CI=1`, which blocks `--allow-missing`.
 
