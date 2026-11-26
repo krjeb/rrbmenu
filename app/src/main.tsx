@@ -7,9 +7,13 @@ import '@fontsource/inter/600.css'
 import '@fontsource/inter/700.css'
 import './styles/index.css'
 import App from './App.tsx'
+import { loadMenu } from './menu/loadMenu'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// The menu is part of the build, so there is no loading screen: the page stays blank for a moment.
+void loadMenu().then((menu) => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App menu={menu} />
+    </StrictMode>,
+  )
+})

@@ -1,0 +1,205 @@
+import { describe, expect, it } from 'vitest'
+import { LANGUAGES } from '../../app/src/config/languages'
+import { blockingProblems, buildMenu, optionsError, type RawContent, type RawDish } from './buildMenu'
+
+const dish = (overrides: Partial<RawDish> = {}): RawDish => ({
+  _id: 'dish-a',
+  name: 'Dish A',
+  nameTranslations: { id: 'Hidangan A' },
+  foodType: 'noodles',
+  order: 1,
+  description: { _type: 'localizedText', en: 'Tasty.', id: 'Enak.' },
+  tags: ['chicken'],
+  noteId: 'note-n',
+  addOnIds: ['addon-egg'],
+  photo: { assetId: 'image-abc-1080x1080-png', url: 'https://cdn.example/abc.png' },
+  isSample: false,
+  ...overrides,
+})
+
+const content = (...dishes: RawDish[]): RawContent => ({
+  dishes: dishes.length ? dishes : [dish()],
+  notes: [
+    { _id: 'note-n', title: 'Noodle note', text: { en: 'A note.', id: 'Catatan.' } },
+    { _id: 'note-unused', title: 'Unused', text: { en: 'Unused.' } },
+  ],
+  addOns: [
+    { _id: 'addon-egg', name: { en: 'Fried eggs', id: 'Telur goreng' } },
+    { _id: 'addon-unused', name: { en: 'Unused' } },
+  ],
+})
+
+const strict = { launchChecks: false, allowMissing: false }
+
+describe('buildMenu', () => {
+  it('builds a complete menu with no problems', () => {
+    const result = buildMenu(content())
+    expect(result).toMatchObject({ errors: [], missingText: [], launchProblems: [] })
+    expect(result.menu.dishes).toEqual([
+      {
+        id: 'dish-a',
+        foodType: 'noodles',
+        order: 1,
+        tags: ['chicken'],
+        name: { en: 'Dish A', id: 'Hidangan A' },
+        description: { en: 'Tasty.', id: 'Enak.' },
+        noteId: 'note-n',
+        addOnIds: ['addon-egg'],
+        photo: {
+          card: '/content/images/abc-1080x1080-png-w600-q82.webp',
+          popup: '/content/images/abc-1080x1080-png-w1080-q82.webp',
+        },
+      },
+    ])
+  })
+
+  it('leaves out unused notes and add-ons without checking them', () => {
+    const { menu, missingText } = buildMenu(content())
+    expect(Object.keys(menu.notes)).toEqual(['note-n'])
+    expect(Object.keys(menu.addOns)).toEqual(['addon-egg'])
+    expect(missingText).toEqual([])
+  })
+
+  it('puts dishes in menu order', () => {
+    const { menu } = buildMenu(
+      content(
+        dish({ _id: 'c', foodType: 'stir-fry', order: 1 }),
+        dish({ _id: 'b', foodType: 'fried-rice', order: 2 }),
+        dish({ _id: 'a', foodType: 'fried-rice', order: 1 }),
+      ),
+    )
+    expect(menu.dishes.map((d) => d.id)).toEqual(['a', 'b', 'c'])
+  })
+
+  it('downloads each photo once, in two widths, even when dishes share it', () => {
+    const { photos } = buildMenu(content(dish(), dish({ _id: 'dish-b', order: 2 })))
+    expect(photos.map((p) => p.url)).toEqual([
+      'https://cdn.example/abc.png?w=600&q=82&fm=webp&fit=max',
+      'https://cdn.example/abc.png?w=1080&q=82&fm=webp&fit=max',
+    ])
+  })
+})
+
+describe('missing text', () => {
+  const untranslated = (): RawContent => ({
+    dishes: [dish({ nameTranslations: undefined, description: { en: 'Tasty.', id: '   ' } })],
+    notes: [{ _id: 'note-n', title: 'Noodle note', text: { en: 'A note.' } }],
+    addOns: [{ _id: 'addon-egg', name: { en: 'Fried eggs' } }],
+  })
+
+  it('reports each missing translation and never falls back to English', () => {
+    const result = buildMenu(untranslated())
+    expect(result.missingText).toEqual([
+      'id: dish "Dish A" name',
+      'id: add-on "Fried eggs"',
+      'id: dish "Dish A" description',
+      'id: group note "Noodle note"',
+    ])
+    expect(result.menu.dishes[0].name).toEqual({ en: 'Dish A' })
+    expect(result.menu.dishes[0].description).toEqual({ en: 'Tasty.' })
+    expect(result.menu.addOns['addon-egg']).toEqual({ en: 'Fried eggs' })
+  })
+
+  it('reports a shared add-on once', () => {
+    const raw = untranslated()
+    raw.dishes.push(dish({ _id: 'dish-b', name: 'Dish B', order: 2 }))
+    const lines = buildMenu(raw).missingText.filter((line) => line.includes('add-on'))
+    expect(lines).toEqual(['id: add-on "Fried eggs"'])
+  })
+
+  it('fails a strict build, but not one that allows missing text', () => {
+    const result = buildMenu(untranslated())
+    expect(blockingProblems(result, strict).map((s) => s.title)).toEqual(['Missing text in released languages'])
+    expect(blockingProblems(result, { ...strict, allowMissing: true })).toEqual([])
+  })
+
+  it('ignores unreleased languages and leaves their text out of the menu', () => {
+    const { menu, missingText } = buildMenu(content(dish({ nameTranslations: { id: 'Hidangan A', fr: 'Plat A' } })))
+    expect(missingText).toEqual([])
+    expect(menu.dishes[0].name).toEqual({ en: 'Dish A', id: 'Hidangan A' })
+  })
+
+  it('checks a language as soon as it is released, including interface text', () => {
+    const languages = LANGUAGES.map((l) => (l.code === 'fr' ? { ...l, released: true } : l))
+    const { missingText } = buildMenu(content(), languages)
+    expect(missingText).toContain('fr: dish "Dish A" name')
+    expect(missingText).toContain('fr: interface text "allergen" (app/src/i18n/fr.json)')
+  })
+})
+
+describe('launch checks', () => {
+  const unready = () =>
+    buildMenu(content(dish({ description: undefined, photo: null, isSample: true })))
+
+  it('lets a normal build through without a description or photo', () => {
+    const result = unready()
+    expect(blockingProblems(result, strict)).toEqual([])
+    expect(result.menu.dishes[0]).not.toHaveProperty('description')
+    expect(result.menu.dishes[0]).not.toHaveProperty('photo')
+    expect(result.menu.dishes[0].isSample).toBe(true)
+  })
+
+  it('fails on sample content and missing photos or descriptions', () => {
+    expect(blockingProblems(unready(), { ...strict, launchChecks: true })).toEqual([
+      {
+        title: 'Not ready to launch',
+        lines: [
+          'dish "Dish A" has no English description',
+          'dish "Dish A" has no photo',
+          'dish "Dish A" is marked as sample content',
+        ],
+      },
+    ])
+  })
+
+  it('does not show a translated description that has no English', () => {
+    const { menu } = buildMenu(content(dish({ description: { id: 'Enak.' } })))
+    expect(menu.dishes[0]).not.toHaveProperty('description')
+  })
+})
+
+describe('broken content', () => {
+  const errorsFor = (raw: RawContent) => {
+    const result = buildMenu(raw)
+    // Never allowed, even in development.
+    expect(blockingProblems(result, { ...strict, allowMissing: true })).not.toEqual([])
+    return result.errors
+  }
+
+  it('rejects an empty dataset', () => {
+    expect(errorsFor({ dishes: [], notes: [], addOns: [] })).toEqual(['Sanity returned no published dishes'])
+  })
+
+  it('rejects missing required fields and unknown tags', () => {
+    expect(errorsFor(content(dish({ name: ' ', foodType: 'soup', order: null, tags: ['fish'] })))).toEqual([
+      'dish "dish-a" has no English name',
+      'dish "dish-a" has no valid food type',
+      'dish "dish-a" has no position in its food type',
+      'dish "dish-a" has an unknown tag "fish"',
+    ])
+  })
+
+  it('rejects references to unpublished notes and add-ons', () => {
+    expect(errorsFor(content(dish({ noteId: 'note-x', addOnIds: ['addon-x'] })))).toEqual([
+      'dish "Dish A": its add-on "addon-x" is not published',
+      'dish "Dish A": its group note "note-x" is not published',
+    ])
+  })
+
+  it('rejects a used add-on without English text', () => {
+    const raw = content()
+    raw.addOns[0].name = { id: 'Telur goreng' }
+    expect(errorsFor(raw)).toEqual(['add-on "addon-egg" has no English text'])
+  })
+})
+
+describe('optionsError', () => {
+  const allow = { launchChecks: false, allowMissing: true }
+
+  it('allows missing text only in local builds without launch checks', () => {
+    expect(optionsError(allow, {})).toBeNull()
+    expect(optionsError(allow, { VERCEL: '1' })).toMatch(/Vercel/)
+    expect(optionsError({ ...allow, launchChecks: true }, {})).toMatch(/LAUNCH_CHECKS/)
+    expect(optionsError(strict, { VERCEL: '1' })).toBeNull()
+  })
+})

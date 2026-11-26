@@ -8,8 +8,6 @@ test-results/
 
 # Generated content (built from Sanity at build time)
 app/public/content/
-# Dev sample photos made by scripts/prepare-assets.mjs
-app/public/fixtures/
 
 # Secrets and local settings
 .env
