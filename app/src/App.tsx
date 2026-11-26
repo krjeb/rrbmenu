@@ -6,15 +6,16 @@ import { LanguagePicker } from './components/LanguagePicker'
 import { MenuGrid } from './components/MenuGrid'
 import { Sidebar } from './components/Sidebar'
 import { languageConfig, type LangCode } from './config/languages'
+import { useAppUpdate } from './hooks/useAppUpdate'
+import { useAvailability } from './hooks/useAvailability'
 import { useDesignScale } from './hooks/useDesignScale'
 import { useIdle } from './hooks/useIdle'
+import { useLastUpdated } from './hooks/useLastUpdated'
+import { useWakeLock } from './hooks/useWakeLock'
 import type { MenuData } from './menu/model'
 import { popupPosition, stepDish } from './menu/navigation'
 import { dishesForFilter, filterCount } from './menu/ordering'
 import type { Filter } from './menu/types'
-
-// M5 replaces this with the live sold-out list.
-const soldOut: ReadonlySet<string> = new Set()
 
 export default function App({ menu }: { menu: MenuData }) {
   useDesignScale()
@@ -33,6 +34,11 @@ export default function App({ menu }: { menu: MenuData }) {
     setLangMenuOpen(false)
   }, [])
   const idle = useIdle(screen === 'menu', reset)
+  // New sold-out lists and app versions wait until the screen is S1.
+  const { soldOut, syncedAt } = useAvailability(screen === 's1')
+  useAppUpdate(screen === 's1')
+  useWakeLock()
+  const lastUpdated = useLastUpdated(syncedAt)
 
   // A new filter (or a fresh visit from S1) starts at the top of the list.
   useLayoutEffect(() => {
@@ -44,7 +50,7 @@ export default function App({ menu }: { menu: MenuData }) {
     document.documentElement.lang = screen === 's1' ? 'en' : htmlLang
   }, [htmlLang, screen])
 
-  const dishes = useMemo(() => dishesForFilter(menu.dishes, filter, soldOut), [menu, filter])
+  const dishes = useMemo(() => dishesForFilter(menu.dishes, filter, soldOut), [menu, filter, soldOut])
   const orderedIds = useMemo(() => dishes.map((d) => d.id), [dishes])
   const openDish = openDishId ? menu.dishes.find((d) => d.id === openDishId) : undefined
   const thumbnail = dishes.find((d) => !soldOut.has(d.id))?.photo?.card ?? null
@@ -53,7 +59,7 @@ export default function App({ menu }: { menu: MenuData }) {
     return (
       <div className="stage" lang="en">
         <LanguagePicker
-          lastUpdated={null /* M5: time since the tablet's last sync */}
+          lastUpdated={lastUpdated}
           onPick={(code) => {
             setLang(code)
             setFilter('all')
