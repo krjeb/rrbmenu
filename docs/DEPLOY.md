@@ -1,8 +1,9 @@
 # Deploying the menu
 
-- **Site:** Cloudflare Workers (Free plan), Worker `rrb-menu`, https://rrb-menu.ricerepublic.workers.dev, built from `main` of `krjeb/rrb-mlm`. It serves static files only: `wrangler.jsonc` uploads `app/dist` and there is no Worker script.
+- **Site:** Cloudflare Workers (Free plan), Worker `rrb-mlm`, https://rrb-mlm.ricerepublic.workers.dev, built from `main` of `krjeb/rrb-mlm`. It serves static files only: `wrangler.jsonc` uploads `app/dist` and there is no Worker script.
 - **Rebuilds:** a push to `main`, or publishing menu content in the Studio (Sanity webhook → Cloudflare deploy hook). Marking dishes sold out does not rebuild.
-- **A failed build isn't deployed,** so the previous version stays live. Read the reason in the build log (**Workers & Pages → rrb-menu**).
+- **A failed build isn't deployed,** so the previous version stays live. Read the reason in the build log (**Workers & Pages → rrb-mlm**).
+- **Branch builds:** Cloudflare also builds other branches and runs `npx wrangler preview` (open beta), which needs the `previews` block in `wrangler.jsonc`. A preview is a separate copy of the site. Its sold-out list doesn't load, because its address isn't a CORS origin.
 - **Backups:** `.github/workflows/backup.yml`, weekly, kept 90 days.
 - **Build variables:** none yet. The Sanity project ID and dataset are public (`studio/project.ts`). M7 adds the DeepL key (as a secret) and M8 adds `LAUNCH_CHECKS=1`. Cloudflare sets `WORKERS_CI=1`, which blocks `--allow-missing`.
 
@@ -25,7 +26,7 @@ Do this before step 3, or each publish starts a build that fails.
 
 | Setting | Value |
 |---|---|
-| Worker (project) name | `rrb-menu` (must match `name` in `wrangler.jsonc`, or the build fails) |
+| Worker (project) name | `rrb-mlm` (keep it the same as `name` in `wrangler.jsonc`; if they differ, Wrangler uses the dashboard name and logs a warning) |
 | Git branch | `main` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
@@ -41,13 +42,13 @@ In the first build log, check that dependencies installed for all workspaces and
 Add the site to Sanity's CORS origins, without credentials. From `studio/`:
 
 ```sh
-npx sanity cors add https://rrb-menu.ricerepublic.workers.dev --no-credentials
+npx sanity cors add https://rrb-mlm.ricerepublic.workers.dev --no-credentials
 ```
 
 Or use sanity.io/manage → project `t8samvw2` → **API → CORS origins**. Without this, the tablet can't load the sold-out list. If the site's address ever changes, add the new one. The unused `https://rrb-menu.vercel.app` origin can be removed.
 
 ### 4. Rebuild when content is published
-1. Cloudflare: **Workers & Pages → rrb-menu → Settings → Builds → Deploy Hooks**. Name `sanity-publish`, branch `main`. Create it and copy the URL. **Anyone with this URL can start builds:** keep it out of chat and the repository.
+1. Cloudflare: **Workers & Pages → rrb-mlm → Settings → Builds → Deploy Hooks**. Name `sanity-publish`, branch `main`. Create it and copy the URL. **Anyone with this URL can start builds:** keep it out of chat and the repository.
 2. sanity.io/manage → project `t8samvw2` → **API → Webhooks → Create webhook**:
 
 | Field | Value |
@@ -77,7 +78,7 @@ One backup was about 29 MB on 2026-11-26, so 13 weekly copies take about 380 MB.
 GitHub emails you if a scheduled run fails.
 
 ### 6. Install on the tablet
-In Chrome on the tablet, open https://rrb-menu.ricerepublic.workers.dev, then **⋮ → Add to Home screen → Install**. The installed app is tied to this address: if it changes, install it again. Check:
+In Chrome on the tablet, open https://rrb-mlm.ricerepublic.workers.dev, then **⋮ → Add to Home screen → Install**. The installed app is tied to this address: if it changes, install it again. Check:
 
 - [ ] It opens from the home screen without browser bars, in landscape.
 - [ ] The screen stays awake while the menu is open.
