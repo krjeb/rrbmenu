@@ -29,6 +29,7 @@ export function reviewFile(
     '',
     `- Model: ${settings.modelType}`,
     `- Custom instructions: ${list(settings.customInstructions)}`,
+    `- Extra instructions for descriptions: ${list(settings.descriptionInstructions ?? [])}`,
     `- Glossary: ${list(Object.entries(settings.glossary).map(([en, to]) => `${en} → ${to}`))}`,
     `- Kept as written: ${list(protectedFor(settings))}`,
   ]

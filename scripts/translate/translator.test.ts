@@ -155,11 +155,25 @@ describe('cache key', () => {
   })
 
   it('changes with a glossary entry or protected term only for text that contains it', () => {
-    const settings = { ...SETTINGS, id: { ...SETTINGS.id, glossary: { Rice: 'nasi' } } }
-    expect(key(name('Fried rice'), settings)).not.toBe(key(name('Fried rice')))
-    expect(key(name('Noodles'), settings)).toBe(key(name('Noodles')))
-    expect(key(name('XO Noodles'), SETTINGS, ['XO'])).not.toBe(key(name('XO Noodles')))
-    expect(key(name('Noodles'), SETTINGS, ['XO'])).toBe(key(name('Noodles')))
+    // Its own settings, so that tuning settings.ts can't change what this tests.
+    const withGlossary = (glossary: Record<string, string>) => ({
+      ...SETTINGS,
+      id: { modelType: 'quality_optimized' as const, customInstructions: [], glossary },
+    })
+    const plain = withGlossary({})
+    const rice = withGlossary({ Rice: 'nasi' })
+    expect(key(name('Fried rice'), rice)).not.toBe(key(name('Fried rice'), plain))
+    expect(key(name('Noodles'), rice)).toBe(key(name('Noodles'), plain))
+    expect(key(name('XO Noodles'), plain, ['XO'])).not.toBe(key(name('XO Noodles'), plain))
+    expect(key(name('Noodles'), plain, ['XO'])).toBe(key(name('Noodles'), plain))
+  })
+
+  it('sends description instructions with descriptions only', async () => {
+    const settings = { ...SETTINGS, id: { ...SETTINGS.id, descriptionInstructions: ['Sentence case.'] } }
+    const { translator, deepl } = setup({ settings })
+    await translator.translate([name('Rice'), { lang: 'id', source: 'Tasty.', kind: 'description' }])
+    expect(deepl.translate.mock.calls.map(([r]) => r.customInstructions)).toEqual([[], ['Sentence case.']])
+    expect(key(name('Rice'), settings)).toBe(key(name('Rice')))
   })
 
   it('lets one language translate a term the others keep', async () => {

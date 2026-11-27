@@ -1,7 +1,7 @@
 /**
  * DeepL tuning: edit this file while tuning, then run `npm run translate:preview`.
  * A change retranslates (and uses allowance for) only the text it affects:
- * - model or custom instructions: all of that language
+ * - model or custom instructions: all of that language (description instructions: its descriptions)
  * - context: the kind of text it belongs to
  * - protected term or glossary entry: text that contains it
  */
@@ -14,6 +14,8 @@ export interface LanguageSettings {
   modelType: 'quality_optimized' | 'latency_optimized'
   /** Up to 10, each at most 300 characters. Confirmed to work for ID, RU and ZH-HANS only. */
   customInstructions: string[]
+  /** Added to the instructions for dish descriptions only. */
+  descriptionInstructions?: string[]
   /** English term → how DeepL must translate it. Synced to the account's one glossary. */
   glossary: Record<string, string>
   /** Terms from PROTECTED_TERMS that DeepL may translate in this language. */
@@ -26,12 +28,51 @@ export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
   // Developer's wording (2026-11-27). Indonesian has its own word for kway teow.
   id: {
     ...defaults(),
+    descriptionInstructions: [
+      'The English is in title case. Write the translation in sentence case: capitalize only the first word ' +
+        'of each sentence and proper names such as places, brands and dish names.',
+    ],
     glossary: {
       'Kway Teow': 'Kwetiau',
-      'Fried eggs': 'Telur mata sapi',
       'Flat Rice Noodles': 'kwetiau',
+      'Rice Noodles': 'mi beras',
+      Noodles: 'mi',
+      // "Noodles" alone didn't stop DeepL writing "Mie Goreng".
+      'Fried Noodles': 'Mi Goreng',
+      'Fried eggs': 'Telur mata sapi',
+      'Fried Egg': 'telur mata sapi',
+      // Meat and seafood
+      'Pork Belly': 'samcan babi',
+      Tenderloin: 'tenderloin',
+      Fishball: 'bakso ikan',
+      Fishballs: 'bakso ikan',
+      Squid: 'cumi',
+      // Vegetables and nuts
       'Choy Sum': 'choy sum',
+      'Chinese Broccoli': 'brokoli',
+      'Green Beans': 'buncis',
+      Basil: 'daun kemangi',
+      'Bean Sprouts': 'tauge',
+      Onions: 'bawang bombai',
+      Cabbage: 'kubis',
+      Peppers: 'paprika',
+      'Baby Corn': 'jagung muda',
+      Cashews: 'kacang mede',
+      // Seasonings and sides
       'Caramelized Soy Sauce': 'kecap asin',
+      'Dried Chili': 'cabai kering',
+      'Chili Flakes': 'cabai bubuk',
+      'Tamarind Sauce': 'saus asam jawa',
+      'Ground Peanuts': 'kacang tumbuk',
+      Lime: 'jeruk nipis',
+      // Menu wording
+      'Protein of your choice': 'pilihan protein',
+      'Wok-Tossed': 'ditumis dengan wok',
+      // Dish names
+      Szechuan: 'Sichuan',
+      'Beef & Broccoli': 'Tumis Sapi & Brokoli',
+      'Cashew Chicken': 'Ayam Kacang Mede',
+      'Crispy Pork Belly Rice': 'Nasi Samcan Babi Renyah',
     },
     unprotected: ['Kway Teow'],
   },
