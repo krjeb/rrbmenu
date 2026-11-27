@@ -199,6 +199,15 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 - Terms 8.3.3 and 8.3.10 call for naming DeepL where end users see unmodified output (R). **A DeepL credit is not a project requirement** (developer decision, 2026-11-27).
 - The terms page shows no effective date. (R)
 
+**API key tests (2026-11-27, the developer's Developer key; these replace "unconfirmed" or "inferred" above)**
+- Only `api-free.deepl.com` accepts the key (`api.deepl.com` returns 403 "Wrong endpoint").
+- `GET /v2/usage` showed a 1,000,000-character limit and no expiry field. The tests used 1,006 characters.
+- `custom_instructions` took effect in ID, RU and ZH-HANS (tested with a formatting instruction, not translation quality), including with `latency_optimized`.
+- `model_type`: `quality_optimized` and `latency_optimized` were accepted and reported back as `model_type_used`.
+- `context` was accepted and not billed. It did not change the one ambiguous phrase tried, so its effect on quality is untested.
+- Protected terms: with `tag_handling=html` and `translate="no"`, "Republic", "XO" and "Kway Teow" stayed unchanged in all seven targets. **Neither the tags nor the protected words were billed.** The output keeps the `<span>` tags, so the client must remove them (and escape and unescape HTML characters). Word order and punctuation around the terms still need review.
+- Glossary: one glossary with ID and ZH dictionaries was created (`zh` applied to ZH-HANS), used with `quality_optimized` and `custom_instructions`, had its ID dictionary replaced (the new entry was not translated with), and was deleted. The account had none before or after.
+
 **Allowance planning (rough estimate, not measured):** one full menu pass may use about 10,000 source characters per target language, or about 70,000 for all seven. Tuning runs also use the allowance, so test on a few dishes and rely on caching.
 
 ## 8. Content management
@@ -265,10 +274,10 @@ Before launch (required):
 ### DeepL (before integration; findings in section 7)
 Keep the API key out of chat and out of the repository.
 - [ ] Account: remaining allowance and any expiry; whether sign-up asks for a card or can charge automatically (stop before entering payment details); rate limit.
-- [ ] API key test: which host accepts the key.
-- [ ] API key test: `custom_instructions` with ID first (V1), then RU. Check one other target too, to confirm Developer access.
-- [ ] API key test: glossary, `context` and `model_type` on a few dishes.
-- [ ] API key test: protected brand words, and that tags are not billed.
+- [x] API key test: which host accepts the key.
+- [x] API key test: `custom_instructions` with ID first (V1), then RU. Check one other target too, to confirm Developer access.
+- [x] API key test: glossary, `context` and `model_type` on a few dishes.
+- [x] API key test: protected brand words, and that tags are not billed.
 - [x] The client consents to sending menu text to DeepL under the storage and training terms (confirmed by the developer, 2026-11-27).
 - [x] Commercial use on Developer is allowed (confirmed by the developer, 2026-11-27).
 
