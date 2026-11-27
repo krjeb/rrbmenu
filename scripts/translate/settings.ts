@@ -44,7 +44,9 @@ export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
       // Meat and seafood
       'Pork Belly': 'samcan babi',
       Tenderloin: 'tenderloin',
-      Fishball: 'bakso ikan',
+      Fishball: 'Bakso ikan',
+      'Chinese Pork Sausage': 'sosis babi',
+      'Chinese Style Pork Sausage': 'sosis babi',
       Fishballs: 'bakso ikan',
       Squid: 'cumi',
       // Vegetables and nuts
@@ -67,8 +69,21 @@ export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
       Lime: 'jeruk nipis',
       // Menu wording
       'Protein of your choice': 'pilihan protein',
-      'Wok-Tossed': 'ditumis dengan wok',
+      'Wok-Tossed': 'ditumis wok',
+      'Steamed Rice': 'nasi putih',
       // Dish names
+      'Chicken Chow Mein': 'Chow Mein Ayam',
+      'Shrimp Chow Mein': 'Chow Mein Udang',
+      'Pork Chow Mein': 'Chow Mein Babi',
+      'Chicken Pad Thai': 'Pad Thai Ayam',
+      'Tofu Pad Thai': 'Pad Thai Tahu',
+      'Shrimp Pad Thai': 'Pad Thai Udang',
+      'Pork Pad Thai': 'Pad Thai Babi',
+      'Vegetable Pad Thai': 'Pad Thai Sayuran',
+      'Beef Pad Kra Pao': 'Pad Kra Pao Sapi',
+      'Pork Pad Kra Pao': 'Pad Kra Pao Babi',
+      'Chicken Pad Kra Pao': 'Pad Kra Pao Ayam',
+      'Tempeh Pad Kra Pao': 'Pad Kra Pao Tempe',
       Szechuan: 'Sichuan',
       'Beef & Broccoli': 'Tumis Sapi & Brokoli',
       'Cashew Chicken': 'Ayam Kacang Mede',
