@@ -9,6 +9,10 @@ test-results/
 # Generated content (built from Sanity at build time)
 app/public/content/
 
+# DeepL: local cache and review files
+.translation-cache/
+translation-reviews/
+
 # Secrets and local settings
 .env
 .env.*

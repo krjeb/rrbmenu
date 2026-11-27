@@ -18,8 +18,15 @@ export const lastUpdatedText = (ago: string) => `Last updated ${ago}`
 /** Marks missing text on screen during development. A normal content build fails instead. */
 export const missing = (lang: LangCode, key: string) => `⟦${lang}: ${key}⟧`
 
+let bakedStrings: Partial<Record<LangCode, UiStrings>> = {}
+
+/** Adds the DeepL interface text that the content build put in menu.json. Manual strings win. */
+export function setBakedUiStrings(strings: Partial<Record<LangCode, UiStrings>> = {}) {
+  bakedStrings = strings
+}
+
 export function t(lang: LangCode, key: UiKey): string {
-  return UI_STRINGS[lang]?.[key] ?? missing(lang, key)
+  return UI_STRINGS[lang]?.[key]?.trim() || bakedStrings[lang]?.[key] || missing(lang, key)
 }
 
 /** Interface keys a language lacks, for the release check. */

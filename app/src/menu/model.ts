@@ -1,5 +1,5 @@
 import type { LangCode } from '../config/languages'
-import { missing } from '../i18n'
+import { missing, type UiKey } from '../i18n'
 import type { DishOrderFields } from './types'
 
 /** Text with a canonical English value and optional translations. */
@@ -30,6 +30,8 @@ export interface MenuData {
   dishes: MenuDish[]
   notes: Record<string, Localized>
   addOns: Record<string, Localized>
+  /** Interface text from DeepL, for languages in `deepl` mode. Manual strings are in i18n/. */
+  ui?: Partial<Record<LangCode, Partial<Record<UiKey, string>>>>
 }
 
 export function localize(text: Localized, lang: LangCode): string {

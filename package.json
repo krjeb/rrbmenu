@@ -13,6 +13,7 @@
     "dev": "npm run dev -w app --",
     "build": "npm run content && npm run build -w app",
     "content": "tsx scripts/build-content.ts",
+    "translate:preview": "tsx scripts/translate-preview.ts",
     "lint": "npm run lint -w app",
     "test": "npm run test -w app && vitest run --root scripts",
     "studio:dev": "npm run dev -w studio --",

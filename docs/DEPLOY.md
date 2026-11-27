@@ -6,7 +6,7 @@
 - **A failed build isn't deployed,** so the previous version stays live. Read the reason in the build log (**Workers & Pages → rrbmenu**).
 - **Branch builds:** Cloudflare also builds other branches and runs `npx wrangler preview` (open beta), which needs the `previews` block in `wrangler.jsonc`. A preview is a separate copy of the site. Its sold-out list doesn't load, because its address isn't a CORS origin.
 - **Backups:** `.github/workflows/backup.yml`, weekly, kept 90 days.
-- **Build variables:** none yet. The Sanity project ID and dataset are public (`studio/project.ts`). M7 adds the DeepL key (as a secret) and M8 adds `LAUNCH_CHECKS=1`. Cloudflare sets `WORKERS_CI=1`, which blocks `--allow-missing`.
+- **Build variables:** none while every language is `manual`. The Sanity project ID and dataset are public (`studio/project.ts`). Before a language uses DeepL, see "Switch a language to DeepL". M8 adds `LAUNCH_CHECKS=1`. Cloudflare sets `WORKERS_CI=1`, which blocks `--allow-missing`.
 
 Vercel was the first choice, but its account verification couldn't be completed (2026-11-26).
 
@@ -88,6 +88,19 @@ In Chrome on the tablet, open https://rrbmenu.ricerepublic.workers.dev, then **�
 - [ ] Publish a dish text change. After the build finishes, the tablet shows it the next time it is on S1.
 
 Turn "Sold out today" back and undo the test change afterwards.
+
+## Switch a language to DeepL
+Typed text always wins, so DeepL fills only empty text: Sanity translation fields and keys in `app/src/i18n/<lang>.json`. To use DeepL where text is already typed, empty it (for interface text, delete the key).
+
+1. **Sanity write token:** sanity.io/manage → project `t8samvw2` → **API → Tokens → Add API token**. Name `Translation cache`, permission **Editor**. An Editor token can change all content: keep it out of chat and the repository. If the Free plan offers no such permission, stop.
+2. Add it to the repo-root `.env` as `SANITY_WRITE_TOKEN=…`, beside `DEEPL_API_KEY`.
+3. Tune in `scripts/translate/settings.ts` and review with `npm run translate:preview -- --lang <lang>` (see `CLAUDE.md`). With the token set, the reviewed translations are saved to Sanity, including ones cached earlier on this computer, and the deploy build reuses them.
+4. Cloudflare: **Workers & Pages → rrbmenu → Settings → Build → Variables and secrets**. Add `DEEPL_API_KEY` and `SANITY_WRITE_TOKEN` as **secrets**. Branch builds may need them too.
+5. Set the language's `mode` to `'deepl'` in `app/src/config/languages.ts`, run `npm run content`, check the app, then push to `main`.
+
+After this, publishing new or changed English text translates it during the build, **without review**. A deploy build that needs a translation but has no write token fails before calling DeepL, so it can't pay for the same text on every build. Deleting `translationCache` documents makes the next run pay for them again.
+
+If the allowance runs out, the build fails and the previous version stays live. Type the missing translations by hand.
 
 ## Testing the hosting locally
 After `npm run build`, `npx wrangler dev` serves `app/dist` the way Cloudflare does, without an account (http://localhost:8787). `npx wrangler deploy --dry-run` checks the config and uploads nothing. The sold-out list doesn't load locally, because port 8787 isn't a CORS origin. After stopping `wrangler dev`, check that the port has closed: its child processes can keep running.

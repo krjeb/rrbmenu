@@ -9,6 +9,7 @@ Offline-capable landscape PWA for Rice Republic Bali's counter tablet: language 
 ## Commands (run from the repo root)
 - `npm run dev`: app dev server (http://localhost:5173). Needs the content build first
 - `npm run content`: bake published Sanity content into `app/public/content/` (`menu.json` and WebP photos; git-ignored). Fails if a released language has missing text. While text is still being entered, use `npm run content -- --allow-missing` (local only; the app shows `⟦…⟧`). `LAUNCH_CHECKS=1` also fails on sample content and missing photos or descriptions
+- `npm run translate:preview -- --lang id`: DeepL review file in `translation-reviews/`; the menu doesn't change. `--dry-run` shows the cost, `--dish "<part of name>"` (repeatable) limits it to some dishes. **It uses the one-time allowance** for uncached text: dry-run first, and tune on a few dishes
 - `npm run build`: content build, then type-check and build the app (this is the deploy build). `npm run build -w app` skips the content build
 - `npm run preview -w app`: serve the built app (http://localhost:4173). The service worker (offline, updates) runs only in a build, not in `npm run dev`. Sanity CORS doesn't allow port 4173, so to load the live sold-out list add `-- --port 5173`, then unregister that service worker in DevTools, or it takes over the dev server
 - `npm run lint`: oxlint
@@ -23,7 +24,8 @@ Offline-capable landscape PWA for Rice Republic Bali's counter tablet: language 
 ## Stack
 - `app/`: Vite + React + TypeScript (npm workspace `@rrb/app`)
 - `studio/`: Sanity Studio (npm workspace `@rrb/studio`). Project ID, dataset and hostname are in `studio/project.ts`. It imports the language, food type and tag lists and their English names from `app/src`, so change them there. The `availability` document ID must not contain a dot (a public dataset hides such documents).
-- `scripts/`: content build (`build-content.ts`, with its tested logic in `content/`) and bulk import. Planned: DeepL
+- `scripts/`: content build (`build-content.ts`, with its tested logic in `content/`), DeepL translation (`translate/`; tuning is in `translate/settings.ts`) and bulk import
+- Translation: a language's `mode` in `app/src/config/languages.ts` is `manual` or `deepl`. In `deepl` mode, typed text still wins; DeepL fills only what is empty. Local keys go in the repo-root `.env` (`DEEPL_API_KEY`, `SANITY_WRITE_TOKEN`); worktrees don't have it
 - Hosting: Cloudflare Workers Free (`rrbmenu.ricerepublic.workers.dev`), static files only, configured in `wrangler.jsonc`; pushes to `main` deploy. All services must stay on free plans. Deploy setup, webhook, backups and restore: `docs/DEPLOY.md`.
 
 ## Rules
