@@ -16,12 +16,19 @@ export interface LanguageSettings {
   customInstructions: string[]
   /** English term → how DeepL must translate it. Synced to the account's one glossary. */
   glossary: Record<string, string>
+  /** Terms from PROTECTED_TERMS that DeepL may translate in this language. */
+  unprotected?: string[]
 }
 
 const defaults = (): LanguageSettings => ({ modelType: 'quality_optimized', customInstructions: [], glossary: {} })
 
 export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
-  id: defaults(),
+  // Developer's wording (2026-11-27). Indonesian has its own word for kway teow.
+  id: {
+    ...defaults(),
+    glossary: { 'Kway Teow': 'Kwetiau', 'Fried eggs': 'Telur mata sapi' },
+    unprotected: ['Kway Teow'],
+  },
   zh: defaults(),
   ko: defaults(),
   ja: defaults(),
@@ -30,8 +37,12 @@ export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
   es: defaults(),
 }
 
-/** Kept exactly as written in every language (case-sensitive, whole words). */
+/** Kept exactly as written (case-sensitive, whole words), unless a language lists it as `unprotected`. */
 export const PROTECTED_TERMS: readonly string[] = ['Republic', 'XO', 'Kway Teow', 'Kampung']
+
+/** The terms kept as written in one language. */
+export const protectedFor = (settings: LanguageSettings, terms: readonly string[] = PROTECTED_TERMS) =>
+  terms.filter((term) => !settings.unprotected?.includes(term))
 
 export type TextKind = 'dishName' | 'description' | 'note' | 'addOn' | 'ui'
 
