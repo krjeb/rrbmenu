@@ -18,7 +18,8 @@ export function LanguagePicker({ onPick, lastUpdated }: Props) {
       lang="en"
     >
       {lastUpdated && (
-        <p className="absolute top-[12px] right-[14px] t-cp-md">
+        // Styled like the menu's "Rate us 5 stars on Google Reviews".
+        <p className="absolute top-[12px] right-[14px] text-white t-cp-sm text-stroke-2.5">
           {lastUpdated}
         </p>
       )}
