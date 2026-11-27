@@ -26,7 +26,13 @@ export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
   // Developer's wording (2026-11-27). Indonesian has its own word for kway teow.
   id: {
     ...defaults(),
-    glossary: { 'Kway Teow': 'Kwetiau', 'Fried eggs': 'Telur mata sapi' },
+    glossary: {
+      'Kway Teow': 'Kwetiau',
+      'Fried eggs': 'Telur mata sapi',
+      'Flat Rice Noodles': 'kwetiau',
+      'Choy Sum': 'choy sum',
+      'Caramelized Soy Sauce': 'kecap asin',
+    },
     unprotected: ['Kway Teow'],
   },
   zh: defaults(),
