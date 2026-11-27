@@ -44,6 +44,7 @@ interface Item {
   lang: TranslatedLang
   source: string
   context: string
+  customInstructions: string[]
   settingsVersion: string
   hash: string
 }
@@ -56,7 +57,11 @@ export function describeRequest(
   terms: readonly string[] = PROTECTED_TERMS,
 ): Item {
   const { lang, source } = request
-  const { modelType, customInstructions, glossary } = settings[lang]
+  const { modelType, glossary, descriptionInstructions = [] } = settings[lang]
+  const customInstructions = [
+    ...settings[lang].customInstructions,
+    ...(request.kind === 'description' ? descriptionInstructions : []),
+  ]
   const context = contextFor(request.kind, request.uiKey)
   const lower = source.toLowerCase()
   const settingsVersion = sha({
@@ -69,7 +74,7 @@ export function describeRequest(
       .filter(([term]) => lower.includes(term.toLowerCase()))
       .sort(([a], [b]) => a.localeCompare(b)),
   }).slice(0, 16)
-  return { lang, source, context, settingsVersion, hash: sha([lang, source, settingsVersion]) }
+  return { lang, source, context, customInstructions, settingsVersion, hash: sha([lang, source, settingsVersion]) }
 }
 
 export interface Plan {
@@ -141,7 +146,7 @@ export function createTranslator(deps: TranslatorDeps) {
         const groups = new Map<string, { item: Item; prepared: Prepared }[]>()
         for (const item of pending) {
           const prepared = protect(item.source, termsFor(item.lang))
-          const key = JSON.stringify([item.lang, item.context, prepared.html])
+          const key = JSON.stringify([item.lang, item.context, item.customInstructions, prepared.html])
           groups.set(key, [...(groups.get(key) ?? []), { item, prepared }])
         }
 
@@ -150,13 +155,13 @@ export function createTranslator(deps: TranslatorDeps) {
           for (let start = 0; start < group.length; start += MAX_TEXTS) {
             const batch = group.slice(start, start + MAX_TEXTS)
             const { item: first, prepared } = batch[0]
-            const { modelType, customInstructions, glossary } = settings[first.lang]
+            const { modelType, glossary } = settings[first.lang]
             const result = await api.translate({
               texts: batch.map((b) => b.prepared.text),
               targetLang: languageConfig(first.lang).deeplTarget,
               context: first.context,
               modelType,
-              customInstructions,
+              customInstructions: first.customInstructions,
               // DeepL rejects a glossary without a dictionary for the target.
               glossaryId: Object.keys(glossary).length ? glossaryId : undefined,
               html: prepared.html,
