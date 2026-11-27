@@ -1,6 +1,7 @@
 /**
  * Content build (M4): bakes the published Sanity content into app/public/content/
- * (menu.json and WebP photos). Needs no token: the dataset is publicly readable.
+ * (menu.json and WebP photos). Reading needs no token: the dataset is publicly readable.
+ * Languages in `deepl` mode are translated first (see translate/setup.ts for the keys).
  *
  *   npm run content                      strict: fails if a released language has missing text
  *   npm run content -- --allow-missing   local development only: the app marks missing text
@@ -10,28 +11,13 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { DATASET, PROJECT_ID } from '../studio/project'
-import {
-  CONTENT_QUERY,
-  blockingProblems,
-  buildMenu,
-  optionsError,
-  type BuildOptions,
-  type RawContent,
-} from './content/buildMenu'
+import { LANGUAGES } from '../app/src/config/languages'
+import { blockingProblems, buildMenu, optionsError, type BuildOptions } from './content/buildMenu'
+import { fetchContent } from './content/fetch'
 import { syncPhotos, writeSafely } from './content/photos'
+import { translatorFromEnvironment } from './translate/setup'
 
 const OUTPUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../app/public/content')
-
-async function fetchContent(): Promise<RawContent> {
-  // The live API, not the CDN: a build triggered by "Publish" must see that change.
-  const url = new URL(`https://${PROJECT_ID}.api.sanity.io/v2025-02-19/data/query/${DATASET}`)
-  url.searchParams.set('query', CONTENT_QUERY)
-  url.searchParams.set('perspective', 'published')
-  const response = await fetch(url, { signal: AbortSignal.timeout(60_000) })
-  if (!response.ok) throw new Error(`Sanity query failed: HTTP ${response.status} ${await response.text()}`)
-  return ((await response.json()) as { result: RawContent }).result
-}
 
 const list = (title: string, lines: string[]) => `${title} (${lines.length}):\n  ${lines.join('\n  ')}`
 
@@ -44,7 +30,21 @@ async function main() {
   const invalid = optionsError(options, process.env)
   if (invalid) throw new Error(invalid)
 
-  const result = buildMenu(await fetchContent())
+  const content = await fetchContent()
+  let result = buildMenu(content)
+
+  // Only languages in `deepl` mode ask for translations. Broken content spends no allowance.
+  if (result.translationRequests.length && !result.errors.length) {
+    const { translator, sharesCache } = translatorFromEnvironment()
+    const { lookup, translated } = await translator.translate(result.translationRequests)
+    result = buildMenu(content, LANGUAGES, { translated: lookup })
+    if (translated && !sharesCache) {
+      console.warn(
+        '\nWARNING: SANITY_WRITE_TOKEN is not set, so the new translations are cached on this computer only. ' +
+          'The deploy build cannot use them yet.',
+      )
+    }
+  }
 
   // Checked before downloading, so a failing build writes nothing.
   const blocking = blockingProblems(result, options)
@@ -75,6 +75,8 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error)
+  // A network error's reason is only in its cause.
+  const cause = error instanceof Error && error.cause instanceof Error ? ` (${error.cause.message})` : ''
+  console.error(error instanceof Error ? error.message + cause : error)
   process.exitCode = 1
 })

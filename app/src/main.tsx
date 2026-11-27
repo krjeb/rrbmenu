@@ -8,9 +8,11 @@ import '@fontsource/inter/700.css'
 import './styles/index.css'
 import App from './App.tsx'
 import { loadMenu } from './menu/loadMenu'
+import { setBakedUiStrings } from './i18n'
 
 // The menu is part of the build, so there is no loading screen: the page stays blank for a moment.
 void loadMenu().then((menu) => {
+  setBakedUiStrings(menu.ui)
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App menu={menu} />

@@ -3,10 +3,12 @@
  * Pure: no network or files (see ../build-content.ts for those).
  */
 import { LANGUAGES, type LangCode, type LanguageConfig } from '../../app/src/config/languages'
-import { missingUiKeys } from '../../app/src/i18n'
+import { missingUiKeys, UI_STRINGS, type UiKey } from '../../app/src/i18n'
 import type { Localized, MenuData, MenuDish, MenuPhoto } from '../../app/src/menu/model'
 import { compareMenuOrder } from '../../app/src/menu/ordering'
 import { FOOD_TYPES, TAGS } from '../../app/src/menu/types'
+import type { TextKind, TranslatedLang } from '../translate/settings'
+import type { TranslationRequest } from '../translate/translator'
 
 type RawText = Partial<Record<string, unknown>> | null | undefined
 
@@ -67,33 +69,77 @@ export interface BuildResult {
   missingText: string[]
   /** Sample content, or missing photos or descriptions: not allowed at launch. */
   launchProblems: string[]
+  /** Text of released `deepl` languages that has no manual translation. */
+  translationRequests: MenuTranslationRequest[]
+}
+
+export interface MenuTranslationRequest extends TranslationRequest {
+  /** Names the text in reports. */
+  where: string
+  /** The typed translation. Only set with `ignoreManual`. */
+  manual?: string
+  /** A description from a dish marked as sample content. */
+  isSample?: boolean
+}
+
+export interface TranslationSource {
+  /** DeepL's result for a request, if there is one. */
+  translated?: (request: TranslationRequest) => string | undefined
+  /** For the preview: request every text of `deepl` languages, even where a manual one exists. */
+  ignoreManual?: boolean
 }
 
 const clean = (value: unknown) => (typeof value === 'string' ? value.trim() : '')
 const isOneOf = <T extends string>(list: readonly T[], value: unknown): value is T =>
   (list as readonly unknown[]).includes(value)
 
-export function buildMenu(content: RawContent, languages: readonly LanguageConfig[] = LANGUAGES): BuildResult {
+export function buildMenu(
+  content: RawContent,
+  languages: readonly LanguageConfig[] = LANGUAGES,
+  translation: TranslationSource = {},
+): BuildResult {
   const errors: string[] = []
   const missingText: string[] = []
   const launchProblems: string[] = []
   const released = languages.filter((l) => l.released).map((l) => l.code)
-  const translated = released.filter((code) => code !== 'en')
+  const translated = released.filter((code): code is TranslatedLang => code !== 'en')
+  const deepl = new Set(languages.filter((l) => l.mode === 'deepl').map((l) => l.code))
+  const translationRequests: MenuTranslationRequest[] = []
 
-  for (const lang of released) {
-    for (const key of missingUiKeys(lang)) missingText.push(`${lang}: interface text "${key}" (app/src/i18n/${lang}.json)`)
+  /**
+   * The translation rule for one string: a manual translation wins; otherwise a language in
+   * `deepl` mode uses DeepL's result. With neither, there is no text.
+   */
+  function translate(request: MenuTranslationRequest, manual: string): string | undefined {
+    if (!deepl.has(request.lang)) return manual || undefined
+    if (translation.ignoreManual) translationRequests.push({ ...request, manual: manual || undefined })
+    else if (!manual) translationRequests.push(request)
+    return manual || translation.translated?.(request)?.trim() || undefined
+  }
+
+  // Interface text: manual strings are part of the app; DeepL's are baked into the menu.
+  const ui: NonNullable<MenuData['ui']> = {}
+  for (const lang of translated) {
+    const absent = new Set<UiKey>(missingUiKeys(lang))
+    for (const key of Object.keys(UI_STRINGS.en!) as UiKey[]) {
+      const manual = absent.has(key) ? '' : UI_STRINGS[lang]![key]!.trim()
+      const where = `interface text "${key}"`
+      const text = translate({ lang, source: UI_STRINGS.en![key]!, kind: 'ui', uiKey: key, where }, manual)
+      if (!text) missingText.push(`${lang}: ${where} (app/src/i18n/${lang}.json)`)
+      else if (!manual) (ui[lang] ??= {})[key] = text
+    }
   }
 
   /**
-   * The translation rule: English plus each released language's manual translation.
-   * (M7 adds DeepL for languages in `deepl` mode, used only where there is no manual text.)
+   * English plus each released language's translation.
    * A missing translation is reported and left out; English never stands in for it.
    */
-  function resolve(en: string, translations: RawText, where: string): Localized {
+  function resolve(en: string, translations: RawText, where: string, kind: TextKind, isSample = false): Localized {
     const text: Localized = { en }
     for (const lang of translated) {
-      const manual = clean(translations?.[lang])
-      if (manual) text[lang] = manual
+      const request = { lang, source: en, kind, where, ...(isSample ? { isSample } : {}) }
+      const result = translate(request, clean(translations?.[lang]))
+      if (result) text[lang] = result
       else missingText.push(`${lang}: ${where}`)
     }
     return text
@@ -103,6 +149,7 @@ export function buildMenu(content: RawContent, languages: readonly LanguageConfi
   function referenced<T extends { _id: string }>(
     documents: T[],
     kind: string,
+    textKind: TextKind,
     read: (document: T) => { label: string; text: RawText },
   ) {
     const byId = new Map(documents.map((d) => [d._id, d]))
@@ -118,7 +165,7 @@ export function buildMenu(content: RawContent, languages: readonly LanguageConfi
         const { label, text: raw } = read(document)
         const en = clean(raw?.en)
         if (!en) errors.push(`${kind} "${label}" has no English text`)
-        text = en ? resolve(en, raw, `${kind} "${label}"`) : null
+        text = en ? resolve(en, raw, `${kind} "${label}"`, textKind) : null
         used.set(id, text)
       }
       return text !== null
@@ -128,8 +175,11 @@ export function buildMenu(content: RawContent, languages: readonly LanguageConfi
     return { use, collect }
   }
 
-  const notes = referenced(content.notes, 'group note', (n) => ({ label: clean(n.title) || n._id, text: n.text }))
-  const addOns = referenced(content.addOns, 'add-on', (a) => ({
+  const notes = referenced(content.notes, 'group note', 'note', (n) => ({
+    label: clean(n.title) || n._id,
+    text: n.text,
+  }))
+  const addOns = referenced(content.addOns, 'add-on', 'addOn', (a) => ({
     label: clean(a.name?.en) || a._id,
     text: a.name,
   }))
@@ -177,13 +227,15 @@ export function buildMenu(content: RawContent, languages: readonly LanguageConfi
       foodType,
       order,
       tags: tags.filter((tag) => isOneOf(TAGS, tag)),
-      name: resolve(name, raw.nameTranslations, `${where} name`),
+      name: resolve(name, raw.nameTranslations, `${where} name`, 'dishName'),
       addOnIds: (raw.addOnIds ?? []).filter((id): id is string => !!id && addOns.use(id, where)),
     }
 
     const description = clean(raw.description?.en)
-    if (description) dish.description = resolve(description, raw.description, `${where} description`)
-    else launchProblems.push(`${where} has no English description`)
+    if (description) {
+      const label = `${where} description`
+      dish.description = resolve(description, raw.description, label, 'description', !!raw.isSample)
+    } else launchProblems.push(`${where} has no English description`)
 
     if (raw.noteId && notes.use(raw.noteId, where)) dish.noteId = raw.noteId
 
@@ -198,11 +250,12 @@ export function buildMenu(content: RawContent, languages: readonly LanguageConfi
   }
 
   return {
-    menu: { dishes, notes: notes.collect(), addOns: addOns.collect() },
+    menu: { dishes, notes: notes.collect(), addOns: addOns.collect(), ...(Object.keys(ui).length ? { ui } : {}) },
     photos: [...photos.values()],
     errors,
     missingText: sortByLanguage(missingText, released),
     launchProblems,
+    translationRequests,
   }
 }
 

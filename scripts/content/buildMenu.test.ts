@@ -127,6 +127,54 @@ describe('missing text', () => {
   })
 })
 
+describe('deepl mode', () => {
+  const languages = LANGUAGES.map((l) => (l.code === 'id' ? { ...l, mode: 'deepl' as const } : l))
+  const partly = () => content(dish({ nameTranslations: undefined }))
+
+  it('asks for nothing while every language is manual', () => {
+    expect(buildMenu(partly()).translationRequests).toEqual([])
+  })
+
+  it('asks only for text without a manual translation', () => {
+    const result = buildMenu(partly(), languages)
+    expect(result.translationRequests).toEqual([
+      { lang: 'id', source: 'Dish A', kind: 'dishName', where: 'dish "Dish A" name' },
+    ])
+    expect(result.missingText).toEqual(['id: dish "Dish A" name'])
+  })
+
+  it('uses DeepL where there is no manual text, and manual text everywhere else', () => {
+    const result = buildMenu(partly(), languages, { translated: () => 'Dari DeepL' })
+    expect(result.missingText).toEqual([])
+    expect(result.menu.dishes[0].name).toEqual({ en: 'Dish A', id: 'Dari DeepL' })
+    expect(result.menu.dishes[0].description).toEqual({ en: 'Tasty.', id: 'Enak.' })
+    expect(result.menu).not.toHaveProperty('ui')
+  })
+
+  it('bakes translated interface text into the menu', () => {
+    const french = LANGUAGES.map((l) =>
+      l.code === 'fr' ? { ...l, released: true, mode: 'deepl' as const } : l,
+    )
+    const result = buildMenu(content(), french, { translated: (r) => `FR ${r.source}` })
+    expect(result.menu.ui?.fr?.allergen).toMatch(/^FR If you have food allergies/)
+    expect(result.menu.ui).not.toHaveProperty('id')
+    expect(result.missingText).toEqual([])
+  })
+
+  it('can request every text, with the manual one alongside, for the preview', () => {
+    const { translationRequests } = buildMenu(content(), languages, { ignoreManual: true })
+    expect(translationRequests).toContainEqual(
+      expect.objectContaining({ source: 'Dish A', manual: 'Hidangan A' }),
+    )
+    expect(translationRequests).toContainEqual(
+      expect.objectContaining({ kind: 'ui', uiKey: 'soldOut', manual: 'Habis' }),
+    )
+    expect(new Set(translationRequests.map((r) => r.kind))).toEqual(
+      new Set(['ui', 'dishName', 'description', 'note', 'addOn']),
+    )
+  })
+})
+
 describe('launch checks', () => {
   const unready = () =>
     buildMenu(content(dish({ description: undefined, photo: null, isSample: true })))
