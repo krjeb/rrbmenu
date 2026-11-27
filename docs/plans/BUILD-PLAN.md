@@ -44,7 +44,7 @@ Cloudflare deploy hook ─> build: fetch content → resolve translations → do
 - `translationCache` (hidden from the Studio menu): DeepL results per language, keyed by a hash of the source text and settings version.
 - Filters and category names are fixed interface text, not documents. Recommended, Spicy and Vegetarian come from tags.
 
-**Translation rule for each string:** a manual translation (Sanity field or `<lang>.json`) wins. Otherwise, in `deepl` mode, use a cached DeepL result, then call DeepL. If a released language is still missing text, the build fails. The DeepL credit appears only when the current language shows any DeepL text.
+**Translation rule for each string:** a manual translation (Sanity field or `<lang>.json`) wins. Otherwise, in `deepl` mode, use a cached DeepL result, then call DeepL. If a released language is still missing text, the build fails.
 
 ## Milestones (each ends with a commit and a check on the Tab S7 FE)
 **M0. Setup.** `git init`; fill `.gitignore` (`node_modules`, `dist`, `.env*`, `.claude/settings.local.json`); scaffold workspaces; add `CLAUDE.md` (commands, rules, link to SPEC); copy this plan to `docs/plans/`; update SPEC with the decisions and limits above. You create a private GitHub repo with `gh` under your personal account. I won't move your existing files.
@@ -61,7 +61,7 @@ Cloudflare deploy hook ─> build: fetch content → resolve translations → do
 
 **M6. Deploy.** Create the Cloudflare Worker `rrbmenu` (static files only, `wrangler.jsonc`), connected to GitHub, at `rrbmenu.ricerepublic.workers.dev`. Add that address to Sanity's CORS origins. Add a deploy hook and a Sanity webhook filtered with `_type in ["dish","dishNote","addOn"]` (only the types the content build reads, so sold-out changes, the translation cache and photo uploads don't rebuild). Add the weekly backup Action (`sanity dataset export`, kept as a 90-day artifact). Install the app on the Tab S7 FE. Steps: `docs/DEPLOY.md`.
 
-**M7. DeepL (after your API key tests in SPEC section 12).** DeepL client using `api-free` or `api` (from your test); glossary sync; `context` and protected terms (`translate="no"`); cache in Sanity; `npm run translate:preview -- --lang id` writes a review file for Gemini without publishing. Switch a language to `deepl` mode when you're satisfied. Design the credit placement first.
+**M7. DeepL (after your API key tests in SPEC section 12).** DeepL client using `api-free` or `api` (from your test); glossary sync; `context` and protected terms (`translate="no"`); cache in Sanity; `npm run translate:preview -- --lang id` writes a review file for Gemini without publishing. Switch a language to `deepl` mode when you're satisfied.
 
 **M8. Launch.** Turn on `LAUNCH_CHECKS`; check the counter tablet; write the staff guide (mark sold out, publish, sign out); set up the staff Administrator accounts.
 

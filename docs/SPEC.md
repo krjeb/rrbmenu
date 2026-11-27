@@ -162,12 +162,6 @@ The client supplies the English descriptions.
 - Fixed interface text (buttons, idle popup and so on) is not editable in Sanity. DeepL translates it at build time.
 - Saving human corrections to DeepL output is out of scope.
 
-### DeepL credit (developer decision)
-If DeepL requires disclosure, the menu will show it in a small space as a small, **non-clickable** credit with DeepL's name and domain (deepl.com).
-- Terms 8.3.3, applied to the Developer plan by 8.3.10, require disclosure by logo or brand name (including the domain) when end users see output that has not been manually modified.
-- Do not assume that a Gemini check without edits counts as manual modification.
-- Placement is not yet designed.
-
 ### DeepL research findings (2026-11-25)
 Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official pages, with URLs and quotes). **F** = follow-up research (official docs and DeepL's GitHub repositories); it has no separate report file. Neither used an API key. These were not independently rechecked when added here. Terms and limits can change.
 
@@ -200,8 +194,9 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 - DeepL may store Developer content permanently (3.3.2). (R, F)
 - The no-training promises found are for paid plans or not clearly tied to Developer. No clear statement either way on Developer training. (R, F)
 - Developer users must not send personal data (8.3.11). (R, F)
-- Use is limited to "internal purposes" (8.1.1), although 8.3 contemplates end-user applications. Explicit permission for commercial use is unconfirmed. (R)
+- Use is limited to "internal purposes" (8.1.1), although 8.3 contemplates end-user applications. The research found no explicit permission for commercial use (R); on 2026-11-27 the developer confirmed it is allowed.
 - Rights in translated output remain with the customer (7.4). (R)
+- Terms 8.3.3 and 8.3.10 call for naming DeepL where end users see unmodified output (R). **A DeepL credit is not a project requirement** (developer decision, 2026-11-27).
 - The terms page shows no effective date. (R)
 
 **Allowance planning (rough estimate, not measured):** one full menu pass may use about 10,000 source characters per target language, or about 70,000 for all seven. Tuning runs also use the allowance, so test on a few dishes and rely on caching.
@@ -274,9 +269,8 @@ Keep the API key out of chat and out of the repository.
 - [ ] API key test: `custom_instructions` with ID first (V1), then RU. Check one other target too, to confirm Developer access.
 - [ ] API key test: glossary, `context` and `model_type` on a few dishes.
 - [ ] API key test: protected brand words, and that tags are not billed.
-- [ ] Confirm the client accepts sending menu text to DeepL under the storage and training terms.
-- [ ] Commercial use on Developer (may need DeepL support).
-- [ ] Before DeepL output reaches customers without manual changes (including tuning builds, if released): recheck term 8.3.3 and any display rules (F did not recheck its wording), then design the credit's placement.
+- [x] The client consents to sending menu text to DeepL under the storage and training terms (confirmed by the developer, 2026-11-27).
+- [x] Commercial use on Developer is allowed (confirmed by the developer, 2026-11-27).
 
 ### Planning
 Resolved in the build plan (`docs/plans/BUILD-PLAN.md`): free-plan limits, backups, translation preview and caching, keeping the previous version live, availability delivery, and applying updates only on S1.
