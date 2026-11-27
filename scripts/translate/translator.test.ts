@@ -161,6 +161,16 @@ describe('cache key', () => {
     expect(key(name('XO Noodles'), SETTINGS, ['XO'])).not.toBe(key(name('XO Noodles')))
     expect(key(name('Noodles'), SETTINGS, ['XO'])).toBe(key(name('Noodles')))
   })
+
+  it('lets one language translate a term the others keep', async () => {
+    const settings = { ...SETTINGS, id: { ...SETTINGS.id, unprotected: ['Kway Teow'] } }
+    const { translator, deepl } = setup({ settings, protectedTerms: ['XO', 'Kway Teow'] })
+    await translator.translate([name('Kway Teow'), { lang: 'ru', source: 'Kway Teow', kind: 'dishName' }])
+    expect(deepl.translate.mock.calls.map(([r]) => [r.targetLang, r.html])).toEqual([
+      ['ID', false],
+      ['RU', true],
+    ])
+  })
 })
 
 describe('Sanity cache', () => {

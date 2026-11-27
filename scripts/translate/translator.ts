@@ -9,7 +9,15 @@ import type { CacheEntry, CacheStore, SanityCache } from './cache'
 import { MAX_TEXTS, type DeepLApi } from './client'
 import { dictionariesFrom, syncGlossary } from './glossary'
 import { billableLength, lostTerms, protect, protectedIn, restore, type Prepared } from './protect'
-import { contextFor, PROTECTED_TERMS, SETTINGS, type LanguageSettings, type TextKind, type TranslatedLang } from './settings'
+import {
+  contextFor,
+  PROTECTED_TERMS,
+  protectedFor,
+  SETTINGS,
+  type LanguageSettings,
+  type TextKind,
+  type TranslatedLang,
+} from './settings'
 
 export interface TranslationRequest {
   lang: TranslatedLang
@@ -56,7 +64,7 @@ export function describeRequest(
     customInstructions,
     context,
     // Only what touches this text, so a new term doesn't retranslate the whole language.
-    protected: [...new Set(protectedIn(source, terms))].sort(),
+    protected: [...new Set(protectedIn(source, protectedFor(settings[lang], terms)))].sort(),
     glossary: Object.entries(glossary)
       .filter(([term]) => lower.includes(term.toLowerCase()))
       .sort(([a], [b]) => a.localeCompare(b)),
@@ -75,6 +83,7 @@ export function createTranslator(deps: TranslatorDeps) {
   const settings = deps.settings ?? SETTINGS
   const terms = deps.protectedTerms ?? PROTECTED_TERMS
   const log = deps.log ?? (() => {})
+  const termsFor = (lang: TranslatedLang) => protectedFor(settings[lang], terms)
 
   async function prepare(requests: TranslationRequest[]) {
     const items = new Map<string, Item>()
@@ -95,7 +104,7 @@ export function createTranslator(deps: TranslatorDeps) {
       if (!shared.has(hash)) unshared.push(entry)
     }
     const pending = [...items.values()].filter((item) => !found.has(item.hash))
-    const characters = pending.reduce((n, item) => n + billableLength(item.source, terms), 0)
+    const characters = pending.reduce((n, item) => n + billableLength(item.source, termsFor(item.lang)), 0)
     return { found, unshared, pending, characters }
   }
 
@@ -131,7 +140,7 @@ export function createTranslator(deps: TranslatorDeps) {
         // One request shares its language, context and tag handling.
         const groups = new Map<string, { item: Item; prepared: Prepared }[]>()
         for (const item of pending) {
-          const prepared = protect(item.source, terms)
+          const prepared = protect(item.source, termsFor(item.lang))
           const key = JSON.stringify([item.lang, item.context, prepared.html])
           groups.set(key, [...(groups.get(key) ?? []), { item, prepared }])
         }
@@ -156,7 +165,7 @@ export function createTranslator(deps: TranslatorDeps) {
             const entries: CacheEntry[] = []
             batch.forEach(({ item, prepared }, index) => {
               const translation = restore(result.translations[index], prepared)
-              const missingTerms = lostTerms(item.source, translation, terms)
+              const missingTerms = lostTerms(item.source, translation, termsFor(item.lang))
               if (!translation || missingTerms.length) {
                 lost.push(
                   `${item.lang}: "${item.source}" → "${translation}"` +

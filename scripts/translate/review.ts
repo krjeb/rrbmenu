@@ -1,7 +1,7 @@
 /** The review file for Gemini (pure): English, DeepL's result and any typed translation. */
 import type { MenuTranslationRequest } from '../content/buildMenu'
 import type { TranslationRequest } from './translator'
-import { PROTECTED_TERMS, type LanguageSettings, type TextKind, type TranslatedLang } from './settings'
+import { protectedFor, type LanguageSettings, type TextKind, type TranslatedLang } from './settings'
 
 const SECTIONS: [TextKind, string][] = [
   ['dishName', 'Dish names'],
@@ -30,7 +30,7 @@ export function reviewFile(
     `- Model: ${settings.modelType}`,
     `- Custom instructions: ${list(settings.customInstructions)}`,
     `- Glossary: ${list(Object.entries(settings.glossary).map(([en, to]) => `${en} → ${to}`))}`,
-    `- Kept as written: ${list([...PROTECTED_TERMS])}`,
+    `- Kept as written: ${list(protectedFor(settings))}`,
   ]
   for (const [kind, title] of SECTIONS) {
     const rows = requests.filter((r) => r.kind === kind)
