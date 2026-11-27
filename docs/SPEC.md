@@ -273,7 +273,7 @@ Before launch (required):
 
 ### DeepL (before integration; findings in section 7)
 Keep the API key out of chat and out of the repository.
-- [ ] Account: remaining allowance and any expiry; whether sign-up asks for a card or can charge automatically (stop before entering payment details); rate limit.
+- [x] Account (checked 2026-11-27): the developer was asked for no card or payment, and the account shows no expiry date and no rate limit (none shown doesn't prove there is none). Allowance at the API tests: 1,000,000 characters, 1,006 used.
 - [x] API key test: which host accepts the key.
 - [x] API key test: `custom_instructions` with ID first (V1), then RU. Check one other target too, to confirm Developer access.
 - [x] API key test: glossary, `context` and `model_type` on a few dishes.
