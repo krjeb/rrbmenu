@@ -26,8 +26,8 @@ export function LanguageControl({ lang, open, onToggle, onChange }: Props) {
           onClick={() => onToggle(false)}
         />
       )}
-      {/* Same share of the width as in Figma (20 and 260 of 1366), so it grows with the sidebar. */}
-      <div className="@container absolute bottom-[16px] left-[1.47%] z-21 w-[19.03%]">
+      {/* Same share of the sidebar as in Figma (20 and 260 of 300), so it grows with the sidebar. */}
+      <div className="@container absolute bottom-[16px] left-[calc(var(--sidebar-width)/15)] z-21 w-[calc(var(--sidebar-width)*13/15)]">
         {open && (
           <ul className="mb-[10px] flex flex-col gap-[8px]">
             {others.map((l) => (
