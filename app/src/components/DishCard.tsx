@@ -1,7 +1,8 @@
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import type { LangCode } from "../config/languages";
 import { useFitText } from "../hooks/useFitText";
 import { t } from "../i18n";
+import { cardNameLines } from "../menu/fitText";
 import { localize, type MenuDish } from "../menu/model";
 import { BanIcon } from "./icons";
 import { TagIcons } from "./TagIcons";
@@ -44,16 +45,20 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
         />
       )}
       {/*
-        At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow". CJK names
-        get 280 px, so that "Republic 炒饭" takes two lines, clear of the photo (as in the mockups).
-        A name that then can't fit gets the full width back. Longer translations shrink (down to
-        28 px) so the name isn't cut off.
+        At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow";
+        longer translations shrink (down to 28 px) so the name isn't cut off. Japanese breaks
+        only where cardNameLines allows, unless the name can't fit that way.
       */}
       <h3
         ref={titleRef}
-        className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] cjk:max-w-[280px] data-relaxed:max-w-[350px]! data-relaxed:[word-break:normal]! p-[2px] text-balance phrase-wrap text-orange-2 t-h3 uppercase text-stroke-2.5"
+        className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] p-[2px] text-balance phrase-wrap text-orange-2 t-h3 uppercase text-stroke-2.5 [&:lang(ja)]:[word-break:keep-all] data-relaxed:[word-break:normal]!"
       >
-        {name}
+        {cardNameLines(name).map((line, index) => (
+          <Fragment key={index}>
+            {index > 0 && <br />}
+            {line}
+          </Fragment>
+        ))}
       </h3>
       {dish.description && (
         <p className="relative mt-[12px] ml-[18px] line-clamp-5 w-[236px] t-bd-sm">

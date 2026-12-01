@@ -32,9 +32,6 @@
   --sidebar-width: 18%;
 }
 
-/* Chinese, Korean and Japanese: cjk:max-w-[280px] */
-@custom-variant cjk (&:is(:lang(zh), :lang(ko), :lang(ja)));
-
 /*
  * Type scale per script. It switches with the lang attribute.
  * --font-en is for the English dish names shown beside a CJK translation: the CJK
