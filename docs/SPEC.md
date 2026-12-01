@@ -289,6 +289,6 @@ Resolved in the build plan (`docs/plans/BUILD-PLAN.md`): free-plan limits, backu
 - [x] Fonts: Inter (EN, ID, RU, FR, ES), Noto Sans SC, KR and JP, all under the SIL Open Font License. Type scale in `app/src/styles/tokens.css`.
 - [x] PNG exports of S1 and the language menu are in `docs/design/`.
 - [ ] Review the Indonesian interface text. Since 2026-12-01 DeepL translates it from English (`app/src/i18n/id.json` is empty); see it with `npm run translate:preview -- --lang id`.
-- [ ] V2: translate Russian, French and Spanish with DeepL (about 15,900 characters for all three; dry run 2026-12-01), review the text, then check fitting with it. Layout was checked only with temporary stand-in text.
+- [ ] V2: review the Russian, French and Spanish text (`npm run translate:preview -- --lang ru`, then `fr` and `es`). DeepL translated all three on 2026-12-01 and the results are cached. With that text, the layout check at 1366×1024 and 1280×800 found one cut-off card name: Russian "Tom Yum Stir Fry".
 - [ ] S1 shows "Last updated … ago" in English, since no language has been chosen yet.
 - [ ] Counter tablet specifications and a test on that device. The Android Studio emulator test with the Redmi Pad 10.61 configuration passed (2026-12-01); a test on the physical tablet is not recorded.

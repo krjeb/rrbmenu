@@ -3,7 +3,8 @@ import type { DeepLApi, Glossary } from './client'
 import { dictionariesFrom, GLOSSARY_NAME, syncGlossary } from './glossary'
 import { SETTINGS } from './settings'
 
-const wanted = dictionariesFrom({ ...SETTINGS, id: { ...SETTINGS.id, glossary: { vegetables: 'sayuran' } } })
+// Only this language, so that tuning settings.ts can't change what these test.
+const wanted = dictionariesFrom({ id: { ...SETTINGS.id, glossary: { vegetables: 'sayuran' } } })
 
 function fakeApi(glossaries: Glossary[], entries = '') {
   return {

@@ -5,6 +5,8 @@ import { SETTINGS } from './settings'
 import { createTranslator, describeRequest, type TranslationRequest, type TranslatorDeps } from './translator'
 
 const name = (source: string): TranslationRequest => ({ lang: 'id', source, kind: 'dishName' })
+/** A second language without tuning, whatever settings.ts holds. */
+const UNTUNED = { modelType: 'quality_optimized' as const, customInstructions: [], glossary: {} }
 
 function memory(initial: CacheEntry[] = []) {
   const entries = [...initial]
@@ -130,7 +132,7 @@ describe('translator', () => {
   })
 
   it('syncs the glossary and uses it only for a language with entries', async () => {
-    const settings = { ...SETTINGS, id: { ...SETTINGS.id, glossary: { rice: 'nasi' } } }
+    const settings = { ...SETTINGS, id: { ...SETTINGS.id, glossary: { rice: 'nasi' } }, ru: UNTUNED }
     const { translator, deepl } = setup({ settings })
     await translator.translate([name('Fried Rice'), { lang: 'ru', source: 'Fried Rice', kind: 'dishName' }])
     expect(deepl.createGlossary).toHaveBeenCalled()
@@ -177,7 +179,7 @@ describe('cache key', () => {
   })
 
   it('lets one language translate a term the others keep', async () => {
-    const settings = { ...SETTINGS, id: { ...SETTINGS.id, unprotected: ['Kway Teow'] } }
+    const settings = { ...SETTINGS, id: { ...SETTINGS.id, unprotected: ['Kway Teow'] }, ru: UNTUNED }
     const { translator, deepl } = setup({ settings, protectedTerms: ['XO', 'Kway Teow'] })
     await translator.translate([name('Kway Teow'), { lang: 'ru', source: 'Kway Teow', kind: 'dishName' }])
     expect(deepl.translate.mock.calls.map(([r]) => [r.targetLang, r.html])).toEqual([
