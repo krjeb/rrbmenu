@@ -24,6 +24,14 @@
   --text-shadow-hard: 4px 4px 0 var(--color-black);
 }
 
+/*
+ * The sidebar's share of the screen width. The menu, the card grid and the
+ * language button all follow it. How the cards fill the rest: menu/gridLayout.ts.
+ */
+:root {
+  --sidebar-width: 22%;
+}
+
 /* Type scale per script. It switches with the lang attribute. */
 @layer base {
   /* Latin and Cyrillic: Inter (EN, ID, RU, FR, ES) */

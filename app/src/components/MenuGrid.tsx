@@ -1,6 +1,18 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import type { LangCode } from "../config/languages";
 import { FIXED_EN, t } from "../i18n";
+import {
+  CARD_WIDTH,
+  COLUMN_GAP,
+  gridLayout,
+  ROW_GAP,
+} from "../menu/gridLayout";
 import type { MenuDish } from "../menu/model";
 import type { Filter } from "../menu/types";
 import { DishCard } from "./DishCard";
@@ -17,13 +29,6 @@ interface Props {
   scrollRef: RefObject<HTMLDivElement | null>;
 }
 
-/*
- * The heading and grid block, centred beside the sidebar: 2 columns (889 px), or
- * 3 columns (1353 px) when there is room for them plus 20 px on each side.
- */
-const CONTENT =
-  "ml-[max(0px,calc((100%-889px)/2))] w-[889px] @min-[1393px]/menu:ml-[calc((100%-1353px)/2)] @min-[1393px]/menu:w-[1353px]";
-
 export function MenuGrid({
   lang,
   filter,
@@ -33,8 +38,13 @@ export function MenuGrid({
   onOpen,
   scrollRef,
 }: Props) {
+  const menuRef = useRef<HTMLDivElement>(null);
+  const { columns, scale, margin } = useGridLayout(menuRef);
+  // The heading and the grid share their side margins.
+  const sides = { marginInline: margin };
+
   return (
-    <section className="absolute inset-y-0 right-0 left-[22%]">
+    <section className="absolute inset-y-0 right-0 left-(--sidebar-width)">
       <p
         className="absolute top-[12px] right-[22px] z-1 text-white t-cp-sm text-stroke-2.5"
         lang="en"
@@ -42,11 +52,14 @@ export function MenuGrid({
         {FIXED_EN.googleReviews}
       </p>
       {/* Everything left of the scroll bar. */}
-      <div className="@container/menu absolute inset-y-0 right-[8px] left-0 flex flex-col">
+      <div
+        className="absolute inset-y-0 right-[8px] left-0 flex flex-col"
+        ref={menuRef}
+      >
         {/* The heading stays put; only the cards below it scroll. */}
         {/* Cards are clipped at the bottom of this 235 px band as they scroll up. */}
         <header className="h-[235px] flex-none">
-          <div className={CONTENT}>
+          <div style={sides}>
             <h2 className="-ml-[4px] pt-[126px] whitespace-nowrap text-white t-h2 uppercase [filter:drop-shadow(0_4px_0_var(--color-black))] text-stroke-2">
               {t(lang, `filter.${filter}`)} ({count})
             </h2>
@@ -56,9 +69,17 @@ export function MenuGrid({
           className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           ref={scrollRef}
         >
-          <div className={CONTENT}>
-            {/* 425 px columns, 39 px apart; rows 36 px apart. The first row starts 275 px from the top. */}
-            <div className="grid grid-cols-[repeat(2,425px)] gap-x-[39px] gap-y-[36px] pt-[40px] pb-[140px] @min-[1393px]/menu:grid-cols-[repeat(3,425px)]">
+          <div className="pt-[40px] pb-[140px]" style={sides}>
+            {/* Drawn at design size, then zoomed to fill the width. The first row starts 275 px from the top. */}
+            <div
+              className="grid w-max"
+              style={{
+                gridTemplateColumns: `repeat(${columns}, ${CARD_WIDTH}px)`,
+                columnGap: COLUMN_GAP,
+                rowGap: ROW_GAP,
+                zoom: scale,
+              }}
+            >
               {dishes.map((d) => (
                 <DishCard
                   key={d.id}
@@ -75,6 +96,24 @@ export function MenuGrid({
       <ScrollIndicator scrollRef={scrollRef} />
     </section>
   );
+}
+
+/** The card layout for the current width of the element. */
+function useGridLayout(ref: RefObject<HTMLDivElement | null>) {
+  const [width, setWidth] = useState(0);
+
+  // Measured before the first paint, so the cards never appear at the wrong size.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => setWidth(el.clientWidth);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return gridLayout(width);
 }
 
 /** Custom scroll bar (Android Chrome ignores scrollbar styling): white track, black thumb. */

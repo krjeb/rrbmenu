@@ -13,11 +13,11 @@ interface Props {
 }
 
 export function Sidebar({ lang, filter, onFilter, thumbnail, dimmed }: Props) {
-  // The sidebar is 22% of the screen width at any size. Text and pills inside it
+  // The sidebar's width is --sidebar-width (styles/tokens.css). Text and pills inside it
   // grow with it: 1cqw is 1% of the sidebar's width. In clamp(min, preferred, max),
   // the max keeps the list from running into the language button.
   return (
-    <nav className="@container absolute inset-y-0 left-0 z-1 w-[22%] border-r-2 border-black bg-orange">
+    <nav className="@container absolute inset-y-0 left-0 z-1 w-(--sidebar-width) border-r-2 border-black bg-orange">
       {/* The list sits below the logo in normal flow, so it moves down as the logo grows. */}
       <div className="mx-auto mt-[40px] grid size-[clamp(200px,67cqw,220px)] place-items-center rounded-full border-2 border-black bg-orange-2 shadow-hard">
         <img className="size-[98%]" src={logo} alt="Rice Republic" />
