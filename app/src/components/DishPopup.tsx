@@ -70,7 +70,7 @@ export function DishPopup({
           <div className="relative z-2 flex min-h-[36px] flex-wrap items-center gap-[8px]">
             {!isEnglish && (
               <p
-                className="mr-[8px] text-white t-h4 uppercase text-stroke-3 drop-shadow-[3px_3px_0_var(--color-black)]"
+                className="mr-[8px] text-white t-h4 font-[family-name:var(--font-en,Inter),sans-serif]! uppercase text-stroke-3 drop-shadow-[3px_3px_0_var(--color-black)]"
                 lang="en"
               >
                 {dish.name.en}
@@ -158,7 +158,7 @@ export function DishPopup({
         </p>
       )}
       {/* Centred, and clear of the language button: long translations take two lines. */}
-      <p className="absolute inset-x-[calc(var(--sidebar-width)+8px)] bottom-[24px] text-center text-balance t-cp-sm text-stroke-2.5">
+      <p className="absolute inset-x-[calc(var(--sidebar-width)+8px)] bottom-[24px] text-center text-balance phrase-wrap t-cp-sm text-stroke-2.5">
         {t(lang, "allergen")}
       </p>
     </div>

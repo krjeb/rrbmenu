@@ -68,7 +68,7 @@ export function Sidebar({ lang, filter, onFilter, thumbnail, dimmed }: Props) {
           })}
         </ul>
         {/* Follows the list, so taller filter rows never overlap it. */}
-        <p className="mt-[24px] ml-[6cqw] w-[85cqw] text-white t-cp-sm text-[length:clamp(16px,5.4cqw,20px)]! text-stroke-2.5">
+        <p className="mt-[24px] ml-[6cqw] w-[85cqw] phrase-wrap text-white t-cp-sm text-[length:clamp(16px,5.4cqw,20px)]! text-stroke-2.5">
           {t(lang, "allergen")}
         </p>
       </div>

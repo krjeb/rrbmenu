@@ -12,7 +12,11 @@ function fitNowAndOnFontLoad(fit: () => void) {
   return () => document.fonts.removeEventListener('loadingdone', fit)
 }
 
-/** Shrinks the element's text, down to `minSize`, until it takes at most `maxLines` lines. */
+/**
+ * Shrinks the element's text, down to `minSize`, until it takes at most `maxLines` lines.
+ * If it can't, the element gets `data-relaxed` and is fitted again: its classes can use
+ * that to give up a preference, such as a narrow width or breaking only between phrases.
+ */
 export function useFitText(
   ref: RefObject<HTMLElement | null>,
   text: string,
@@ -24,9 +28,10 @@ export function useFitText(
       fitNowAndOnFontLoad(() => {
         const el = ref.current
         if (!el) return
+        delete el.dataset.relaxed
         el.style.fontSize = ''
         const base = parseFloat(getComputedStyle(el).fontSize)
-        const size = fitSize(base, minSize, (candidate) => {
+        const fits = (candidate: number) => {
           el.style.fontSize = `${candidate}px`
           const style = getComputedStyle(el)
           const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
@@ -34,7 +39,12 @@ export function useFitText(
           const tallest = parseFloat(style.lineHeight) * (maxLines + 0.5) + padding
           // The width check catches a single word that is wider than the element.
           return el.scrollHeight <= tallest && el.scrollWidth <= el.clientWidth + 1
-        })
+        }
+        let size = fitSize(base, minSize, fits)
+        if (!fits(size)) {
+          el.dataset.relaxed = ''
+          size = fitSize(base, minSize, fits)
+        }
         el.style.fontSize = size === base ? '' : `${size}px`
       }),
     [ref, text, maxLines, minSize],

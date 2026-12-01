@@ -9,7 +9,7 @@ export interface LanguageConfig {
   htmlLang: string
   /** Target code for the DeepL API (M7). */
   deeplTarget: string
-  /** Shown to customers. V1: English and Indonesian. V2 adds Russian, French and Spanish. */
+  /** Shown to customers. V1: English and Indonesian. V2: RU, FR, ES. V3–V5: ZH, KO, JA. */
   released: boolean
   /** `manual`: only typed translations. `deepl`: manual first, then DeepL (M7). */
   mode: 'manual' | 'deepl'
@@ -19,9 +19,9 @@ export interface LanguageConfig {
 export const LANGUAGES: readonly LanguageConfig[] = [
   { code: 'en', endonym: 'English', htmlLang: 'en', deeplTarget: 'EN-US', released: true, mode: 'manual' },
   { code: 'id', endonym: 'B. Indonesia', htmlLang: 'id', deeplTarget: 'ID', released: true, mode: 'deepl' },
-  { code: 'zh', endonym: '简体中文', htmlLang: 'zh-Hans', deeplTarget: 'ZH-HANS', released: false, mode: 'manual' },
-  { code: 'ko', endonym: '한국어', htmlLang: 'ko', deeplTarget: 'KO', released: false, mode: 'manual' },
-  { code: 'ja', endonym: '日本語', htmlLang: 'ja', deeplTarget: 'JA', released: false, mode: 'manual' },
+  { code: 'zh', endonym: '简体中文', htmlLang: 'zh-Hans', deeplTarget: 'ZH-HANS', released: true, mode: 'deepl' },
+  { code: 'ko', endonym: '한국어', htmlLang: 'ko', deeplTarget: 'KO', released: true, mode: 'deepl' },
+  { code: 'ja', endonym: '日本語', htmlLang: 'ja', deeplTarget: 'JA', released: true, mode: 'deepl' },
   { code: 'ru', endonym: 'Русский', htmlLang: 'ru', deeplTarget: 'RU', released: true, mode: 'deepl' },
   { code: 'fr', endonym: 'Français', htmlLang: 'fr', deeplTarget: 'FR', released: true, mode: 'deepl' },
   { code: 'es', endonym: 'Español', htmlLang: 'es', deeplTarget: 'ES', released: true, mode: 'deepl' },

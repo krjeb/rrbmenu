@@ -140,10 +140,13 @@ describe('missing text', () => {
     expect(missingText).toContain('fr: interface text "allergen" (app/src/i18n/fr.json)')
   })
 
-  it('releases V2: DeepL is asked for Russian, French and Spanish, and without it the build fails', () => {
+  it('releases V2 to V5: DeepL is asked for the added languages, and without it the build fails', () => {
     const result = buildMenu(content())
-    expect(LANGUAGES.filter((l) => l.released).map((l) => l.code)).toEqual(['en', 'id', 'ru', 'fr', 'es'])
-    expect(new Set(result.translationRequests.map((r) => r.lang))).toEqual(new Set(['ru', 'fr', 'es']))
+    expect(LANGUAGES.filter((l) => l.released).map((l) => l.code)).toEqual(
+      ['en', 'id', 'zh', 'ko', 'ja', 'ru', 'fr', 'es'],
+    )
+    // The fixture has typed Indonesian text, so DeepL isn't asked for it.
+    expect(new Set(result.translationRequests.map((r) => r.lang))).toEqual(new Set(['zh', 'ko', 'ja', 'ru', 'fr', 'es']))
     expect(blockingProblems(result, strict).map((s) => s.title)).toEqual(['Missing text in released languages'])
   })
 })

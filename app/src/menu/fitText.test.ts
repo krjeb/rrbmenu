@@ -1,5 +1,37 @@
 import { describe, expect, it } from 'vitest'
-import { fitSize, labelScale } from './fitText'
+import { BREAK_POINT, cardNameLines, fitSize, labelScale } from './fitText'
+
+/** Break points shown as "|". */
+const lines = (name: string) => cardNameLines(name).map((line) => line.replaceAll(BREAK_POINT, '|'))
+
+describe('cardNameLines', () => {
+  it.each([
+    ['Republic炒饭', ['Republic', '炒饭']],
+    ['Kampung 볶음밥', ['Kampung', '볶음밥']],
+    ['Republicチャーハン', ['Republic', 'チャーハン']],
+    ['Republicの焼きそば', ['Republicの', '焼きそば']],
+    ['Republic식 볶음 Kway Teow', ['Republic식', '볶음 Kway Teow']],
+    ['Republic炒Kway Teow', ['Republic', '炒Kway Teow']],
+  ])('gives the leading Latin word of %s its own line', (name, expected) => {
+    expect(lines(name)).toEqual(expected)
+  })
+
+  it.each(['和牛炒饭', 'XO炒饭', 'Republic Fried Rice', 'Жареный Kway Teow', 'Kampung goreng'])(
+    'leaves %s as it is',
+    (name) => {
+      expect(lines(name)).toEqual([name])
+    },
+  )
+
+  it.each([
+    ['パイナップルチャーハン', 'パイナップル|チャーハン'],
+    ['カシューナッツチキン', 'カシューナッツ|チキン'],
+    ['エビのパッタイ', 'エビの|パッタイ'],
+    ['チキン・チャウメン', 'チキン・チャウメン'],
+  ])('lets Japanese %s break before the kind of dish', (name, expected) => {
+    expect(lines(name)).toEqual([expected])
+  })
+})
 
 describe('fitSize', () => {
   it('keeps the design size when it fits', () => {

@@ -52,6 +52,14 @@ S1 and the language picker show only released languages, with no "coming soon" e
 
 **V2 (started 2026-12-01):** Russian, French and Spanish are released in the code, in DeepL mode with no typed text. UI reference: the `mu_*` V2 mockups. Where translations don't fit, text shrinks instead of being cut off or overlapping: all sidebar filter labels together, card dish names (2 lines, down to 28 px) and the popup dish name (1 line, down to 48 px). The popup's allergen message wraps between the language button and the right edge. Card descriptions are still cut off after 5 lines; the popup shows them in full.
 
+**V3 to V5 (started 2026-12-01):** at the developer's request, Chinese, Korean and Japanese are added together instead of one at a time. All three are released in the code, in DeepL mode with no typed text. DeepL translated them on 2026-12-01 (15,888 characters billed) and the results are cached in Sanity. Known wording problems are in section 12. UI reference: the S1 and language menu mockups, and the `mu_*` CH, KR and JP mockups.
+- Noto Sans SC, KR and JP (weights 500 and 700) are bundled and saved for offline use. This adds about 15 MB to the first download.
+- English dish names beside a CJK translation use that script's Noto font, as in the mockups.
+- In CJK card names, a leading long Latin word takes its own line ("Republic / 炒饭"), as in the mockups.
+- In headings and other short text, Korean breaks between words and Japanese between phrases. The mockups break inside words. Descriptions wrap as in the mockups.
+- DeepL writes Japanese dish names without spaces. Card names break only at spaces, punctuation and before チャーハン, チャウメン, パッタイ, ブロッコリー or a final チキン (`app/src/menu/fitText.ts`). A name that can't fit that way wraps normally. Check this after Japanese wording changes.
+- Layout check with DeepL's text at 1366×1024 and 1280×800: no CJK card or popup name was cut off or overflowed. Some Korean and Japanese card descriptions are cut off after 5 lines, as in other languages.
+
 ## 5. Customer experience
 
 ### S1: language picker
@@ -293,5 +301,10 @@ Resolved in the build plan (`docs/plans/BUILD-PLAN.md`): free-plan limits, backu
   - Food meaning: RU Tofu Fried Rice description turns "Request to make vegan" into "Please prepare a vegan version". Beef & Broccoli description: FR "filet mignon" often means pork, and ES "solomillo" doesn't say beef. ES Szechuan Fried Rice "salsa de pimienta mala" can read as "bad pepper sauce".
   - Names: RU Chicken and Pork Pad Thai lose "Pad Thai"; RU "Tom Yum Stir Fry" is too long (suggested "Том Ям в воке"); RU "по-рецепту" shouldn't be hyphenated. FR and ES Pad Kra Pao names are inconsistent. ES puts Republic and XO before "Kway Teow".
   - Other: RU "с свиной" should be "со свиной" (Pork Chow Mein and Pork Pad Thai). RU filters and tags differ from the mockups (Рекомендуемое, Вегетарианское, Жарка в воке). FR idle prompt takes five lines. ES uses "tú"; the mockups use "usted".
+- [ ] V3 to V5: review the Chinese, Korean and Japanese text (`npm run translate:preview -- --lang zh`, then `ko` and `ja`; cached text costs nothing). The developer will fix it with the other languages. Known problems (Claude's reading, not a native speaker's check):
+  - **Meat and ingredients, fix first:** ZH "Pork Pad Thai" is 泰式炒河粉, which doesn't say pork (the pork tag and description do). ZH uses 豆豉 (fermented black beans) for tempeh in the tag and the Tempeh Pad Kra Pao name (the mockups use 天贝). KO Beef Pad Kra Pao says 녹두 (mung beans) for green beans; other KO dishes say 풋콩 or 강낭콩.
+  - Vegan request: ZH Tofu Fried Rice "请制作纯素版本" and JA "ヴィーガン仕様での提供を希望" don't read as an option the customer can ask for.
+  - Names: ZH Chicken, Tofu and Vegetable Pad Thai drop 河粉, so they don't read as Pad Thai. ZH Pad Kra Pao names don't say Kra Pao. ZH uses 炒面 for both Chow Mein and Fried Noodles. JA "XO風 Kway Teow" drops "fried". JA and KO spell Pad Kra Pao inconsistently.
+- [ ] V3 to V5: redeploy the Studio (`npm run studio:deploy`), so the three translation fields move out of "Languages not released yet".
 - [ ] S1 shows "Last updated … ago" in English, since no language has been chosen yet.
 - [ ] Counter tablet specifications and a test on that device. The Android Studio emulator test with the Redmi Pad 10.61 configuration passed (2026-12-01); a test on the physical tablet is not recorded.
