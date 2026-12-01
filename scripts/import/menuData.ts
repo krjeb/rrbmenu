@@ -50,8 +50,6 @@ export interface ImportDish {
   /** The dish's own add-ons, without the food type's upgrade. */
   addOns?: AddOnKey[]
   note?: NoteKey
-  /** No cutout exists: borrow this dish's photo and mark the dish as sample content. */
-  borrowPhotoFrom?: string
 }
 
 const fr = (name: string, tags: Tag[], addOns: AddOnKey[]): ImportDish => ({ name, tags, addOns, note: 'fried-rice' })
@@ -78,7 +76,7 @@ export const DISHES: Record<FoodType, ImportDish[]> = {
   noodles: [
     noodles('Republic Fried Noodles', ['recommended', 'chicken']),
     noodles('Republic Fried Kway Teow', ['chicken']),
-    { ...noodles('XO Fried Kway Teow', ['chicken']), borrowPhotoFrom: 'Republic Fried Kway Teow' },
+    noodles('XO Fried Kway Teow', ['chicken', 'shrimp']),
     noodles('Tofu Fried Noodles', ['vegetarian']),
   ],
   'chow-mein': [
@@ -94,6 +92,7 @@ export const DISHES: Record<FoodType, ImportDish[]> = {
     padThai('Vegetable Pad Thai', ['vegetarian']),
   ],
   'stir-fry': [
+    kraPao('Shrimp Pad Kra Pao', ['shrimp']),
     kraPao('Beef Pad Kra Pao', ['beef']),
     kraPao('Pork Pad Kra Pao', ['pork']),
     kraPao('Chicken Pad Kra Pao', ['chicken']),
@@ -102,6 +101,5 @@ export const DISHES: Record<FoodType, ImportDish[]> = {
     { name: 'Cashew Chicken', tags: ['chicken'] },
     { name: 'Kung Pao Chicken', tags: ['spicy', 'chicken'] },
     { name: 'Tom Yum Stir Fry', tags: ['spicy'] },
-    { name: 'Crispy Pork Belly Rice', tags: ['pork'] },
   ],
 }

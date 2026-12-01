@@ -47,7 +47,7 @@ async function findPhotos() {
       })
       .sort((a, b) => a.prefix - b.prefix)
 
-    const expected = DISHES[foodType].filter((dish) => !dish.borrowPhotoFrom).map((dish) => dish.name)
+    const expected = DISHES[foodType].map((dish) => dish.name)
     const found = cutouts.map((cutout) => cutout.name)
     if (found.join('|') !== expected.join('|')) {
       problems.push(
@@ -107,7 +107,7 @@ async function main() {
 
   for (const foodType of FOOD_TYPES) {
     for (const [index, dish] of DISHES[foodType].entries()) {
-      const photo = photos.get(slug(dish.borrowPhotoFrom ?? dish.name))
+      const photo = photos.get(slug(dish.name))
       if (!photo) throw new Error(`No photo for ${dish.name}`)
       const groupAddOn = GROUP_ADD_ONS[foodType]
       const addOns: AddOnKey[] = [...(dish.addOns ?? []), ...(groupAddOn ? [groupAddOn] : [])]
@@ -118,7 +118,6 @@ async function main() {
           `tags: ${dish.tags.join(', ')}`,
           `add-ons: ${addOns.map((key) => ADD_ONS[key]).join('; ')}`,
           dish.note && `note: ${NOTES[dish.note].title}`,
-          dish.borrowPhotoFrom && `SAMPLE: photo of ${dish.borrowPhotoFrom}`,
           existing.has(dishId(dish.name)) && 'exists, left unchanged',
         ]
           .filter(Boolean)
@@ -133,7 +132,7 @@ async function main() {
         tags: dish.tags,
         addOns: addOns.map((key) => ({ _key: key, ...reference(addOnId(key)) })),
         ...(dish.note ? { note: reference(noteId(dish.note)) } : {}),
-        isSample: Boolean(dish.borrowPhotoFrom),
+        isSample: false,
       }))
     }
   }
