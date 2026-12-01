@@ -24,14 +24,17 @@ export interface LanguageSettings {
 
 const defaults = (): LanguageSettings => ({ modelType: 'quality_optimized', customInstructions: [], glossary: {} })
 
+/** The client's English descriptions are in title case; translations shouldn't be. */
+const SENTENCE_CASE =
+  'The English is in title case. Write the translation in sentence case: capitalize only the first word ' +
+  'of each sentence and proper names such as places, brands and dish names.'
+
+const sentenceCase = (): LanguageSettings => ({ ...defaults(), descriptionInstructions: [SENTENCE_CASE] })
+
 export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
   // Developer's wording (2026-11-27). Indonesian has its own word for kway teow.
   id: {
-    ...defaults(),
-    descriptionInstructions: [
-      'The English is in title case. Write the translation in sentence case: capitalize only the first word ' +
-        'of each sentence and proper names such as places, brands and dish names.',
-    ],
+    ...sentenceCase(),
     glossary: {
       'Kway Teow': 'Kwetiau',
       'Flat Rice Noodles': 'kwetiau',
@@ -94,9 +97,42 @@ export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
   zh: defaults(),
   ko: defaults(),
   ja: defaults(),
-  ru: defaults(),
-  fr: defaults(),
-  es: defaults(),
+  // V2: developer-approved wording (2026-12-01). In Russian and French the glossary, not tag
+  // protection, handles XO and Kway Teow: tags would split a whole-name entry such as
+  // "XO Fried Kway Teow", so it would never match.
+  ru: {
+    ...sentenceCase(),
+    glossary: {
+      'Choy Sum': 'чой сум',
+      'Chow Mein': 'Чау мейн',
+      'Chicken Chow Mein': 'Чау мейн с курицей',
+      'Shrimp Chow Mein': 'Чау мейн с креветками',
+      'Pork Chow Mein': 'Чау мейн со свининой',
+      'Beef Pad Kra Pao': 'Пад кра пао с говядиной',
+      'Pork Pad Kra Pao': 'Пад кра пао со свининой',
+      'Chicken Pad Kra Pao': 'Пад кра пао с курицей',
+      'Shrimp Pad Kra Pao': 'Пад кра пао с креветками',
+      'Tempeh Pad Kra Pao': 'Пад кра пао с темпе',
+      'XO Fried Kway Teow': 'Жареный Kway Teow XO',
+      'Fried Kway Teow': 'Жареный Kway Teow',
+      'Kway Teow': 'Kway Teow',
+      XO: 'XO',
+    },
+    unprotected: ['XO', 'Kway Teow'],
+  },
+  fr: {
+    ...sentenceCase(),
+    glossary: {
+      Pickles: 'légumes marinés',
+      'Fried Rice': 'riz sauté',
+      'XO Fried Kway Teow': 'Kway Teow sauté XO',
+      'Fried Kway Teow': 'Kway Teow sauté',
+      'Kway Teow': 'Kway Teow',
+      XO: 'XO',
+    },
+    unprotected: ['XO', 'Kway Teow'],
+  },
+  es: { ...sentenceCase(), glossary: { 'Fried Shallots': 'chalotas fritas' } },
 }
 
 /** Kept exactly as written (case-sensitive, whole words), unless a language lists it as `unprotected`. */
