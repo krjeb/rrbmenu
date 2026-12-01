@@ -76,7 +76,6 @@ export default function App({ menu }: { menu: MenuData }) {
       <MenuGrid
         lang={lang}
         filter={filter}
-        allDishes={menu.dishes}
         dishes={dishes}
         count={filterCount(menu.dishes, filter)}
         soldOut={soldOut}
