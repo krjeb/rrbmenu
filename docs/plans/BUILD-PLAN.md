@@ -33,7 +33,7 @@ Cloudflare deploy hook ─> build: fetch content → resolve translations → do
   - Logic in pure modules: `menu/ordering.ts`, `menu/navigation.ts`, `idle/idleMachine.ts`, `sync/availability.ts`, `sync/appUpdate.ts`
 - `studio/`: Sanity Studio, deployed with `sanity deploy`
 - `scripts/`: `build-content.ts`, `translate/` (DeepL client, cache, preview report), `import-dishes.ts`, `check-content.ts`
-- `docs/`: SPEC, design PNGs, this plan (copied to `docs/plans/BUILD-PLAN.md`), a one-page staff guide
+- `docs/`: SPEC, design PNGs, this plan (copied to `docs/plans/BUILD-PLAN.md`)
 - `.github/workflows/backup.yml`: weekly Sanity export
 
 ## Sanity content model
@@ -63,7 +63,7 @@ Cloudflare deploy hook ─> build: fetch content → resolve translations → do
 
 **M7. DeepL (after your API key tests in SPEC section 12).** DeepL client using `api-free` or `api` (from your test); glossary sync; `context` and protected terms (`translate="no"`); cache in Sanity; `npm run translate:preview -- --lang id` writes a review file for Gemini without publishing. Switch a language to `deepl` mode when you're satisfied (steps in `docs/DEPLOY.md`; it needs a Sanity write token for the cache).
 
-**M8. Launch.** Turn on `LAUNCH_CHECKS`; check the counter tablet; write the staff guide (mark sold out, publish, sign out); set up the staff Administrator accounts.
+**M8. Launch.** Turn on `LAUNCH_CHECKS`; check the counter tablet setup (Redmi Pad 10.61) in the Android Studio emulator; set up a shared staff Administrator account. The developer makes the staff guide outside the repository, in Canva. (Changed 2026-12-01: the plan had staff Administrator accounts and a staff guide written as part of this repository's work. Done that day: launch checks on, emulator test passed, shared account added. Steps: `docs/DEPLOY.md`.)
 
 ## Verification
 - **Vitest:** ordering (food type, then group order, sold-out last); filter counts include sold-out; navigation loops and skips sold-out; idle machine with fake timers (touch resets, popup touches don't, 8-second reset clears state); translation rule and missing-text check; availability applied only on S1.
@@ -72,7 +72,7 @@ Cloudflare deploy hook ─> build: fetch content → resolve translations → do
 - **Devices:** Tab S7 FE via USB (`adb reverse tcp:5173 tcp:5173`, `chrome://inspect`), Android Studio emulator, then the counter tablet. Check install, landscape, screen awake, offline mode (airplane mode) and a sold-out change appearing on S1.
 
 ## Risks and open items
-- **Staff are Administrators** and could delete content or change settings. Mitigations: weekly backups, the staff guide and signing out after changes.
+- **Staff are Administrators,** through one shared account on the counter tablet, and could delete content or change settings. Mitigations: weekly backups, the staff guide and signing out after changes.
 - **Manual translations can go stale** when the English changes. The Studio field help reminds editors to update them.
 - **Figma MCP quota** is low, so I'll work from PNG exports and ask for more when needed.
 - **Text fitting**, the **sidebar height on 16:10** and **popup readability** are confirmed through live tests.

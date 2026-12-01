@@ -227,7 +227,7 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 - The tablet is not locked to the menu; it has other uses.
 - Hosting: Cloudflare Workers Free (static files only), address `rrbmenu.ricerepublic.workers.dev`. It replaced Vercel Hobby on 2026-11-26 because Vercel's account verification couldn't be completed. Cloudflare's terms on business use have not been checked.
 - All services must be strictly free.
-- Counter tablet: bought, unused, in the restaurant. Model, screen size, resolution and Android version are unknown.
+- Counter tablet: Redmi Pad 10.61, in the restaurant. Its Android version is not recorded here.
 - Main development tablet: Samsung Galaxy Tab S7 FE (16:10). The Android Studio emulator is a secondary prototyping and test environment.
 - Team: the developer with Claude. The developer maintains it after launch.
 - No deadline; finish as soon as practical.
@@ -240,7 +240,7 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 | Sanity Free | 20 seats; **only Administrator and Viewer roles** (Viewer is read-only); 2 public datasets; 10k documents; 250k API and 1M API CDN requests a month; 100 GB bandwidth; 2 GROQ webhooks; free Studio hosting; draft history 3 days, no complete history. At a limit the public API is blocked (HTTP 402), not billed. |
 | Cloudflare Workers Free | 3,000 build minutes a month; 1 concurrent build; 20-minute build limit; deploy hooks limited to 10 builds a minute per Worker and 100 per account; requests for static files are free and unlimited. |
 
-**Staff access decision:** staff use Sanity Studio as **Administrators**, the only Free role that can edit. Administrators can also delete content, invite users and change settings. Mitigations: weekly automatic backups (GitHub Actions `sanity dataset export`), a single "Sold out today" document for daily availability, a staff guide, and signing out after changes.
+**Staff access decision:** staff use Sanity Studio through one shared staff account (changed 2026-12-01) with the **Administrator** role, the only Free role that can edit. Administrators can also delete content, invite users and change settings. Mitigations: weekly automatic backups (GitHub Actions `sanity dataset export`), a single "Sold out today" document for daily availability, a staff guide (made by the developer in Canva, outside the repository), and signing out after changes.
 
 ## 10. Offline, loading and errors
 
@@ -288,4 +288,4 @@ Resolved in the build plan (`docs/plans/BUILD-PLAN.md`): free-plan limits, backu
 - [x] PNG exports of S1 and the language menu are in `docs/design/`.
 - [ ] Review the Indonesian interface text not taken from the mockups (`app/src/i18n/id.json`): "Semua" (All), "Habis" (Sold out), the tag names (Sapi, Ayam, Babi, Udang, Tempe), and the screen-reader labels.
 - [ ] S1 shows "Last updated … ago" in English, since no language has been chosen yet.
-- [ ] Counter tablet specifications and a test on that device.
+- [ ] Counter tablet specifications and a test on that device. The Android Studio emulator test with the Redmi Pad 10.61 configuration passed (2026-12-01); a test on the physical tablet is not recorded.
