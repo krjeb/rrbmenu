@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import type { LangCode } from "../config/languages";
 import { t } from "../i18n";
 import { localize, type MenuDish } from "../menu/model";
@@ -11,14 +12,60 @@ interface Props {
   onOpen: (id: string) => void;
 }
 
+/*
+ * 425×251 in the 1366×1024 frame. A card grows when its text needs more than
+ * that; the bottom padding keeps the text clear of the small English name.
+ */
+const CARD_BOX = "min-h-[251px] w-[425px] border-2 border-black pb-[28px]";
+
+/** The text in the card's flow, which decides how tall the card must be. */
+function DishCardText({ dish, lang }: Pick<Props, "dish" | "lang">) {
+  return (
+    <>
+      {/* At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow". */}
+      <h3 className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] p-[2px] text-balance text-orange-2 t-h3 uppercase text-stroke-2.5">
+        {localize(dish.name, lang)}
+      </h3>
+      {dish.description && (
+        <p className="relative mt-[12px] ml-[18px] w-[236px] t-bd-sm">
+          {localize(dish.description, lang)}
+        </p>
+      )}
+    </>
+  );
+}
+
+/**
+ * Invisible copies of every card, stacked in one grid cell, so this element is
+ * as tall as the tallest card in the language.
+ */
+export function DishCardSizer({
+  dishes,
+  lang,
+  ref,
+}: {
+  dishes: MenuDish[];
+  lang: LangCode;
+  ref: Ref<HTMLDivElement>;
+}) {
+  return (
+    <div className="grid w-max items-start" ref={ref}>
+      {dishes.map((d) => (
+        <div key={d.id} className={`${CARD_BOX} [grid-area:1/1]`}>
+          <DishCardText dish={d} lang={lang} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
   const isEnglish = lang === "en";
   return (
     <div
       role="button"
       tabIndex={soldOut ? -1 : 0}
-      // 425×251 card from the 1366×1024 frame.
-      className={`relative block h-[251px] w-[425px] overflow-hidden border-2 border-black bg-white text-left text-black drop-shadow-[3px_3px_0_var(--color-black)] ${
+      className={`${CARD_BOX} relative block overflow-hidden bg-white text-left text-black drop-shadow-[3px_3px_0_var(--color-black)] ${
         soldOut ? "cursor-default" : ""
       }`}
       onClick={() => !soldOut && onOpen(dish.id)}
@@ -38,15 +85,7 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
           loading="lazy"
         />
       )}
-      {/* At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow". */}
-      <h3 className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] p-[2px] text-balance text-orange-2 t-h3 uppercase text-stroke-2.5">
-        {localize(dish.name, lang)}
-      </h3>
-      {dish.description && (
-        <p className="relative mt-[12px] ml-[18px] line-clamp-5 w-[236px] t-bd-sm">
-          {localize(dish.description, lang)}
-        </p>
-      )}
+      <DishCardText dish={dish} lang={lang} />
       {!isEnglish && (
         // Non-English: the canonical English name, small, bottom-left.
         <p
