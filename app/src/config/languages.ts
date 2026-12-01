@@ -18,7 +18,7 @@ export interface LanguageConfig {
 /** In S1 order (as designed). */
 export const LANGUAGES: readonly LanguageConfig[] = [
   { code: 'en', endonym: 'English', htmlLang: 'en', deeplTarget: 'EN-US', released: true, mode: 'manual' },
-  { code: 'id', endonym: 'B. Indonesia', htmlLang: 'id', deeplTarget: 'ID', released: true, mode: 'manual' },
+  { code: 'id', endonym: 'B. Indonesia', htmlLang: 'id', deeplTarget: 'ID', released: true, mode: 'deepl' },
   { code: 'zh', endonym: '简体中文', htmlLang: 'zh-Hans', deeplTarget: 'ZH-HANS', released: false, mode: 'manual' },
   { code: 'ko', endonym: '한국어', htmlLang: 'ko', deeplTarget: 'KO', released: false, mode: 'manual' },
   { code: 'ja', endonym: '日本語', htmlLang: 'ja', deeplTarget: 'JA', released: false, mode: 'manual' },
