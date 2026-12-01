@@ -15,13 +15,11 @@ import {
 } from "../menu/gridLayout";
 import type { MenuDish } from "../menu/model";
 import type { Filter } from "../menu/types";
-import { DishCard, DishCardSizer } from "./DishCard";
+import { DishCard } from "./DishCard";
 
 interface Props {
   lang: LangCode;
   filter: Filter;
-  /** Every dish on the menu: together they set the card height. */
-  allDishes: MenuDish[];
   /** Dishes for the filter, already ordered (sold-out last). */
   dishes: MenuDish[];
   /** Heading count: includes sold-out dishes. */
@@ -34,7 +32,6 @@ interface Props {
 export function MenuGrid({
   lang,
   filter,
-  allDishes,
   dishes,
   count,
   soldOut,
@@ -43,8 +40,6 @@ export function MenuGrid({
 }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
   const { columns, scale, margin } = useGridLayout(menuRef);
-  const sizerRef = useRef<HTMLDivElement>(null);
-  const cardHeight = useCardHeight(sizerRef);
   // The heading and the grid share their side margins.
   const sides = { marginInline: margin };
 
@@ -61,15 +56,6 @@ export function MenuGrid({
         className="absolute inset-y-0 right-[8px] left-0 flex flex-col"
         ref={menuRef}
       >
-        {/* Takes no space. Zoomed like the grid, so its text wraps the same way. */}
-        <div
-          className="invisible absolute size-0 overflow-hidden"
-          aria-hidden="true"
-        >
-          <div style={{ zoom: scale }}>
-            <DishCardSizer dishes={allDishes} lang={lang} ref={sizerRef} />
-          </div>
-        </div>
         {/* The heading stays put; only the cards below it scroll. */}
         {/* Cards are clipped at the bottom of this 235 px band as they scroll up. */}
         <header className="h-[235px] flex-none">
@@ -89,8 +75,6 @@ export function MenuGrid({
               className="grid w-max"
               style={{
                 gridTemplateColumns: `repeat(${columns}, ${CARD_WIDTH}px)`,
-                // Every row has the same height, whichever filter is selected.
-                gridAutoRows: `minmax(${cardHeight}px, 1fr)`,
                 columnGap: COLUMN_GAP,
                 rowGap: ROW_GAP,
                 zoom: scale,
@@ -130,23 +114,6 @@ function useGridLayout(ref: RefObject<HTMLDivElement | null>) {
   }, [ref]);
 
   return gridLayout(width);
-}
-
-/** The sizer's height. It changes with the language, and when the font loads. */
-function useCardHeight(ref: RefObject<HTMLDivElement | null>) {
-  const [height, setHeight] = useState(0);
-
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => setHeight(el.offsetHeight);
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-
-  return height;
 }
 
 /** Custom scroll bar (Android Chrome ignores scrollbar styling): white track, black thumb. */
