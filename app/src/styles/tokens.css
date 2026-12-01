@@ -29,7 +29,7 @@
  * language button all follow it. How the cards fill the rest: menu/gridLayout.ts.
  */
 :root {
-  --sidebar-width: 22%;
+  --sidebar-width: 18%;
 }
 
 /* Type scale per script. It switches with the lang attribute. */
