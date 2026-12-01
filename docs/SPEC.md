@@ -249,15 +249,15 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 
 ## 11. Content and launch readiness
 
-Available now: all 32 English dish names, 31 photos, about 1–3 descriptions, tag icons, and the Recommended, Spicy and Vegetarian lists.
+Available now: all 32 English dish names, 32 photos, about 1–3 descriptions, tag icons, and the Recommended, Spicy and Vegetarian lists.
 
 Photo files (checked 2026-11-25, in the parent folder):
-- `rrb_dish imgs/<group>/NN-Name-transparent.png`: 31 transparent cutouts, the style used in the mockups. The number prefix gives a starting order within each group. **XO Fried Kway Teow has no cutout.** (Corrected 2026-11-26: there is no Tofu Chow Mein.)
+- `rrb_dish imgs/<group>/NN-Name-transparent.png`: 32 transparent cutouts, the style used in the mockups. The number prefix gives a starting order within each group. (Corrected 2026-11-26: there is no Tofu Chow Mein. Changed 2026-12-01: Shrimp Pad Kra Pao replaced Crispy Pork Belly Rice, and XO Fried Kway Teow got its cutout.)
 - `rrb_menu photos_edited/`: 30 rectangular JPGs, not used by the current design.
 - Assets: `rrb_dish icons/` (8 tag SVGs), `rrb_logo/` (4 PNGs), `font-family/` (Lazy Dog only; the mockups' other fonts are still to be supplied).
 
 For prototype and development:
-- Reuse any existing photo for the missing one.
+- Reuse an existing photo for any missing one.
 - Use the available descriptions. Clearly mark any sample or reused text.
 
 Before launch (required):
