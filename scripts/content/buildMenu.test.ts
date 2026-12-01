@@ -1,6 +1,12 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { LANGUAGES } from '../../app/src/config/languages'
 import { blockingProblems, buildMenu, optionsError, type RawContent, type RawDish } from './buildMenu'
+
+// Complete typed interface text, so these tests don't depend on what the real id.json holds.
+vi.mock('../../app/src/i18n/id.json', async () => {
+  const { default: en } = await import('../../app/src/i18n/en.json')
+  return { default: { ...Object.fromEntries(Object.keys(en).map((key) => [key, `ID ${key}`])), soldOut: 'Habis' } }
+})
 
 const dish = (overrides: Partial<RawDish> = {}): RawDish => ({
   _id: 'dish-a',

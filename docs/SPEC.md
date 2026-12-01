@@ -286,6 +286,6 @@ Resolved in the build plan (`docs/plans/BUILD-PLAN.md`): free-plan limits, backu
 - [ ] The tablet is unlocked, so a Chrome session left signed in to Sanity could expose editing to customers. Staff sign out after changes (staff guide).
 - [x] Fonts: Inter (EN, ID, RU, FR, ES), Noto Sans SC, KR and JP, all under the SIL Open Font License. Type scale in `app/src/styles/tokens.css`.
 - [x] PNG exports of S1 and the language menu are in `docs/design/`.
-- [ ] Review the Indonesian interface text not taken from the mockups (`app/src/i18n/id.json`): "Semua" (All), "Habis" (Sold out), the tag names (Sapi, Ayam, Babi, Udang, Tempe), and the screen-reader labels.
+- [ ] Review the Indonesian interface text. Since 2026-12-01 DeepL translates it from English (`app/src/i18n/id.json` is empty); see it with `npm run translate:preview -- --lang id`.
 - [ ] S1 shows "Last updated … ago" in English, since no language has been chosen yet.
 - [ ] Counter tablet specifications and a test on that device. The Android Studio emulator test with the Redmi Pad 10.61 configuration passed (2026-12-01); a test on the physical tablet is not recorded.

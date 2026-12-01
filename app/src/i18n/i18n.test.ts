@@ -19,8 +19,8 @@ describe('interface text', () => {
   })
 
   it('uses baked DeepL text only where there is no manual text', () => {
-    setBakedUiStrings({ ko: { allergen: '알레르기' }, id: { soldOut: 'Terjual habis' } })
+    setBakedUiStrings({ ko: { allergen: '알레르기' }, en: { soldOut: 'Gone' } })
     expect(t('ko', 'allergen')).toBe('알레르기')
-    expect(t('id', 'soldOut')).toBe('Habis')
+    expect(t('en', 'soldOut')).toBe('Sold out')
   })
 })
