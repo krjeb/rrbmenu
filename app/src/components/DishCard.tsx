@@ -44,12 +44,14 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
         />
       )}
       {/*
-        At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow";
-        longer translations shrink (down to 28 px) so the name isn't cut off.
+        At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow". CJK names
+        get 280 px, so that "Republic 炒饭" takes two lines, clear of the photo (as in the mockups).
+        A name that then can't fit gets the full width back. Longer translations shrink (down to
+        28 px) so the name isn't cut off.
       */}
       <h3
         ref={titleRef}
-        className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] p-[2px] text-balance text-orange-2 t-h3 uppercase text-stroke-2.5"
+        className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] cjk:max-w-[280px] data-relaxed:max-w-[350px]! data-relaxed:[word-break:normal]! p-[2px] text-balance phrase-wrap text-orange-2 t-h3 uppercase text-stroke-2.5"
       >
         {name}
       </h3>
@@ -61,7 +63,7 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
       {!isEnglish && (
         // Non-English: the canonical English name, small, bottom-left.
         <p
-          className="absolute -bottom-[1px] left-[1px] max-w-[340px] truncate font-[Inter,sans-serif] text-[20px] leading-none font-bold tracking-[-0.02em] text-orange-2 uppercase text-stroke-1"
+          className="absolute -bottom-[1px] left-[1px] max-w-[340px] truncate font-[family-name:var(--font-en,Inter),sans-serif] text-[20px] leading-none font-bold tracking-[-0.02em] text-orange-2 uppercase text-stroke-1"
           lang="en"
         >
           {dish.name.en}

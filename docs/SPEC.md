@@ -52,6 +52,13 @@ S1 and the language picker show only released languages, with no "coming soon" e
 
 **V2 (started 2026-12-01):** Russian, French and Spanish are released in the code, in DeepL mode with no typed text. UI reference: the `mu_*` V2 mockups. Where translations don't fit, text shrinks instead of being cut off or overlapping: all sidebar filter labels together, card dish names (2 lines, down to 28 px) and the popup dish name (1 line, down to 48 px). The popup's allergen message wraps between the language button and the right edge. Card descriptions are still cut off after 5 lines; the popup shows them in full.
 
+**V3 to V5 (started 2026-12-01):** at the developer's request, Chinese, Korean and Japanese are added together instead of one at a time. All three are released in the code, in DeepL mode with no typed text. As of 2026-12-01 DeepL hasn't translated them yet (see section 12). UI reference: the S1 and language menu mockups, and the `mu_*` CH, KR and JP mockups.
+- Noto Sans SC, KR and JP (weights 500 and 700) are bundled and saved for offline use. This adds about 15 MB to the first download.
+- English dish names beside a CJK translation use that script's Noto font, as in the mockups.
+- CJK card dish names get a narrower area (280 px), so "Republic 炒饭" takes two lines. A name that can't fit there gets the full 350 px.
+- In headings and other short text, Korean breaks between words and Japanese between phrases. The mockups break inside words. Descriptions wrap as in the mockups.
+- The layout was checked at 1366×1024 and 1280×800 with stand-in text (the mockups' strings and made-up long dish names), not with DeepL's translations.
+
 ## 5. Customer experience
 
 ### S1: language picker
@@ -293,5 +300,7 @@ Resolved in the build plan (`docs/plans/BUILD-PLAN.md`): free-plan limits, backu
   - Food meaning: RU Tofu Fried Rice description turns "Request to make vegan" into "Please prepare a vegan version". Beef & Broccoli description: FR "filet mignon" often means pork, and ES "solomillo" doesn't say beef. ES Szechuan Fried Rice "salsa de pimienta mala" can read as "bad pepper sauce".
   - Names: RU Chicken and Pork Pad Thai lose "Pad Thai"; RU "Tom Yum Stir Fry" is too long (suggested "Том Ям в воке"); RU "по-рецепту" shouldn't be hyphenated. FR and ES Pad Kra Pao names are inconsistent. ES puts Republic and XO before "Kway Teow".
   - Other: RU "с свиной" should be "со свиной" (Pork Chow Mein and Pork Pad Thai). RU filters and tags differ from the mockups (Рекомендуемое, Вегетарианское, Жарка в воке). FR idle prompt takes five lines. ES uses "tú"; the mockups use "usted".
+- [ ] V3 to V5: translate Chinese, Korean and Japanese with DeepL, about 5,300 characters each (dry run, 2026-12-01). Review them with `npm run translate:preview -- --lang zh`, then `ko` and `ja`, and repeat the layout check with that text. Until they are translated with `SANITY_WRITE_TOKEN` set, a deploy build needs the DeepL key and write token to translate them itself, without review. Without those, it fails and the previous version stays live.
+- [ ] V3 to V5: redeploy the Studio (`npm run studio:deploy`), so the three translation fields move out of "Languages not released yet".
 - [ ] S1 shows "Last updated … ago" in English, since no language has been chosen yet.
 - [ ] Counter tablet specifications and a test on that device. The Android Studio emulator test with the Redmi Pad 10.61 configuration passed (2026-12-01); a test on the physical tablet is not recorded.

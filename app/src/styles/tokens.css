@@ -32,7 +32,14 @@
   --sidebar-width: 18%;
 }
 
-/* Type scale per script. It switches with the lang attribute. */
+/* Chinese, Korean and Japanese: cjk:max-w-[280px] */
+@custom-variant cjk (&:is(:lang(zh), :lang(ko), :lang(ja)));
+
+/*
+ * Type scale per script. It switches with the lang attribute.
+ * --font-en is for the English dish names shown beside a CJK translation: the CJK
+ * mockups set them in that script's Noto font. Elsewhere it is unset (Inter).
+ */
 @layer base {
   /* Latin and Cyrillic: Inter (EN, ID, RU, FR, ES) */
   :root,
@@ -62,9 +69,10 @@
     --cp-sm-ls: 0.025em;
   }
 
-  /* Simplified Chinese: Noto Sans SC (font files added with V3) */
+  /* Simplified Chinese: Noto Sans SC */
   :lang(zh) {
     --font: 'Noto Sans SC', 'Inter', sans-serif;
+    --font-en: 'Noto Sans SC';
     --h2: 700 84px/1.15 var(--font);
     --h2-ls: -0.06em;
     --h3: 700 42px/1 var(--font);
@@ -85,9 +93,10 @@
     --cp-sm-ls: 0.06em;
   }
 
-  /* Korean: Noto Sans KR (font files added with V4) */
+  /* Korean: Noto Sans KR */
   :lang(ko) {
     --font: 'Noto Sans KR', 'Inter', sans-serif;
+    --font-en: 'Noto Sans KR';
     --h2: 700 84px/1.15 var(--font);
     --h2-ls: -0.04em;
     --h3: 700 42px/1 var(--font);
@@ -108,9 +117,10 @@
     --cp-sm-ls: 0.06em;
   }
 
-  /* Japanese: Noto Sans JP (font files added with V5) */
+  /* Japanese: Noto Sans JP */
   :lang(ja) {
     --font: 'Noto Sans JP', 'Inter', sans-serif;
+    --font-en: 'Noto Sans JP';
     --h2: 700 84px/1 var(--font);
     --h2-ls: -0.04em;
     --h3: 700 42px/1 var(--font);
@@ -176,6 +186,21 @@
 @utility t-cp-sm {
   font: var(--cp-sm);
   letter-spacing: var(--cp-sm-ls);
+}
+
+/*
+ * For headings and other short text: Korean breaks between words instead of inside
+ * them, and Japanese between phrases. Dish descriptions wrap as in the mockups.
+ */
+@utility phrase-wrap {
+  &:lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  &:lang(ja) {
+    word-break: auto-phrase;
+  }
 }
 
 /*

@@ -6,7 +6,7 @@
 - **A failed build isn't deployed,** so the previous version stays live. Read the reason in the build log (**Workers & Pages → rrbmenu**).
 - **Branch builds:** Cloudflare also builds other branches and runs `npx wrangler preview` (open beta), which needs the `previews` block in `wrangler.jsonc`. A preview is a separate copy of the site. Its sold-out list doesn't load, because its address isn't a CORS origin.
 - **Backups:** `.github/workflows/backup.yml`, weekly, kept 90 days.
-- **Build variables:** `LAUNCH_CHECKS=1` (on since 2026-12-01; see "Launch checks"). A language in `deepl` mode (Indonesian, Russian, French, Spanish) also uses the secrets in "Switch a language to DeepL". The Sanity project ID and dataset are public (`studio/project.ts`). Cloudflare sets `WORKERS_CI=1`, which blocks `--allow-missing`.
+- **Build variables:** `LAUNCH_CHECKS=1` (on since 2026-12-01; see "Launch checks"). A language in `deepl` mode (every language except English) also uses the secrets in "Switch a language to DeepL". The Sanity project ID and dataset are public (`studio/project.ts`). Cloudflare sets `WORKERS_CI=1`, which blocks `--allow-missing`.
 
 Vercel was the first choice, but its account verification couldn't be completed (2026-11-26).
 
