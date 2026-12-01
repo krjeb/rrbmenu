@@ -13,7 +13,7 @@ export function IdlePrompt({ lang, secondsLeft, onKeepBrowsing }: Props) {
     <div className="absolute inset-0 z-30 grid place-items-center bg-dim-idle" role="alertdialog" aria-modal="true" aria-labelledby="idle-title">
       <div className="relative flex min-h-[249px] w-[425px] flex-col items-center justify-between border-2 border-black bg-white px-[12px] pt-[58px] pb-[12px] text-black shadow-hard">
         <span className="absolute top-[8px] right-[8px] text-grey t-cp-md">{secondsLeft}</span>
-        <p id="idle-title" className="max-w-[300px] text-center t-h4 font-bold!">
+        <p id="idle-title" className="max-w-[300px] text-center text-balance t-h4 font-bold!">
           {t(lang, 'idle.title')}
         </p>
         <button type="button" className="mt-[40px] h-[46px] self-end border-2 border-black bg-orange-2 px-[14px] text-black t-subtitle" onClick={onKeepBrowsing}>

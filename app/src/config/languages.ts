@@ -9,7 +9,7 @@ export interface LanguageConfig {
   htmlLang: string
   /** Target code for the DeepL API (M7). */
   deeplTarget: string
-  /** Shown to customers. V1: English and Indonesian. */
+  /** Shown to customers. V1: English and Indonesian. V2 adds Russian, French and Spanish. */
   released: boolean
   /** `manual`: only typed translations. `deepl`: manual first, then DeepL (M7). */
   mode: 'manual' | 'deepl'
@@ -22,9 +22,9 @@ export const LANGUAGES: readonly LanguageConfig[] = [
   { code: 'zh', endonym: '简体中文', htmlLang: 'zh-Hans', deeplTarget: 'ZH-HANS', released: false, mode: 'manual' },
   { code: 'ko', endonym: '한국어', htmlLang: 'ko', deeplTarget: 'KO', released: false, mode: 'manual' },
   { code: 'ja', endonym: '日本語', htmlLang: 'ja', deeplTarget: 'JA', released: false, mode: 'manual' },
-  { code: 'ru', endonym: 'Русский', htmlLang: 'ru', deeplTarget: 'RU', released: false, mode: 'manual' },
-  { code: 'fr', endonym: 'Français', htmlLang: 'fr', deeplTarget: 'FR', released: false, mode: 'manual' },
-  { code: 'es', endonym: 'Español', htmlLang: 'es', deeplTarget: 'ES', released: false, mode: 'manual' },
+  { code: 'ru', endonym: 'Русский', htmlLang: 'ru', deeplTarget: 'RU', released: true, mode: 'deepl' },
+  { code: 'fr', endonym: 'Français', htmlLang: 'fr', deeplTarget: 'FR', released: true, mode: 'deepl' },
+  { code: 'es', endonym: 'Español', htmlLang: 'es', deeplTarget: 'ES', released: true, mode: 'deepl' },
 ]
 
 export const RELEASED_LANGUAGES = LANGUAGES.filter((l) => l.released)

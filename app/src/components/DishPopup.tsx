@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import type { LangCode } from "../config/languages";
+import { useFitText } from "../hooks/useFitText";
 import { t } from "../i18n";
 import { localize, type MenuData, type MenuDish } from "../menu/model";
 import type { PopupPosition } from "../menu/navigation";
@@ -33,6 +34,10 @@ export function DishPopup({
   const addOns = dish.addOnIds.map((id) => menu.addOns[id]).filter(Boolean);
   const tags = TAGS.filter((tag) => dish.tags.includes(tag));
   const canStep = (position?.total ?? 0) > 1;
+  const name = localize(dish.name, lang);
+  // One line: the photo would cover a second one.
+  const nameRef = useRef<HTMLHeadingElement>(null);
+  useFitText(nameRef, name, 1, 48);
 
   return (
     <div
@@ -85,8 +90,11 @@ export function DishPopup({
               </span>
             ))}
           </div>
-          <h2 className="relative mt-[4px] text-orange-2 t-h2 uppercase text-shadow-hard text-stroke-6">
-            {localize(dish.name, lang)}
+          <h2
+            ref={nameRef}
+            className="relative mt-[4px] text-orange-2 t-h2 uppercase text-shadow-hard text-stroke-6"
+          >
+            {name}
           </h2>
         </div>
         <div className="absolute top-[348px] left-[653px] flex w-[536px] flex-col gap-[20px]">
@@ -149,7 +157,8 @@ export function DishPopup({
           {position.index} / {position.total}
         </p>
       )}
-      <p className="absolute inset-x-0 bottom-[24px] text-center t-cp-sm text-stroke-2.5">
+      {/* Centred, and clear of the language button: long translations take two lines. */}
+      <p className="absolute inset-x-[calc(var(--sidebar-width)+8px)] bottom-[24px] text-center text-balance t-cp-sm text-stroke-2.5">
         {t(lang, "allergen")}
       </p>
     </div>

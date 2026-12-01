@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 // Noto Sans SC/KR/JP are added with V3–V5.
 import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
+import '@fontsource/inter/600-italic.css'
 import '@fontsource/inter/700.css'
 import './styles/index.css'
 import App from './App.tsx'

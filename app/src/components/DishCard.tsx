@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import type { LangCode } from "../config/languages";
+import { useFitText } from "../hooks/useFitText";
 import { t } from "../i18n";
 import { localize, type MenuDish } from "../menu/model";
 import { BanIcon } from "./icons";
@@ -13,6 +15,9 @@ interface Props {
 
 export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
   const isEnglish = lang === "en";
+  const name = localize(dish.name, lang);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useFitText(titleRef, name, 2, 28);
   return (
     <div
       role="button"
@@ -38,9 +43,15 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
           loading="lazy"
         />
       )}
-      {/* At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow". */}
-      <h3 className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] p-[2px] text-balance text-orange-2 t-h3 uppercase text-stroke-2.5">
-        {localize(dish.name, lang)}
+      {/*
+        At most 2 lines. 350 px fits the longest English name, "Republic Fried Kway Teow";
+        longer translations shrink (down to 28 px) so the name isn't cut off.
+      */}
+      <h3
+        ref={titleRef}
+        className="relative mt-[14px] ml-[16px] line-clamp-2 max-w-[350px] p-[2px] text-balance text-orange-2 t-h3 uppercase text-stroke-2.5"
+      >
+        {name}
       </h3>
       {dish.description && (
         <p className="relative mt-[12px] ml-[18px] line-clamp-5 w-[236px] t-bd-sm">

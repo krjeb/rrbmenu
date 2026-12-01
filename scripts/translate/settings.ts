@@ -24,14 +24,17 @@ export interface LanguageSettings {
 
 const defaults = (): LanguageSettings => ({ modelType: 'quality_optimized', customInstructions: [], glossary: {} })
 
+/** The client's English descriptions are in title case; translations shouldn't be. */
+const SENTENCE_CASE =
+  'The English is in title case. Write the translation in sentence case: capitalize only the first word ' +
+  'of each sentence and proper names such as places, brands and dish names.'
+
+const sentenceCase = (): LanguageSettings => ({ ...defaults(), descriptionInstructions: [SENTENCE_CASE] })
+
 export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
   // Developer's wording (2026-11-27). Indonesian has its own word for kway teow.
   id: {
-    ...defaults(),
-    descriptionInstructions: [
-      'The English is in title case. Write the translation in sentence case: capitalize only the first word ' +
-        'of each sentence and proper names such as places, brands and dish names.',
-    ],
+    ...sentenceCase(),
     glossary: {
       'Kway Teow': 'Kwetiau',
       'Flat Rice Noodles': 'kwetiau',
@@ -94,9 +97,9 @@ export const SETTINGS: Record<TranslatedLang, LanguageSettings> = {
   zh: defaults(),
   ko: defaults(),
   ja: defaults(),
-  ru: defaults(),
-  fr: defaults(),
-  es: defaults(),
+  ru: sentenceCase(),
+  fr: sentenceCase(),
+  es: sentenceCase(),
 }
 
 /** Kept exactly as written (case-sensitive, whole words), unless a language lists it as `unprotected`. */

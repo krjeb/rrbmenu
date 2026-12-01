@@ -1,12 +1,15 @@
 import type { LangCode } from '../config/languages'
 import en from './en.json'
+import es from './es.json'
+import fr from './fr.json'
 import id from './id.json'
+import ru from './ru.json'
 
 export type UiKey = keyof typeof en
 type UiStrings = Partial<Record<UiKey, string>>
 
-/** Manual interface translations. Unreleased languages are added with their release (V2–V5). */
-export const UI_STRINGS: Partial<Record<LangCode, UiStrings>> = { en, id }
+/** Manual interface translations. Unreleased languages are added with their release (V3–V5). */
+export const UI_STRINGS: Partial<Record<LangCode, UiStrings>> = { en, id, ru, fr, es }
 
 /** English-only text, by design: shown on S1 before a language is chosen, or kept in English everywhere. */
 export const FIXED_EN = {
