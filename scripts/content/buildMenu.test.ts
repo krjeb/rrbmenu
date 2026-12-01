@@ -132,7 +132,8 @@ describe('deepl mode', () => {
   const partly = () => content(dish({ nameTranslations: undefined }))
 
   it('asks for nothing while every language is manual', () => {
-    expect(buildMenu(partly()).translationRequests).toEqual([])
+    const manual = LANGUAGES.map((l) => ({ ...l, mode: 'manual' as const }))
+    expect(buildMenu(partly(), manual).translationRequests).toEqual([])
   })
 
   it('asks only for text without a manual translation', () => {
