@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { RELEASED_LANGUAGES, type LangCode } from "../config/languages";
-import logo from "../assets/logo-yellow.webp";
+import { AnimatedLogo } from "./AnimatedLogo";
 
 interface Props {
   onPick: (lang: LangCode) => void;
@@ -24,7 +24,7 @@ export function LanguagePicker({ onPick, lastUpdated }: Props) {
         </p>
       )}
       {/* The logo file has transparent padding; at 328 px its artwork matches the 1366×1024 frame. */}
-      <img className="size-[328px]" src={logo} alt="Rice Republic" />
+      <AnimatedLogo className="size-[328px]" />
       {/* Four buttons per row, as designed for 8 languages: 4 × 200 px + 3 × 60 px. */}
       <ul className="mt-[17px] flex max-w-[980px] flex-wrap justify-center gap-x-[60px] gap-y-[32px]">
         {RELEASED_LANGUAGES.map((l) => (

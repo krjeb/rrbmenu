@@ -4,7 +4,7 @@ import { useFitLabels } from "../hooks/useFitText";
 import { t } from "../i18n";
 import { FILTERS, type Filter } from "../menu/types";
 import { SLIDE_EASING, SLIDE_MS, photoTimings } from "../sidebar/motion";
-import logo from "../assets/logo-yellow.webp";
+import { AnimatedLogo } from "./AnimatedLogo";
 
 interface Props {
   lang: LangCode;
@@ -166,7 +166,7 @@ export function Sidebar({ lang, filter, onFilter, thumbnail, dimmed }: Props) {
     <nav className="@container absolute inset-y-0 left-0 z-1 w-(--sidebar-width) border-r-2 border-black bg-orange">
       {/* The list sits below the logo in normal flow, so it moves down as the logo grows. */}
       <div className="mx-auto mt-[40px] grid size-[clamp(200px,67cqw,220px)] place-items-center rounded-full border-2 border-black bg-orange-2 shadow-hard">
-        <img className="size-[98%]" src={logo} alt="Rice Republic" />
+        <AnimatedLogo className="size-[98%]" />
       </div>
       <div className="mt-[31px]">
         <ul className="relative w-[91cqw]" ref={listRef}>
