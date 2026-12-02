@@ -237,3 +237,20 @@
     }
   }
 }
+
+/* Idle prompt: the countdown ring runs down over the whole countdown (duration and start set inline). */
+@layer components {
+  .idle-ring {
+    animation-name: idle-ring-shrink;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+  @keyframes idle-ring-shrink {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: var(--ring-length);
+    }
+  }
+}

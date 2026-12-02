@@ -139,8 +139,13 @@ export default function App({ menu }: { menu: MenuData }) {
           <LanguagePicker lastUpdated={lastUpdated} onPick={() => {}} picked={lang} />
         </DoorTransition>
       )}
-      {idle.secondsLeft !== null && (
-        <IdlePrompt lang={lang} secondsLeft={idle.secondsLeft} onKeepBrowsing={idle.keepBrowsing} />
+      {idle.secondsLeft !== null && idle.state.phase === 'prompt' && (
+        <IdlePrompt
+          lang={lang}
+          secondsLeft={idle.secondsLeft}
+          startedAt={idle.state.promptStartedAt}
+          onKeepBrowsing={idle.keepBrowsing}
+        />
       )}
     </div>
   )
