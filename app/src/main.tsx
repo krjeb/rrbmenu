@@ -5,7 +5,6 @@ import { createRoot } from 'react-dom/client'
 // parts that the text on screen uses. The service worker precaches every part.
 import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
-import '@fontsource/inter/600-italic.css'
 import '@fontsource/inter/700.css'
 import '@fontsource/noto-sans-sc/500.css'
 import '@fontsource/noto-sans-sc/700.css'
