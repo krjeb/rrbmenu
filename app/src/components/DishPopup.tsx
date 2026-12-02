@@ -5,7 +5,11 @@ import { t } from "../i18n";
 import { localize, type MenuData, type MenuDish } from "../menu/model";
 import type { PopupPosition } from "../menu/navigation";
 import { TAGS } from "../menu/types";
-import { POPUP_CLOSE_MS, POPUP_OPEN_MS } from "../popup/presence";
+import {
+  CLOSE_ICON_TURN_DEG,
+  POPUP_CLOSE_MS,
+  POPUP_OPEN_MS,
+} from "../popup/presence";
 import {
   PHOTO_IN_DELAY_MS,
   PHOTO_IN_MS,
@@ -182,7 +186,14 @@ export function DishPopup({
         aria-label={t(lang, "a11y.close")}
         onClick={onClose}
       >
-        <CloseIcon className="size-[56px]" />
+        {/* Turns a quarter as the popup fades out. */}
+        <CloseIcon
+          className="size-[56px]"
+          style={{
+            transform: `rotate(${exiting ? CLOSE_ICON_TURN_DEG : 0}deg)`,
+            transition: `transform ${POPUP_CLOSE_MS}ms ease-in`,
+          }}
+        />
       </button>
 
       {canStep && (

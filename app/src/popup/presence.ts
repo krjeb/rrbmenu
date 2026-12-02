@@ -1,6 +1,8 @@
 /** The popup fades in quickly; closing is quicker still, but not abrupt. */
 export const POPUP_OPEN_MS = 160
 export const POPUP_CLOSE_MS = 120
+/** How far the X turns while the popup closes; it takes the same time as the fade-out. */
+export const CLOSE_ICON_TURN_DEG = 90
 
 export interface Presence<T> {
   /** What is on screen: the current value, or the last one while it fades out. */
