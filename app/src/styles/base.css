@@ -151,3 +151,38 @@
     }
   }
 }
+
+/* Sidebar: the selected category's dish photo turns very slowly once it has settled. */
+@layer components {
+  /* Durations and the delay are set inline from sidebar/motion.ts. */
+  .sidebar-photo-in {
+    animation-name: sidebar-photo-in;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sidebar-photo-out {
+    animation-name: sidebar-photo-out;
+    animation-fill-mode: both;
+    animation-timing-function: ease-in;
+  }
+  @keyframes sidebar-photo-in {
+    from {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+  }
+  @keyframes sidebar-photo-out {
+    to {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+  }
+  .sidebar-photo-spin {
+    animation: sidebar-photo-spin 16s linear infinite;
+  }
+  @keyframes sidebar-photo-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
