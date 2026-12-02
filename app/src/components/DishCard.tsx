@@ -1,8 +1,7 @@
-import { Fragment, useRef } from "react";
+import { useRef } from "react";
 import type { LangCode } from "../config/languages";
 import { useFitText } from "../hooks/useFitText";
 import { t } from "../i18n";
-import { cardNameLines } from "../menu/fitText";
 import { localize, type MenuDish } from "../menu/model";
 import { BanIcon } from "./icons";
 import { TagIcons } from "./TagIcons";
@@ -18,7 +17,7 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
   const isEnglish = lang === "en";
   const name = localize(dish.name, lang);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  useFitText(titleRef, name, 2, 28);
+  useFitText(titleRef, name, 1, 20);
   return (
     <div
       role="button"
@@ -46,20 +45,13 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
       )}
       <div className="absolute top-[22px] left-[228px]">
         {/*
-          At most 2 lines. 620 px fits the longest English name, "Republic Fried Kway Teow";
-          longer translations shrink (down to 28 px) so the name isn't cut off. Japanese breaks
-          only where cardNameLines allows, unless the name can't fit that way.
+          Always one line. A name wider than 640 px shrinks (down to 20 px) until it fits.
         */}
         <h3
           ref={titleRef}
-          className="relative line-clamp-2 max-w-[620px] p-[2px] phrase-wrap text-orange-2 t-h3 uppercase text-stroke-2.5 [&:lang(ja)]:[word-break:keep-all] data-relaxed:[word-break:normal]!"
+          className="relative max-w-[640px] p-[2px] whitespace-nowrap text-orange-2 t-h3 uppercase text-stroke-2.5"
         >
-          {cardNameLines(name).map((line, index) => (
-            <Fragment key={index}>
-              {index > 0 && <br />}
-              {line}
-            </Fragment>
-          ))}
+          {name}
         </h3>
         {!isEnglish && (
           // Non-English: the canonical English name, small and black, under the translated name.
