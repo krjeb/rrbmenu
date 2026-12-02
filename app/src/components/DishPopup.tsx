@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { LangCode } from "../config/languages";
 import { useFitText } from "../hooks/useFitText";
 import { t } from "../i18n";
@@ -6,6 +6,13 @@ import { localize, type MenuData, type MenuDish } from "../menu/model";
 import type { PopupPosition } from "../menu/navigation";
 import { TAGS } from "../menu/types";
 import { POPUP_CLOSE_MS, POPUP_OPEN_MS } from "../popup/presence";
+import {
+  PHOTO_IN_DELAY_MS,
+  PHOTO_IN_MS,
+  PHOTO_OUT_MS,
+  photoShifts,
+  type StepDirection,
+} from "../popup/stepMotion";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons";
 import { TAG_ICONS } from "./tagIconUrls";
 
@@ -29,10 +36,26 @@ export function DishPopup({
   lang,
   position,
   exiting,
-  onStep,
+  onStep: stepDish,
   onClose,
 }: Props) {
   const start = useRef<{ x: number; y: number } | null>(null);
+  // Stepping (buttons or swipe) sets the direction the photos travel in.
+  const [direction, setDirection] = useState<StepDirection>(1);
+  const onStep = (dir: StepDirection) => {
+    setDirection(dir);
+    stepDish(dir);
+  };
+  // After a step the old photo stays on screen while it fades out; the new one fades in.
+  const [shownDish, setShownDish] = useState(dish);
+  const [leaving, setLeaving] = useState<string | null>(null);
+  const [arrived, setArrived] = useState(false);
+  if (dish.id !== shownDish.id) {
+    setLeaving(shownDish.photo?.popup ?? null);
+    setShownDish(dish);
+    setArrived(true);
+  }
+  const shifts = photoShifts(direction);
   const isEnglish = lang === "en";
   const note = dish.noteId ? menu.notes[dish.noteId] : undefined;
   const addOns = dish.addOnIds.map((id) => menu.addOns[id]).filter(Boolean);
@@ -68,9 +91,36 @@ export function DishPopup({
       {/* Positions from the 1366×1024 frame, centred on wider screens. */}
       <div className="absolute inset-y-0 left-1/2 -ml-[683px] w-[1366px]">
         {/* Layers: the large dish name is behind the photo; the row above it (z-2) stays in front. */}
+        {leaving && (
+          <img
+            key={`out-${shownDish.id}`}
+            className="sidebar-none popup-photo-out absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain"
+            style={
+              {
+                "--shift": `${shifts.leavingTo}px`,
+                animationDuration: `${PHOTO_OUT_MS}ms`,
+              } as React.CSSProperties
+            }
+            src={leaving}
+            alt=""
+            onAnimationEnd={() => setLeaving(null)}
+          />
+        )}
         {dish.photo && (
           <img
-            className="absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain"
+            key={dish.id}
+            className={`absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain ${
+              arrived ? "popup-photo-in" : ""
+            }`}
+            style={
+              arrived
+                ? ({
+                    "--shift": `${shifts.arrivingFrom}px`,
+                    animationDelay: `${PHOTO_IN_DELAY_MS}ms`,
+                    animationDuration: `${PHOTO_IN_MS}ms`,
+                  } as React.CSSProperties)
+                : undefined
+            }
             src={dish.photo.popup}
             alt=""
           />

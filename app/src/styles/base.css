@@ -210,3 +210,30 @@
     }
   }
 }
+
+/* Dish popup: stepping to another dish slides the photos sideways. Shift, delay and duration are set inline. */
+@layer components {
+  .popup-photo-in {
+    animation-name: popup-photo-in;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation-fill-mode: both;
+  }
+  .popup-photo-out {
+    animation-name: popup-photo-out;
+    animation-timing-function: ease-in;
+    animation-fill-mode: both;
+    pointer-events: none;
+  }
+  @keyframes popup-photo-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--shift));
+    }
+  }
+  @keyframes popup-photo-out {
+    to {
+      opacity: 0;
+      transform: translateX(var(--shift));
+    }
+  }
+}
