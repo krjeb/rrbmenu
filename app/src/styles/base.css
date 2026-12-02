@@ -186,3 +186,27 @@
     }
   }
 }
+
+/* Dish popup: fades in quickly, and out a little quicker. Durations are set inline from popup/presence.ts. */
+@layer components {
+  .popup-fade-in {
+    animation-name: popup-fade-in;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+  .popup-fade-out {
+    animation-name: popup-fade-out;
+    animation-timing-function: ease-in;
+    animation-fill-mode: both;
+  }
+  @keyframes popup-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes popup-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

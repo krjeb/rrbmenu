@@ -5,6 +5,7 @@ import { t } from "../i18n";
 import { localize, type MenuData, type MenuDish } from "../menu/model";
 import type { PopupPosition } from "../menu/navigation";
 import { TAGS } from "../menu/types";
+import { POPUP_CLOSE_MS, POPUP_OPEN_MS } from "../popup/presence";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons";
 import { TAG_ICONS } from "./tagIconUrls";
 
@@ -13,6 +14,8 @@ interface Props {
   menu: MenuData;
   lang: LangCode;
   position: PopupPosition | null;
+  /** True while the popup fades out after closing. */
+  exiting: boolean;
   onStep: (direction: 1 | -1) => void;
   onClose: () => void;
 }
@@ -25,6 +28,7 @@ export function DishPopup({
   menu,
   lang,
   position,
+  exiting,
   onStep,
   onClose,
 }: Props) {
@@ -41,7 +45,12 @@ export function DishPopup({
 
   return (
     <div
-      className="absolute inset-0 z-10 touch-none bg-dim-popup text-white"
+      className={`absolute inset-0 z-10 touch-none bg-dim-popup text-white ${
+        exiting ? "popup-fade-out" : "popup-fade-in"
+      }`}
+      style={{
+        animationDuration: `${exiting ? POPUP_CLOSE_MS : POPUP_OPEN_MS}ms`,
+      }}
       role="dialog"
       aria-modal="true"
       aria-label={dish.name.en}
@@ -158,7 +167,7 @@ export function DishPopup({
         </p>
       )}
       {/* Centred, and clear of the language button: long translations take two lines. */}
-      <p className="absolute inset-x-[calc(var(--sidebar-width)+8px)] bottom-[24px] text-center text-balance phrase-wrap t-cp-sm text-stroke-2.5">
+      <p className="absolute inset-x-[calc(var(--sidebar-width)+8px)] bottom-[36px] text-center text-balance phrase-wrap t-cp-sm text-[20px]! text-stroke-2.5">
         {t(lang, "allergen")}
       </p>
     </div>

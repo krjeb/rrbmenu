@@ -11,6 +11,7 @@ import { useAppUpdate } from './hooks/useAppUpdate'
 import { useAvailability } from './hooks/useAvailability'
 import { useDesignScale } from './hooks/useDesignScale'
 import { useIdle } from './hooks/useIdle'
+import { usePresence } from './hooks/usePresence'
 import { useLastUpdated } from './hooks/useLastUpdated'
 import { useWakeLock } from './hooks/useWakeLock'
 import { imagesReady } from './doors/imagesReady'
@@ -18,6 +19,7 @@ import type { MenuData } from './menu/model'
 import { popupPosition, stepDish } from './menu/navigation'
 import { dishesForFilter, filterCount } from './menu/ordering'
 import type { Filter } from './menu/types'
+import { POPUP_CLOSE_MS } from './popup/presence'
 
 export default function App({ menu }: { menu: MenuData }) {
   useDesignScale()
@@ -75,6 +77,8 @@ export default function App({ menu }: { menu: MenuData }) {
   const dishes = useMemo(() => dishesForFilter(menu.dishes, filter, soldOut), [menu, filter, soldOut])
   const orderedIds = useMemo(() => dishes.map((d) => d.id), [dishes])
   const openDish = openDishId ? menu.dishes.find((d) => d.id === openDishId) : undefined
+  // The popup stays mounted while it fades out.
+  const popup = usePresence(openDish, POPUP_CLOSE_MS)
   const thumbnail = dishes.find((d) => !soldOut.has(d.id))?.photo?.card ?? null
 
   if (screen === 's1') {
@@ -105,13 +109,14 @@ export default function App({ menu }: { menu: MenuData }) {
         onOpen={setOpenDishId}
         scrollRef={scrollRef}
       />
-      {openDish && (
+      {popup.shown && (
         <DishPopup
-          dish={openDish}
+          dish={popup.shown}
           menu={menu}
           lang={lang}
-          position={popupPosition(orderedIds, soldOut, openDish.id)}
-          onStep={(dir) => setOpenDishId(stepDish(orderedIds, soldOut, openDish.id, dir))}
+          position={popupPosition(orderedIds, soldOut, popup.shown.id)}
+          exiting={popup.exiting}
+          onStep={(dir) => openDish && setOpenDishId(stepDish(orderedIds, soldOut, openDish.id, dir))}
           onClose={() => setOpenDishId(null)}
         />
       )}
