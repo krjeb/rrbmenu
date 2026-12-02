@@ -1,4 +1,5 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { DoorTransition } from './components/DoorTransition'
 import { DishPopup } from './components/DishPopup'
 import { IdlePrompt } from './components/IdlePrompt'
 import { LanguageControl } from './components/LanguageControl'
@@ -12,6 +13,7 @@ import { useDesignScale } from './hooks/useDesignScale'
 import { useIdle } from './hooks/useIdle'
 import { useLastUpdated } from './hooks/useLastUpdated'
 import { useWakeLock } from './hooks/useWakeLock'
+import { imagesReady } from './doors/imagesReady'
 import type { MenuData } from './menu/model'
 import { popupPosition, stepDish } from './menu/navigation'
 import { dishesForFilter, filterCount } from './menu/ordering'
@@ -24,11 +26,15 @@ export default function App({ menu }: { menu: MenuData }) {
   const [filter, setFilter] = useState<Filter>('all')
   const [openDishId, setOpenDishId] = useState<string | null>(null)
   const [langMenuOpen, setLangMenuOpen] = useState(false)
+  /** Doors over the menu after a language is picked; null once they are gone. */
+  const [doors, setDoors] = useState<'waiting' | 'opening' | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
 
   /** Back to S1 with filter, scroll position and popups cleared. */
   const reset = useCallback(() => {
     setScreen('s1')
+    setDoors(null)
     setFilter('all')
     setOpenDishId(null)
     setLangMenuOpen(false)
@@ -44,6 +50,22 @@ export default function App({ menu }: { menu: MenuData }) {
   useLayoutEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 })
   }, [filter, screen])
+
+  // The doors stay shut until the menu behind them has its photos on screen, so they never open on a blank menu.
+  useEffect(() => {
+    if (doors !== 'waiting') return
+    let cancelled = false
+    const photos = [...(stageRef.current?.querySelectorAll<HTMLImageElement>('img:not(.doors img)') ?? [])].filter((img) => {
+      const r = img.getBoundingClientRect()
+      return r.bottom > 0 && r.top < window.innerHeight
+    })
+    void imagesReady(photos, 800).then(() => {
+      if (!cancelled) requestAnimationFrame(() => !cancelled && setDoors('opening'))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [doors])
 
   const htmlLang = languageConfig(lang).htmlLang
   useLayoutEffect(() => {
@@ -64,6 +86,7 @@ export default function App({ menu }: { menu: MenuData }) {
             setLang(code)
             setFilter('all')
             setScreen('menu')
+            setDoors('waiting')
           }}
         />
       </div>
@@ -71,7 +94,7 @@ export default function App({ menu }: { menu: MenuData }) {
   }
 
   return (
-    <div className="stage" lang={htmlLang}>
+    <div className="stage" lang={htmlLang} ref={stageRef}>
       <Sidebar lang={lang} filter={filter} onFilter={setFilter} thumbnail={thumbnail} dimmed={langMenuOpen} />
       <MenuGrid
         lang={lang}
@@ -93,6 +116,11 @@ export default function App({ menu }: { menu: MenuData }) {
         />
       )}
       <LanguageControl lang={lang} open={langMenuOpen} onToggle={setLangMenuOpen} onChange={setLang} />
+      {doors && (
+        <DoorTransition phase={doors} onOpened={() => setDoors(null)}>
+          <LanguagePicker lastUpdated={lastUpdated} onPick={() => {}} />
+        </DoorTransition>
+      )}
       {idle.secondsLeft !== null && (
         <IdlePrompt lang={lang} secondsLeft={idle.secondsLeft} onKeepBrowsing={idle.keepBrowsing} />
       )}
