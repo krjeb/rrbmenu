@@ -6,10 +6,12 @@ interface Props {
   onPick: (lang: LangCode) => void;
   /** "Last updated …" text (English, before a language is chosen), or null before the first sync. */
   lastUpdated: string | null;
+  /** A language already chosen: it stays in the pressed look (used on the doors, so it doesn't snap back). */
+  picked?: LangCode;
 }
 
 /** S1: nothing is preselected; the yellow rounded style is the pressed state only. */
-export function LanguagePicker({ onPick, lastUpdated }: Props) {
+export function LanguagePicker({ onPick, lastUpdated, picked }: Props) {
   const [pressed, setPressed] = useState<LangCode | null>(null);
 
   return (
@@ -32,11 +34,12 @@ export function LanguagePicker({ onPick, lastUpdated }: Props) {
             <button
               type="button"
               lang={l.htmlLang}
-              // The yellow rounded style shows only while the button is pressed.
-              className={`h-[60px] w-[200px] border-3 border-black t-subtitle pt-0.5 ${
-                pressed === l.code
-                  ? "rounded-[30px] bg-yellow text-black drop-shadow-[3px_4px_0px_black]"
-                  : "bg-orange-2 text-white shadow-hard"
+              // The yellow rounded style shows only while the button is pressed. Shape, colours and
+              // shadow all ease between the two looks (the shadow is a box-shadow in both, so it can).
+              className={`h-[60px] w-[200px] border-3 border-black t-subtitle pt-0.5 transition-[border-radius,background-color,color,box-shadow] duration-150 ease-in-out ${
+                pressed === l.code || picked === l.code
+                  ? "rounded-[30px] bg-yellow text-black shadow-[3px_4px_0px_black]"
+                  : "rounded-[0px] bg-orange-2 text-white shadow-hard"
               }`}
               onPointerDown={() => setPressed(l.code)}
               onPointerLeave={() => setPressed(null)}

@@ -15,6 +15,7 @@ import { usePresence } from './hooks/usePresence'
 import { useLastUpdated } from './hooks/useLastUpdated'
 import { useWakeLock } from './hooks/useWakeLock'
 import { imagesReady } from './doors/imagesReady'
+import { PICK_HOLD_MS } from './doors/timing'
 import type { MenuData } from './menu/model'
 import { popupPosition, stepDish } from './menu/navigation'
 import { dishesForFilter, filterCount } from './menu/ordering'
@@ -30,6 +31,10 @@ export default function App({ menu }: { menu: MenuData }) {
   const [langMenuOpen, setLangMenuOpen] = useState(false)
   /** Doors over the menu after a language is picked; null once they are gone. */
   const [doors, setDoors] = useState<'waiting' | 'opening' | null>(null)
+  /** The language just tapped on S1, while its button finishes pressing in. */
+  const [picking, setPicking] = useState<LangCode | null>(null)
+  const pickTimer = useRef(0)
+  useEffect(() => () => window.clearTimeout(pickTimer.current), [])
   const scrollRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -86,11 +91,18 @@ export default function App({ menu }: { menu: MenuData }) {
       <div className="stage" lang="en">
         <LanguagePicker
           lastUpdated={lastUpdated}
+          picked={picking ?? undefined}
           onPick={(code) => {
-            setLang(code)
-            setFilter('all')
-            setScreen('menu')
-            setDoors('waiting')
+            if (picking) return
+            setPicking(code)
+            // Build the menu only once the button has finished pressing in.
+            pickTimer.current = window.setTimeout(() => {
+              setLang(code)
+              setFilter('all')
+              setScreen('menu')
+              setDoors('waiting')
+              setPicking(null)
+            }, PICK_HOLD_MS)
           }}
         />
       </div>
@@ -124,7 +136,7 @@ export default function App({ menu }: { menu: MenuData }) {
       <LanguageControl lang={lang} open={langMenuOpen} onToggle={setLangMenuOpen} onChange={setLang} />
       {doors && (
         <DoorTransition phase={doors} onOpened={() => setDoors(null)}>
-          <LanguagePicker lastUpdated={lastUpdated} onPick={() => {}} />
+          <LanguagePicker lastUpdated={lastUpdated} onPick={() => {}} picked={lang} />
         </DoorTransition>
       )}
       {idle.secondsLeft !== null && (
