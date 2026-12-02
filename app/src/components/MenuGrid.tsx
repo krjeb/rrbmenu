@@ -7,12 +7,7 @@ import {
 } from "react";
 import type { LangCode } from "../config/languages";
 import { FIXED_EN, t } from "../i18n";
-import {
-  CARD_WIDTH,
-  COLUMN_GAP,
-  gridLayout,
-  ROW_GAP,
-} from "../menu/gridLayout";
+import { CARD_WIDTH, gridLayout, ROW_GAP } from "../menu/gridLayout";
 import type { MenuDish } from "../menu/model";
 import type { Filter } from "../menu/types";
 import { DishCard } from "./DishCard";
@@ -39,14 +34,14 @@ export function MenuGrid({
   scrollRef,
 }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
-  const { columns, scale, margin } = useGridLayout(menuRef);
+  const { scale, margin } = useGridLayout(menuRef);
   // The heading and the grid share their side margins.
   const sides = { marginInline: margin };
 
   return (
     <section className="absolute inset-y-0 right-0 left-(--sidebar-width)">
       <p
-        className="absolute top-[12px] right-[22px] z-1 text-white t-cp-sm text-stroke-2.5"
+        className="absolute top-[12px] right-[22px] z-1 text-white t-cp-sm text-[22px]! text-stroke-2.5"
         lang="en"
       >
         {FIXED_EN.googleReviews}
@@ -60,7 +55,7 @@ export function MenuGrid({
         {/* Cards are clipped at the bottom of this 235 px band as they scroll up. */}
         <header className="h-[235px] flex-none">
           <div style={sides}>
-            <h2 className="-ml-[4px] pt-[126px] whitespace-nowrap text-white t-h2 uppercase [filter:drop-shadow(0_4px_0_var(--color-black))] text-stroke-2">
+            <h2 className="-ml-[4px] pt-[98px] whitespace-nowrap text-white t-h2 uppercase [filter:drop-shadow(0_4px_0_var(--color-black))] text-stroke-2">
               {t(lang, `filter.${filter}`)} ({count})
             </h2>
           </div>
@@ -69,16 +64,11 @@ export function MenuGrid({
           className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           ref={scrollRef}
         >
-          <div className="pt-[40px] pb-[140px]" style={sides}>
-            {/* Drawn at design size, then zoomed to fill the width. The first row starts 275 px from the top. */}
+          <div className="pb-[80px]" style={sides}>
+            {/* One column, drawn at design size, then zoomed to fill the width. The first card starts 235 px from the top. */}
             <div
-              className="grid w-max"
-              style={{
-                gridTemplateColumns: `repeat(${columns}, ${CARD_WIDTH}px)`,
-                columnGap: COLUMN_GAP,
-                rowGap: ROW_GAP,
-                zoom: scale,
-              }}
+              className="flex flex-col"
+              style={{ width: CARD_WIDTH, rowGap: ROW_GAP, zoom: scale }}
             >
               {dishes.map((d) => (
                 <DishCard

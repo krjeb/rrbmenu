@@ -91,7 +91,7 @@ All, Recommended, Spicy, Vegetarian, Fried Rice, Noodles, Chow Mein, Pad Thai, S
 - The allergen disclaimer appears in the sidebar.
 - "Rate us 5 stars on Google Reviews" is static, non-clickable text at the top-right. It stays in English in every language.
 - Each card shows: photo, English name, translated name (non-English only), description and tag icons.
-- Non-English cards: translated name large at the top; canonical English name small at the bottom-left.
+- Non-English cards: translated name large at the top; canonical English name small and black directly under it (design v1.3: one column of wide cards).
 - All of a dish's tag icons sit together at the card's bottom-right. This replaces the mockups' top-left star.
 
 ### Dish detail popup
