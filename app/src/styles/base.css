@@ -99,3 +99,55 @@
     }
   }
 }
+
+/* Language control: the list opens like an accordion from the button upwards, and closes faster. */
+@layer components {
+  .lang-item {
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lang-item[data-dir='open'] {
+    animation-name: lang-item-in;
+    animation-duration: 140ms;
+  }
+  .lang-item[data-dir='close'] {
+    animation-name: lang-item-out;
+    animation-duration: 110ms;
+    animation-timing-function: ease-in;
+  }
+  @keyframes lang-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+  }
+  @keyframes lang-item-out {
+    to {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+  }
+  /* Changing language: the old name slides out downwards, the new one in from the top, at the same speed. */
+  .lang-label-out,
+  .lang-label-in {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-fill-mode: both;
+  }
+  .lang-label-out {
+    animation-name: lang-label-out;
+  }
+  .lang-label-in {
+    animation-name: lang-label-in;
+  }
+  @keyframes lang-label-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes lang-label-in {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+}
