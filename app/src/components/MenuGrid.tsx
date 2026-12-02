@@ -7,6 +7,12 @@ import {
 } from "react";
 import type { LangCode } from "../config/languages";
 import { FIXED_EN, t } from "../i18n";
+import {
+  ENTRANCE_MS,
+  ENTRANCE_SHIFT_PX,
+  ENTRANCE_START_OPACITY,
+  entranceDelays,
+} from "../menu/cardEntrance";
 import { CARD_WIDTH, gridLayout, ROW_GAP } from "../menu/gridLayout";
 import type { MenuDish } from "../menu/model";
 import type { Filter } from "../menu/types";
@@ -22,6 +28,8 @@ interface Props {
   soldOut: ReadonlySet<string>;
   onOpen: (id: string) => void;
   scrollRef: RefObject<HTMLDivElement | null>;
+  /** Changes when the cards should rise in again (the doors opening on a new visit). */
+  enterKey: string;
 }
 
 export function MenuGrid({
@@ -32,8 +40,11 @@ export function MenuGrid({
   soldOut,
   onOpen,
   scrollRef,
+  enterKey,
 }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  useCardEntrance(listRef, filter, enterKey);
   const { scale, margin } = useGridLayout(menuRef);
   // The heading and the grid share their side margins.
   const sides = { marginInline: margin };
@@ -67,6 +78,7 @@ export function MenuGrid({
           <div className="pb-[80px]" style={sides}>
             {/* One column, drawn at design size, then zoomed to fill the width. The first card starts 235 px from the top. */}
             <div
+              ref={listRef}
               className="flex flex-col"
               style={{ width: CARD_WIDTH, rowGap: ROW_GAP, zoom: scale }}
             >
@@ -86,6 +98,49 @@ export function MenuGrid({
       <ScrollIndicator scrollRef={scrollRef} />
     </section>
   );
+}
+
+/**
+ * The first few cards rise in one after another whenever the filter or `enterKey` changes.
+ * Not on the first render: a new visit's cards animate when the doors start to open, not
+ * while they are still shut.
+ */
+function useCardEntrance(
+  listRef: RefObject<HTMLDivElement | null>,
+  filter: Filter,
+  enterKey: string,
+) {
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const cards = [...(listRef.current?.children ?? [])];
+    entranceDelays(cards.length).forEach((delay, i) => {
+      const card = cards[i]!;
+      // Leave press transitions alone; restart an earlier entrance.
+      card
+        .getAnimations()
+        .filter((a) => !(a instanceof CSSTransition))
+        .forEach((a) => a.cancel());
+      card.animate(
+        [
+          {
+            opacity: ENTRANCE_START_OPACITY,
+            transform: `translateY(${ENTRANCE_SHIFT_PX}px)`,
+          },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: ENTRANCE_MS,
+          delay,
+          easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          fill: "backwards",
+        },
+      );
+    });
+  }, [listRef, filter, enterKey]);
 }
 
 /** The card layout for the current width of the element. */

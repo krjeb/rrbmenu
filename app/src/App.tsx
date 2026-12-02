@@ -108,6 +108,7 @@ export default function App({ menu }: { menu: MenuData }) {
         soldOut={soldOut}
         onOpen={setOpenDishId}
         scrollRef={scrollRef}
+        enterKey={doors === 'waiting' ? 'doors-shut' : 'doors-open'}
       />
       {popup.shown && (
         <DishPopup
