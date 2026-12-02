@@ -1,10 +1,22 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { LangCode } from "../config/languages";
 import { useFitText } from "../hooks/useFitText";
 import { t } from "../i18n";
 import { localize, type MenuData, type MenuDish } from "../menu/model";
 import type { PopupPosition } from "../menu/navigation";
 import { TAGS } from "../menu/types";
+import {
+  CLOSE_ICON_TURN_DEG,
+  POPUP_CLOSE_MS,
+  POPUP_OPEN_MS,
+} from "../popup/presence";
+import {
+  PHOTO_IN_DELAY_MS,
+  PHOTO_IN_MS,
+  PHOTO_OUT_MS,
+  photoShifts,
+  type StepDirection,
+} from "../popup/stepMotion";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons";
 import { TAG_ICONS } from "./tagIconUrls";
 
@@ -13,6 +25,8 @@ interface Props {
   menu: MenuData;
   lang: LangCode;
   position: PopupPosition | null;
+  /** True while the popup fades out after closing. */
+  exiting: boolean;
   onStep: (direction: 1 | -1) => void;
   onClose: () => void;
 }
@@ -25,10 +39,27 @@ export function DishPopup({
   menu,
   lang,
   position,
-  onStep,
+  exiting,
+  onStep: stepDish,
   onClose,
 }: Props) {
   const start = useRef<{ x: number; y: number } | null>(null);
+  // Stepping (buttons or swipe) sets the direction the photos travel in.
+  const [direction, setDirection] = useState<StepDirection>(1);
+  const onStep = (dir: StepDirection) => {
+    setDirection(dir);
+    stepDish(dir);
+  };
+  // After a step the old photo stays on screen while it fades out; the new one fades in.
+  const [shownDish, setShownDish] = useState(dish);
+  const [leaving, setLeaving] = useState<string | null>(null);
+  const [arrived, setArrived] = useState(false);
+  if (dish.id !== shownDish.id) {
+    setLeaving(shownDish.photo?.popup ?? null);
+    setShownDish(dish);
+    setArrived(true);
+  }
+  const shifts = photoShifts(direction);
   const isEnglish = lang === "en";
   const note = dish.noteId ? menu.notes[dish.noteId] : undefined;
   const addOns = dish.addOnIds.map((id) => menu.addOns[id]).filter(Boolean);
@@ -41,7 +72,12 @@ export function DishPopup({
 
   return (
     <div
-      className="absolute inset-0 z-10 touch-none bg-dim-popup text-white"
+      className={`absolute inset-0 z-10 touch-none bg-dim-popup text-white ${
+        exiting ? "popup-fade-out" : "popup-fade-in"
+      }`}
+      style={{
+        animationDuration: `${exiting ? POPUP_CLOSE_MS : POPUP_OPEN_MS}ms`,
+      }}
       role="dialog"
       aria-modal="true"
       aria-label={dish.name.en}
@@ -59,9 +95,36 @@ export function DishPopup({
       {/* Positions from the 1366×1024 frame, centred on wider screens. */}
       <div className="absolute inset-y-0 left-1/2 -ml-[683px] w-[1366px]">
         {/* Layers: the large dish name is behind the photo; the row above it (z-2) stays in front. */}
+        {leaving && (
+          <img
+            key={`out-${shownDish.id}`}
+            className="sidebar-none popup-photo-out absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain"
+            style={
+              {
+                "--shift": `${shifts.leavingTo}px`,
+                animationDuration: `${PHOTO_OUT_MS}ms`,
+              } as React.CSSProperties
+            }
+            src={leaving}
+            alt=""
+            onAnimationEnd={() => setLeaving(null)}
+          />
+        )}
         {dish.photo && (
           <img
-            className="absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain"
+            key={dish.id}
+            className={`absolute top-[154px] left-[-28px] z-1 size-[716px] max-w-none object-contain ${
+              arrived ? "popup-photo-in" : ""
+            }`}
+            style={
+              arrived
+                ? ({
+                    "--shift": `${shifts.arrivingFrom}px`,
+                    animationDelay: `${PHOTO_IN_DELAY_MS}ms`,
+                    animationDuration: `${PHOTO_IN_MS}ms`,
+                  } as React.CSSProperties)
+                : undefined
+            }
             src={dish.photo.popup}
             alt=""
           />
@@ -123,7 +186,14 @@ export function DishPopup({
         aria-label={t(lang, "a11y.close")}
         onClick={onClose}
       >
-        <CloseIcon className="size-[56px]" />
+        {/* Turns a quarter as the popup fades out. */}
+        <CloseIcon
+          className="size-[56px]"
+          style={{
+            transform: `rotate(${exiting ? CLOSE_ICON_TURN_DEG : 0}deg)`,
+            transition: `transform ${POPUP_CLOSE_MS}ms ease-in`,
+          }}
+        />
       </button>
 
       {canStep && (
@@ -158,7 +228,7 @@ export function DishPopup({
         </p>
       )}
       {/* Centred, and clear of the language button: long translations take two lines. */}
-      <p className="absolute inset-x-[calc(var(--sidebar-width)+8px)] bottom-[24px] text-center text-balance phrase-wrap t-cp-sm text-stroke-2.5">
+      <p className="absolute inset-x-[calc(var(--sidebar-width)+8px)] bottom-[36px] text-center text-balance phrase-wrap t-cp-sm text-[20px]! text-stroke-2.5">
         {t(lang, "allergen")}
       </p>
     </div>

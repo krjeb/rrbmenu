@@ -42,3 +42,215 @@
     background: var(--color-orange);
   }
 }
+
+/* S1 → menu: two doors, hinged on the outer screen edges, swing inward (away from the customer). */
+@layer components {
+  .doors {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    perspective: 1800px;
+    perspective-origin: 50% 50%;
+    overflow: hidden;
+  }
+  .door {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-orange);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+  .door-left {
+    transform-origin: 0 50%;
+  }
+  .door-right {
+    transform-origin: 100% 50%;
+  }
+  /* Each door shows its half of a full-width copy of S1. */
+  .door-face {
+    position: absolute;
+    top: 0;
+    width: 200%;
+    height: 100%;
+  }
+  .door-face-left {
+    left: 0;
+  }
+  .door-face-right {
+    right: 0;
+  }
+  .doors[data-phase='opening'] .door-left {
+    animation: door-open-left 800ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  }
+  .doors[data-phase='opening'] .door-right {
+    animation: door-open-right 800ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  }
+  @keyframes door-open-left {
+    to {
+      transform: translateX(-120%) rotateY(15deg);
+    }
+  }
+  @keyframes door-open-right {
+    to {
+      transform: translateX(120%) rotateY(-15deg);
+    }
+  }
+}
+
+/* Language control: the list opens like an accordion from the button upwards, and closes faster. */
+@layer components {
+  .lang-item {
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lang-item[data-dir='open'] {
+    animation-name: lang-item-in;
+    animation-duration: 140ms;
+  }
+  .lang-item[data-dir='close'] {
+    animation-name: lang-item-out;
+    animation-duration: 110ms;
+    animation-timing-function: ease-in;
+  }
+  @keyframes lang-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+  }
+  @keyframes lang-item-out {
+    to {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+  }
+  /* Changing language: the old name slides out downwards, the new one in from the top, at the same speed. */
+  .lang-label-out,
+  .lang-label-in {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-fill-mode: both;
+  }
+  .lang-label-out {
+    animation-name: lang-label-out;
+  }
+  .lang-label-in {
+    animation-name: lang-label-in;
+  }
+  @keyframes lang-label-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes lang-label-in {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+}
+
+/* Sidebar: the selected category's dish photo turns very slowly once it has settled. */
+@layer components {
+  /* Durations and the delay are set inline from sidebar/motion.ts. */
+  .sidebar-photo-in {
+    animation-name: sidebar-photo-in;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sidebar-photo-out {
+    animation-name: sidebar-photo-out;
+    animation-fill-mode: both;
+    animation-timing-function: ease-in;
+  }
+  @keyframes sidebar-photo-in {
+    from {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+  }
+  @keyframes sidebar-photo-out {
+    to {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+  }
+  .sidebar-photo-spin {
+    animation: sidebar-photo-spin 16s linear infinite;
+  }
+  @keyframes sidebar-photo-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Dish popup: fades in quickly, and out a little quicker. Durations are set inline from popup/presence.ts. */
+@layer components {
+  .popup-fade-in {
+    animation-name: popup-fade-in;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+  .popup-fade-out {
+    animation-name: popup-fade-out;
+    animation-timing-function: ease-in;
+    animation-fill-mode: both;
+  }
+  @keyframes popup-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes popup-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+/* Dish popup: stepping to another dish slides the photos sideways. Shift, delay and duration are set inline. */
+@layer components {
+  .popup-photo-in {
+    animation-name: popup-photo-in;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation-fill-mode: both;
+  }
+  .popup-photo-out {
+    animation-name: popup-photo-out;
+    animation-timing-function: ease-in;
+    animation-fill-mode: both;
+    pointer-events: none;
+  }
+  @keyframes popup-photo-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--shift));
+    }
+  }
+  @keyframes popup-photo-out {
+    to {
+      opacity: 0;
+      transform: translateX(var(--shift));
+    }
+  }
+}
+
+/* Idle prompt: the countdown ring runs down over the whole countdown (duration and start set inline). */
+@layer components {
+  .idle-ring {
+    animation-name: idle-ring-shrink;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+  @keyframes idle-ring-shrink {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: var(--ring-length);
+    }
+  }
+}

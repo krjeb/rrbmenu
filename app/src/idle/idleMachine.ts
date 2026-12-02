@@ -51,3 +51,10 @@ export function promptSecondsLeft(state: IdleState, now: number): number | null 
   const left = PROMPT_MS - (now - state.promptStartedAt)
   return Math.max(0, Math.ceil(left / 1000))
 }
+
+/** The countdown turns red and pulses once a second for these last seconds. */
+export const URGENT_SECONDS = 3
+
+export function isUrgent(secondsLeft: number): boolean {
+  return secondsLeft <= URGENT_SECONDS
+}

@@ -24,7 +24,10 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
       tabIndex={soldOut ? -1 : 0}
       // 890×223 card from the 1366×1024 frame (design v1.3).
       className={`relative block h-[194px] w-[890px] flex-none overflow-hidden border-2 border-black bg-white text-left text-black drop-shadow-[2px_2px_0_var(--color-black)] ${
-        soldOut ? "cursor-default" : ""
+        soldOut
+          ? "cursor-default"
+          : // Pressed: the card sinks into its shadow, as in the language control.
+            "transition-[filter,translate] duration-75 active:translate-x-[2px] active:translate-y-[2px] active:drop-shadow-[0px_0px_0px_black]"
       }`}
       onClick={() => !soldOut && onOpen(dish.id)}
       aria-disabled={soldOut}

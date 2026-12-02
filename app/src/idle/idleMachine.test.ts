@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { IDLE_MS, PROMPT_MS, idleReducer, initialIdleState, promptSecondsLeft, type IdleState } from './idleMachine'
+import { IDLE_MS, PROMPT_MS, URGENT_SECONDS, idleReducer, initialIdleState, isUrgent, promptSecondsLeft, type IdleState } from './idleMachine'
 
 const browsingAt = (t: number): IdleState => idleReducer(initialIdleState, { type: 'start-browsing', now: t })
 
@@ -50,5 +50,14 @@ describe('promptSecondsLeft', () => {
     expect(promptSecondsLeft(s, 7_500)).toBe(1)
     expect(promptSecondsLeft(s, 9_000)).toBe(0)
     expect(promptSecondsLeft({ phase: 's1' }, 0)).toBeNull()
+  })
+})
+
+describe('isUrgent', () => {
+  it('is true only for the last few seconds of the countdown', () => {
+    expect(isUrgent(PROMPT_MS / 1000)).toBe(false)
+    expect(isUrgent(URGENT_SECONDS + 1)).toBe(false)
+    expect(isUrgent(URGENT_SECONDS)).toBe(true)
+    expect(isUrgent(1)).toBe(true)
   })
 })
