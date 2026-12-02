@@ -41,7 +41,7 @@ export function MenuGrid({
   return (
     <section className="absolute inset-y-0 right-0 left-(--sidebar-width)">
       <p
-        className="absolute top-[12px] right-[22px] z-1 text-white t-cp-sm text-stroke-2.5"
+        className="absolute top-[12px] right-[22px] z-1 text-white t-cp-sm text-[22px]! text-stroke-2.5"
         lang="en"
       >
         {FIXED_EN.googleReviews}

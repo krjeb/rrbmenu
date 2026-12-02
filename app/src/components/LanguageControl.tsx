@@ -35,7 +35,7 @@ export function LanguageControl({ lang, open, onToggle, onChange }: Props) {
                 <button
                   type="button"
                   lang={l.htmlLang}
-                  className="h-[clamp(58px,22cqw,64px)] w-full border-2 border-black bg-orange-2 text-white shadow-hard t-subtitle text-[length:clamp(24px,9.2cqw,30px)]! pt-0.5"
+                  className="h-[clamp(58px,22cqw,64px)] w-full border-2 border-black bg-orange-2 text-white shadow-hard t-subtitle text-[length:clamp(24px,9.2cqw,30px)]! pb-0.5"
                   onClick={() => {
                     onChange(l.code);
                     onToggle(false);

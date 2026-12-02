@@ -62,7 +62,7 @@
     --bd-sm-ls: 0;
     --cp-md: 600 14px/1 var(--font);
     --cp-md-ls: 0;
-    --cp-sm: 600 18px/1.35 var(--font);
+    --cp-sm: 600 16.5px/1.35 var(--font);
     --cp-sm-ls: 0.025em;
   }
 
@@ -86,7 +86,7 @@
     --bd-sm-ls: -0.02em;
     --cp-md: 500 16px/1 var(--font);
     --cp-md-ls: 0;
-    --cp-sm: 500 16px/1.35 var(--font);
+    --cp-sm: 500 20px/1.35 var(--font);
     --cp-sm-ls: 0.06em;
   }
 
@@ -106,11 +106,11 @@
     --subtitle-ls: 0;
     --bd-md: 500 26px/1.35 var(--font);
     --bd-md-ls: 0;
-    --bd-sm: 500 18px/1.35 var(--font);
+    --bd-sm: 600 16.5px/1.35 var(--font);
     --bd-sm-ls: 0;
     --cp-md: 500 16px/1 var(--font);
     --cp-md-ls: 0;
-    --cp-sm: 700 16px/1.35 var(--font);
+    --cp-sm: 700 19px/1.35 var(--font);
     --cp-sm-ls: 0.06em;
   }
 
@@ -130,11 +130,11 @@
     --subtitle-ls: 0;
     --bd-md: 500 26px/1.35 var(--font);
     --bd-md-ls: 0;
-    --bd-sm: 500 16px/1.35 var(--font);
+    --bd-sm: 600 17.5px/1.15 var(--font);
     --bd-sm-ls: 0;
     --cp-md: 500 16px/1 var(--font);
     --cp-md-ls: 0;
-    --cp-sm: 700 16px/1.35 var(--font);
+    --cp-sm: 600 19px/1.35 var(--font);
     --cp-sm-ls: 0.06em;
   }
 }

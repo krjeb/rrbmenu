@@ -23,7 +23,7 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
       role="button"
       tabIndex={soldOut ? -1 : 0}
       // 890×223 card from the 1366×1024 frame (design v1.3).
-      className={`relative block h-[223px] w-[890px] flex-none overflow-hidden border-2 border-black bg-white text-left text-black drop-shadow-[3px_3px_0_var(--color-black)] ${
+      className={`relative block h-[194px] w-[890px] flex-none overflow-hidden border-2 border-black bg-white text-left text-black drop-shadow-[2px_2px_0_var(--color-black)] ${
         soldOut ? "cursor-default" : ""
       }`}
       onClick={() => !soldOut && onOpen(dish.id)}
@@ -37,33 +37,33 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
       {/* Transparent plate cutout, cropped by the card's left and top edges. */}
       {dish.photo && (
         <img
-          className="absolute top-[-69px] left-[-90px] size-[352px] object-contain"
+          className="absolute top-[-60px] left-[-60px] size-[270px] object-contain"
           src={dish.photo.card}
           alt=""
           loading="lazy"
         />
       )}
-      <div className="absolute top-[22px] left-[228px]">
+      <div className="absolute top-[22px] left-[200px]">
         {/*
           Always one line. A name wider than 640 px shrinks (down to 20 px) until it fits.
         */}
         <h3
           ref={titleRef}
-          className="relative max-w-[640px] p-[2px] whitespace-nowrap text-orange-2 t-h3 uppercase text-stroke-2.5"
+          className="relative max-w-[640px] whitespace-nowrap text-orange-2 t-h3 text-[36px]! uppercase text-stroke-2"
         >
           {name}
         </h3>
         {!isEnglish && (
           // Non-English: the canonical English name, small and black, under the translated name.
           <p
-            className="relative mt-[8px] max-w-[620px] truncate font-[family-name:var(--font-en,Inter),sans-serif] text-[20px] leading-[1.2] font-bold tracking-[-0.02em] uppercase"
+            className="relative mt-[2px] max-w-[620px] truncate font-[family-name:var(--font-en,Inter),sans-serif] text-[17.5px] leading-[1.2] font-semibold tracking-[-0.02em] uppercase"
             lang="en"
           >
             {dish.name.en}
           </p>
         )}
         {dish.description && (
-          <p className="relative mt-[12px] ml-[2px] line-clamp-4 w-[500px] t-bd-sm text-[length:18px]!">
+          <p className="relative mt-[8px] line-clamp-4 w-[500px] t-bd-sm">
             {localize(dish.description, lang)}
           </p>
         )}
