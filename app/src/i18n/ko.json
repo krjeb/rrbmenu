@@ -1,1 +1,24 @@
-{}
+{
+  "filter.all": "전체",
+  "filter.recommended": "추천",
+  "filter.spicy": "매운맛",
+  "filter.vegetarian": "채식",
+  "filter.fried-rice": "볶음밥",
+  "filter.noodles": "면 요리",
+  "filter.chow-mein": "차우멘",
+  "filter.pad-thai": "팟타이",
+  "filter.stir-fry": "볶음 요리",
+  "tag.recommended": "추천",
+  "tag.spicy": "매운맛",
+  "tag.vegetarian": "채식",
+  "tag.beef": "소고기",
+  "tag.chicken": "닭고기",
+  "tag.pork": "돼지고기",
+  "tag.shrimp": "새우",
+  "tag.tempeh": "발효 콩",
+  "allergen": "음식 알레르기가 있으시면 주문 전에 직원에게 알려 주세요.",
+  "addOns.heading": "추천 추가 옵션",
+  "soldOut": "売り切れ",
+  "idle.title": "まだメニューをご覧になっていますか？",
+  "idle.keepBrowsing": "はい、閲覧を続ける"
+}

@@ -1,1 +1,24 @@
-{}
+{
+  "filter.all": "Tout",
+  "filter.recommended": "Recommandés",
+  "filter.spicy": "Épicé",
+  "filter.vegetarian": "Végétarien",
+  "filter.fried-rice": "Riz sauté",
+  "filter.noodles": "Nouilles",
+  "filter.chow-mein": "Chow Mein",
+  "filter.pad-thai": "Pad Thai",
+  "filter.stir-fry": "Sautés au wok",
+  "tag.recommended": "Recommandés",
+  "tag.spicy": "Épicé",
+  "tag.vegetarian": "Végétarien",
+  "tag.beef": "Bœuf",
+  "tag.chicken": "Poulet",
+  "tag.pork": "Porc",
+  "tag.shrimp": "Crevettes",
+  "tag.tempeh": "Tempeh",
+  "allergen": "Si vous avez des allergies alimentaires, merci d’en informer notre équipe avant de passer commande.",
+  "addOns.heading": "Suppléments recommandés",
+  "soldOut": "Épuisé",
+  "idle.title": "Vous consultez encore la carte ?",
+  "idle.keepBrowsing": "Oui, continuer à consulter"
+}

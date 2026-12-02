@@ -1,1 +1,24 @@
-{}
+{
+  "filter.all": "すべて",
+  "filter.recommended": "おすすめ",
+  "filter.spicy": "辛口",
+  "filter.vegetarian": "ベジタリアン",
+  "filter.fried-rice": "チャーハン",
+  "filter.noodles": "麺類",
+  "filter.chow-mein": "チャウメン",
+  "filter.pad-thai": "パッタイ",
+  "filter.stir-fry": "炒め物",
+  "tag.recommended": "おすすめ",
+  "tag.spicy": "辛口",
+  "tag.vegetarian": "ベジタリアン",
+  "tag.beef": "牛肉",
+  "tag.chicken": "鶏肉",
+  "tag.pork": "豚肉",
+  "tag.shrimp": "海老",
+  "tag.tempeh": "発酵大豆",
+  "allergen": "食物アレルギーをお持ちの方は、ご注文前にスタッフまでお知らせください。",
+  "addOns.heading": "おすすめトッピング",
+  "soldOut": "품절",
+  "idle.title": "아직 메뉴를 보고 계신가요?",
+  "idle.keepBrowsing": "네, 계속 둘러볼게요"
+}

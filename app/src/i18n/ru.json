@@ -1,1 +1,24 @@
-{}
+{
+  "filter.all": "Все",
+  "filter.recommended": "Рекомендуем",
+  "filter.spicy": "Острое",
+  "filter.vegetarian": "Вегетарианское",
+  "filter.fried-rice": "Жареный рис",
+  "filter.noodles": "Лапша",
+  "filter.chow-mein": "Чоу-мейн",
+  "filter.pad-thai": "Pad Thai",
+  "filter.stir-fry": "Блюда из вока",
+  "tag.recommended": "Рекомендуем",
+  "tag.spicy": "Острое",
+  "tag.vegetarian": "Вегетарианское",
+  "tag.beef": "Говядина",
+  "tag.chicken": "Курица",
+  "tag.pork": "Свинина",
+  "tag.shrimp": "Креветки",
+  "tag.tempeh": "Темпе",
+  "allergen": "При наличии пищевой аллергии, пожалуйста, сообщите об этом нашей команде до оформления заказа.",
+  "addOns.heading": "Рекомендуемые добавки",
+  "soldOut": "Распродано",
+  "idle.title": "Всё ещё выбираете?",
+  "idle.keepBrowsing": "Да, продолжить просмотр"
+}

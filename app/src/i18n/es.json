@@ -1,1 +1,24 @@
-{}
+{
+  "filter.all": "Todos",
+  "filter.recommended": "Recomendados",
+  "filter.spicy": "Picante",
+  "filter.vegetarian": "Vegetariano",
+  "filter.fried-rice": "Arroz frito",
+  "filter.noodles": "Fideos",
+  "filter.chow-mein": "Chow Mein",
+  "filter.pad-thai": "Pad Thai",
+  "filter.stir-fry": "Salteados",
+  "tag.recommended": "Recomendados",
+  "tag.spicy": "Picante",
+  "tag.vegetarian": "Vegetariano",
+  "tag.beef": "Carne de res",
+  "tag.chicken": "Pollo",
+  "tag.pork": "Cerdo",
+  "tag.shrimp": "Camarones",
+  "tag.tempeh": "Tempeh",
+  "allergen": "Si tiene alergias alimentarias, por favor avise a nuestro equipo antes de hacer su pedido.",
+  "addOns.heading": "Complementos recomendados",
+  "soldOut": "Agotado",
+  "idle.title": "¿Sigue viendo el menú?",
+  "idle.keepBrowsing": "Sí, seguir viendo"
+}

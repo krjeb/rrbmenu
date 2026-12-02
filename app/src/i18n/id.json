@@ -1,1 +1,24 @@
-{}
+{
+  "filter.all": "Semua",
+  "filter.recommended": "Rekomendasi",
+  "filter.spicy": "Pedas",
+  "filter.vegetarian": "Vegetarian",
+  "filter.fried-rice": "Nasi Goreng",
+  "filter.noodles": "Mi",
+  "filter.chow-mein": "Chow Mein",
+  "filter.pad-thai": "Pad Thai",
+  "filter.stir-fry": "Tumis",
+  "tag.recommended": "Rekomendasi",
+  "tag.spicy": "Pedas",
+  "tag.vegetarian": "Vegetarian",
+  "tag.chicken": "Ayam",
+  "tag.shrimp": "Udang",
+  "tag.tempeh": "Tempe",
+  "allergen": "Jika Anda memiliki alergi makanan, mohon informasikan kepada tim kami sebelum memesan.",
+  "addOns.heading": "Tambahan yang direkomendasikan",
+  "tag.beef": "Daging sapi",
+  "tag.pork": "Babi",
+  "soldOut": "Habis",
+  "idle.title": "Masih melihat menu?",
+  "idle.keepBrowsing": "Ya, lanjut melihat"
+}

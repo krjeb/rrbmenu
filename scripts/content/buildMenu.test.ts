@@ -137,7 +137,7 @@ describe('missing text', () => {
     const languages = TWO_LANGUAGES.map((l) => (l.code === 'fr' ? { ...l, released: true } : l))
     const { missingText } = build(content(), languages)
     expect(missingText).toContain('fr: dish "Dish A" name')
-    expect(missingText).toContain('fr: interface text "allergen" (app/src/i18n/fr.json)')
+    expect(missingText).toContain('fr: interface text "a11y.close" (app/src/i18n/fr.json)')
   })
 
   it('releases V2 to V5: DeepL is asked for the added languages, and without it the build fails', () => {
@@ -181,7 +181,7 @@ describe('deepl mode', () => {
       l.code === 'fr' ? { ...l, released: true, mode: 'deepl' as const } : l,
     )
     const result = build(content(), french, { translated: (r) => `FR ${r.source}` })
-    expect(result.menu.ui?.fr?.allergen).toMatch(/^FR If you have food allergies/)
+    expect(result.menu.ui?.fr?.['a11y.close']).toMatch(/^FR Close/)
     expect(result.menu.ui).not.toHaveProperty('id')
     expect(result.missingText).toEqual([])
   })

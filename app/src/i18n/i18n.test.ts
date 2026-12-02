@@ -15,12 +15,12 @@ describe('interface text', () => {
   )
 
   it('marks missing text visibly instead of falling back to English', () => {
-    expect(t('ko', 'allergen')).toBe('⟦ko: allergen⟧')
+    expect(t('ko', 'a11y.close')).toBe('⟦ko: a11y.close⟧')
   })
 
   it('uses baked DeepL text only where there is no manual text', () => {
-    setBakedUiStrings({ ko: { allergen: '알레르기' }, en: { soldOut: 'Gone' } })
-    expect(t('ko', 'allergen')).toBe('알레르기')
+    setBakedUiStrings({ ko: { 'a11y.close': '닫기' }, en: { soldOut: 'Gone' } })
+    expect(t('ko', 'a11y.close')).toBe('닫기')
     expect(t('en', 'soldOut')).toBe('Sold out')
   })
 })
