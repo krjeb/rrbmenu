@@ -92,7 +92,7 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
         />
       )}
       <TagIcons
-        className="absolute right-[14px] bottom-[10px] flex gap-[6px] [&_img]:size-[24px]"
+        className="absolute right-[14px] bottom-[10px] flex gap-[7px] [&_img]:size-[24px]"
         tags={dish.tags}
       />
     </div>
