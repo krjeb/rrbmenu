@@ -3,7 +3,7 @@ import type { LangCode } from "../config/languages";
 import { useFitText } from "../hooks/useFitText";
 import { t } from "../i18n";
 import { localize, type MenuDish } from "../menu/model";
-import { BanIcon } from "./icons";
+import { ArrowUpRightIcon, BanIcon } from "./icons";
 import { TagIcons } from "./TagIcons";
 
 interface Props {
@@ -84,8 +84,15 @@ export function DishCard({ dish, lang, soldOut, onOpen }: Props) {
           </span>
         </>
       )}
+      {!soldOut && (
+        <ArrowUpRightIcon
+          className="absolute top-[6px] right-[6px] size-[28px]"
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+      )}
       <TagIcons
-        className="absolute right-[14px] bottom-[10px] flex gap-[6px] [&_img]:size-[24px]"
+        className="absolute right-[14px] bottom-[10px] flex gap-[7px] [&_img]:size-[24px]"
         tags={dish.tags}
       />
     </div>

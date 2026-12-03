@@ -130,7 +130,7 @@ export function DishPopup({
           />
         )}
         <div className="absolute top-[164px] right-[120px] left-[83px]">
-          <div className="relative z-2 flex min-h-[36px] flex-wrap items-center gap-[8px]">
+          <div className="relative z-2 flex min-h-[36px] flex-wrap items-center gap-[10px]">
             {!isEnglish && (
               <p
                 className="mr-[8px] text-white t-h4 font-[family-name:var(--font-en,Inter),sans-serif]! uppercase text-stroke-3 drop-shadow-[3px_3px_0_var(--color-black)]"
@@ -142,10 +142,10 @@ export function DishPopup({
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex h-[36px] items-center gap-[6px] rounded-[100px] border-2 border-black bg-white pr-[12px] pl-[12px] pt-[4px] text-black text-[18px] font-semibold uppercase"
+                className="inline-flex h-[40px] items-center gap-[6px] rounded-[100px] border-2 border-black bg-white pr-[12px] pl-[12px] pt-[4px] text-black text-[19px] font-semibold uppercase"
               >
                 <img
-                  className="size-[18px] -mt-1"
+                  className="size-[22px] -mt-1"
                   src={TAG_ICONS[tag]}
                   alt=""
                 />
