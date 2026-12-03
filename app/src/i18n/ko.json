@@ -15,10 +15,10 @@
   "tag.chicken": "닭고기",
   "tag.pork": "돼지고기",
   "tag.shrimp": "새우",
-  "tag.tempeh": "발효 콩",
+  "tag.tempeh": "템페",
   "allergen": "음식 알레르기가 있으시면 주문 전에 직원에게 알려 주세요.",
   "addOns.heading": "추천 추가 옵션",
-  "soldOut": "売り切れ",
-  "idle.title": "まだメニューをご覧になっていますか？",
-  "idle.keepBrowsing": "はい、閲覧を続ける"
+  "soldOut": "품절",
+  "idle.title": "아직 메뉴를 보고 계신가요?",
+  "idle.keepBrowsing": "네, 계속 둘러볼게요"
 }

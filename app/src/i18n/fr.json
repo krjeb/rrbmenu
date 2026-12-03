@@ -8,7 +8,7 @@
   "filter.chow-mein": "Chow Mein",
   "filter.pad-thai": "Pad Thai",
   "filter.stir-fry": "Sautés au wok",
-  "tag.recommended": "Recommandés",
+  "tag.recommended": "Recommandé",
   "tag.spicy": "Épicé",
   "tag.vegetarian": "Végétarien",
   "tag.beef": "Bœuf",
@@ -20,5 +20,5 @@
   "addOns.heading": "Suppléments recommandés",
   "soldOut": "Épuisé",
   "idle.title": "Vous consultez encore la carte ?",
-  "idle.keepBrowsing": "Oui, continuer à consulter"
+  "idle.keepBrowsing": "Oui, continuer à consulter la carte"
 }
