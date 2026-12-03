@@ -14,11 +14,11 @@
   "tag.beef": "牛肉",
   "tag.chicken": "鶏肉",
   "tag.pork": "豚肉",
-  "tag.shrimp": "海老",
-  "tag.tempeh": "発酵大豆",
+  "tag.shrimp": "エビ",
+  "tag.tempeh": "テンペ",
   "allergen": "食物アレルギーをお持ちの方は、ご注文前にスタッフまでお知らせください。",
   "addOns.heading": "おすすめトッピング",
-  "soldOut": "품절",
-  "idle.title": "아직 메뉴를 보고 계신가요?",
-  "idle.keepBrowsing": "네, 계속 둘러볼게요"
+  "soldOut": "売り切れ",
+  "idle.title": "まだメニューをご覧になっていますか？",
+  "idle.keepBrowsing": "はい、メニューを見続ける"
 }
