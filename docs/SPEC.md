@@ -63,7 +63,7 @@ S1 and the language picker show only released languages, with no "coming soon" e
 ## 5. Customer experience
 
 ### S1: language picker
-- Shows the RRB logo and each language's endonym (native name).
+- Shows the RRB logo, the heading "Explore in Your Language" (always English) and each language's endonym (native name).
 - Picking a language is the first step. Nothing is preselected: all buttons start as orange rectangles. The yellow rounded style is the pressed state.
 - Shows "Last updated … ago" at the top-right: the time of the tablet's last sync.
 

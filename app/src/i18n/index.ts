@@ -16,6 +16,7 @@ export const UI_STRINGS: Partial<Record<LangCode, UiStrings>> = { en, id, zh, ko
 
 /** English-only text, by design: shown on S1 before a language is chosen, or kept in English everywhere. */
 export const FIXED_EN = {
+  chooseLanguage: 'Explore in Your Language',
   googleReviews: 'Rate us 5 stars on Google Reviews',
 } as const
 
