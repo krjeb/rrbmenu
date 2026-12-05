@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { RELEASED_LANGUAGES, type LangCode } from "../config/languages";
+import { FIXED_EN } from "../i18n";
 import { AnimatedLogo } from "./AnimatedLogo";
 
 interface Props {
@@ -16,7 +17,7 @@ export function LanguagePicker({ onPick, lastUpdated, picked }: Props) {
 
   return (
     <main
-      className="absolute inset-0 flex flex-col items-center pt-[232px]"
+      className="absolute inset-0 flex flex-col items-center pt-[169px]"
       lang="en"
     >
       {lastUpdated && (
@@ -27,8 +28,12 @@ export function LanguagePicker({ onPick, lastUpdated, picked }: Props) {
       )}
       {/* The logo file has transparent padding; at 328 px its artwork matches the 1366×1024 frame. */}
       <AnimatedLogo className="size-[328px]" />
+      {/* The negative margin sits the heading over the logo file's bottom padding. */}
+      <h1 className="relative -mt-[27px] whitespace-nowrap text-white t-h3 text-stroke-3.5 [filter:drop-shadow(0_2px_0_var(--color-black))] tracking-[0.5px]!">
+        {FIXED_EN.chooseLanguage}
+      </h1>
       {/* Four buttons per row, as designed for 8 languages: 4 × 200 px + 3 × 60 px. */}
-      <ul className="mt-[17px] flex max-w-[980px] flex-wrap justify-center gap-x-[60px] gap-y-[32px]">
+      <ul className="mt-[64px] flex max-w-[980px] flex-wrap justify-center gap-x-[60px] gap-y-[32px]">
         {RELEASED_LANGUAGES.map((l) => (
           <li key={l.code}>
             <button
