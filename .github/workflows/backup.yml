@@ -1,5 +1,5 @@
-# Weekly copy of the Sanity dataset (documents, drafts and photos). Staff are Sanity
-# Administrators and Sanity Free keeps no full history. Restoring: docs/DEPLOY.md.
+# Weekly copy of the Sanity dataset (documents, drafts and photos).
+# Sanity Free keeps no full history. Restoring: docs/DEPLOY.md.
 # The repository is public and any signed-in GitHub user can download artifacts, so the
 # export is encrypted (BACKUP_PASSPHRASE secret) before it is uploaded.
 name: Sanity backup
