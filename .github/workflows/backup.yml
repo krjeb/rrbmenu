@@ -1,5 +1,7 @@
 # Weekly copy of the Sanity dataset (documents, drafts and photos). Staff are Sanity
 # Administrators and Sanity Free keeps no full history. Restoring: docs/DEPLOY.md.
+# The repository is public and any signed-in GitHub user can download artifacts, so the
+# export is encrypted (BACKUP_PASSPHRASE secret) before it is uploaded.
 name: Sanity backup
 
 on:
@@ -33,10 +35,22 @@ jobs:
             exit 1
           fi
           npx --no sanity datasets export production "$RUNNER_TEMP/sanity-production.tar.gz"
+      - name: Encrypt the export
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::The BACKUP_PASSPHRASE repository secret is not set (docs/DEPLOY.md)."
+            exit 1
+          fi
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 --compress-algo none \
+            --output "$RUNNER_TEMP/sanity-production.tar.gz.gpg" "$RUNNER_TEMP/sanity-production.tar.gz"
+          rm "$RUNNER_TEMP/sanity-production.tar.gz"
       - uses: actions/upload-artifact@v7
         with:
           name: sanity-production-${{ github.run_id }}
-          path: ${{ runner.temp }}/sanity-production.tar.gz
+          path: ${{ runner.temp }}/sanity-production.tar.gz.gpg
           retention-days: 90
           compression-level: 0
           if-no-files-found: error
