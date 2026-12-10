@@ -94,10 +94,7 @@ Turn "Sold out today" back and undo the test change afterwards.
 In Cloudflare, **Workers & Pages → rrbmenu → Settings → Build → Variables and secrets** has the variable `LAUNCH_CHECKS` set to `1`. The build then also fails if any dish is marked as sample content, or has no photo or English description. While it fails, no newer menu change goes live. Fix the dish in the Studio and publish. Marking dishes sold out still works, because it doesn't build.
 
 ## Staff access
-Staff sign in to the Studio on the counter tablet with one shared staff account, so they don't use the owner's login. It is a project **Administrator** (the only free role that can edit), so it can also delete content, invite users and change settings.
-
-- Sign out after making changes. The tablet has other uses and stays unlocked. If the account or its password is saved on the tablet, signing out of the Studio alone may not stop someone signing back in.
-- The owner keeps a separate Administrator login and can remove the shared account at sanity.io/manage → project `t8samvw2`.
+Staff access is documented privately.
 
 ## Switch a language to DeepL
 Typed text always wins, so DeepL fills only empty text: Sanity translation fields and keys in `app/src/i18n/<lang>.json`. To use DeepL where text is already typed, empty it (for interface text, delete the key).
