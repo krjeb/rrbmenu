@@ -250,7 +250,7 @@ Sources: **R** = `../../Claude outputs/deepl-api-free-plan-report.md` (official 
 | Sanity Free | 20 seats; **only Administrator and Viewer roles** (Viewer is read-only); 2 public datasets; 10k documents; 250k API and 1M API CDN requests a month; 100 GB bandwidth; 2 GROQ webhooks; free Studio hosting; draft history 3 days, no complete history. At a limit the public API is blocked (HTTP 402), not billed. |
 | Cloudflare Workers Free | 3,000 build minutes a month; 1 concurrent build; 20-minute build limit; deploy hooks limited to 10 builds a minute per Worker and 100 per account; requests for static files are free and unlimited. |
 
-**Staff access decision:** staff use Sanity Studio through one shared staff account (changed 2026-12-01) with the **Administrator** role, the only Free role that can edit. Administrators can also delete content, invite users and change settings. Mitigations: weekly automatic backups (GitHub Actions `sanity dataset export`), a single "Sold out today" document for daily availability, a staff guide (made by the developer in Canva, outside the repository), and signing out after changes.
+Staff access is documented privately.
 
 ## 10. Offline, loading and errors
 
