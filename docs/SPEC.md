@@ -293,7 +293,6 @@ Keep the API key out of chat and out of the repository.
 
 ### Planning
 Resolved in the build plan (`docs/plans/BUILD-PLAN.md`): free-plan limits, backups, translation preview and caching, keeping the previous version live, availability delivery, and applying updates only on S1.
-- [ ] The tablet is unlocked, so a Chrome session left signed in to Sanity could expose editing to customers. Staff sign out after changes (staff guide).
 - [x] Fonts: Inter (EN, ID, RU, FR, ES), Noto Sans SC, KR and JP, all under the SIL Open Font License. Type scale in `app/src/styles/tokens.css`.
 - [x] PNG exports of S1 and the language menu are in `docs/design/`.
 - [ ] Review the Indonesian interface text. Since 2026-12-01 DeepL translates it from English (`app/src/i18n/id.json` is empty); see it with `npm run translate:preview -- --lang id`.

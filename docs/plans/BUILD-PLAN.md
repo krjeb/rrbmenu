@@ -3,7 +3,7 @@
 ## Context
 Rice Republic Bali's paper menu has no photos or descriptions, so customers depend on the cashier to explain dishes. We are building the tablet menu defined in `docs/SPEC.md`: an offline-capable, landscape PWA with a language picker (S1), filterable dish cards, a full-screen dish popup, sold-out handling and an idle reset. Content lives in a new Sanity project. V1 releases English and Indonesian, with Indonesian entered manually first and DeepL added later. The `rrb-mlm` folder has no app code yet (only `docs/`, an empty `.gitignore`, an empty `assets/`, an empty `before-deepl-integration.md`, a copy of the DeepL report and `.claude/settings.local.json`) and is not a Git repository.
 
-**Decisions made in planning:** Vite + React (TypeScript). Staff use Sanity Studio as **Administrators**, because Sanity Free has only Administrator and Viewer roles.
+**Decisions made in planning:** Vite + React (TypeScript). Staff edit content through Sanity Studio.
 
 ## Free-plan limits that shape the design (official pages; Sanity checked 2026-11-25, Cloudflare 2026-11-26)
 - **Sanity Free:** 20 seats; only Administrator and Viewer roles; 2 public datasets; 10k documents; 250k API and 1M API CDN requests a month; 100 GB bandwidth; 2 GROQ webhooks; free Studio hosting on `*.sanity.studio`; draft history 3 days, no complete history. At a limit, the public API is **blocked** (HTTP 402) rather than billed. A browser app reading the dataset needs its origin added under CORS; build-time fetches don't.
@@ -63,7 +63,7 @@ Cloudflare deploy hook ─> build: fetch content → resolve translations → do
 
 **M7. DeepL (after your API key tests in SPEC section 12).** DeepL client using `api-free` or `api` (from your test); glossary sync; `context` and protected terms (`translate="no"`); cache in Sanity; `npm run translate:preview -- --lang id` writes a review file for Gemini without publishing. Switch a language to `deepl` mode when you're satisfied (steps in `docs/DEPLOY.md`; it needs a Sanity write token for the cache).
 
-**M8. Launch.** Turn on `LAUNCH_CHECKS`; check the counter tablet setup (Redmi Pad 10.61) in the Android Studio emulator; set up a shared staff Administrator account. The developer makes the staff guide outside the repository, in Canva. (Changed 2026-12-01: the plan had staff Administrator accounts and a staff guide written as part of this repository's work. Done that day: launch checks on, emulator test passed, shared account added. Steps: `docs/DEPLOY.md`.)
+**M8. Launch.** Turn on `LAUNCH_CHECKS`; check the counter tablet setup (Redmi Pad 10.61) in the Android Studio emulator. The developer makes the staff guide outside the repository, in Canva. (Changed 2026-12-01: the plan had staff Administrator accounts and a staff guide written as part of this repository's work. Done that day: launch checks on, emulator test passed. Steps: `docs/DEPLOY.md`.)
 
 ## Verification
 - **Vitest:** ordering (food type, then group order, sold-out last); filter counts include sold-out; navigation loops and skips sold-out; idle machine with fake timers (touch resets, popup touches don't, 8-second reset clears state); translation rule and missing-text check; availability applied only on S1.
@@ -72,7 +72,6 @@ Cloudflare deploy hook ─> build: fetch content → resolve translations → do
 - **Devices:** Tab S7 FE via USB (`adb reverse tcp:5173 tcp:5173`, `chrome://inspect`), Android Studio emulator, then the counter tablet. Check install, landscape, screen awake, offline mode (airplane mode) and a sold-out change appearing on S1.
 
 ## Risks and open items
-- **Staff are Administrators,** through one shared account on the counter tablet, and could delete content or change settings. Mitigations: weekly backups, the staff guide and signing out after changes.
 - **Manual translations can go stale** when the English changes. The Studio field help reminds editors to update them.
 - **Figma MCP quota** is low, so I'll work from PNG exports and ask for more when needed.
 - **Text fitting**, the **sidebar height on 16:10** and **popup readability** are confirmed through live tests.
