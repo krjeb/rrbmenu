@@ -5,7 +5,7 @@
 - **Rebuilds:** a push to `main`, or publishing menu content in the Studio (Sanity webhook → Cloudflare deploy hook). Marking dishes sold out does not rebuild.
 - **A failed build isn't deployed,** so the previous version stays live. Read the reason in the build log (**Workers & Pages → rrbmenu**).
 - **Branch builds:** Cloudflare also builds other branches and runs `npx wrangler preview` (open beta), which needs the `previews` block in `wrangler.jsonc`. A preview is a separate copy of the site. Its sold-out list doesn't load, because its address isn't a CORS origin.
-- **Backups:** `.github/workflows/backup.yml`, weekly, kept 90 days.
+- **Backups:** `.github/workflows/backup.yml`, weekly, kept 90 days, encrypted (the repository is public, so anyone signed in to GitHub can download artifacts).
 - **Build variables:** `LAUNCH_CHECKS=1` (on since 2026-12-01; see "Launch checks"). A language in `deepl` mode (every language except English) also uses the secrets in "Switch a language to DeepL". The Sanity project ID and dataset are public (`studio/project.ts`). Cloudflare sets `WORKERS_CI=1`, which blocks `--allow-missing`.
 
 Vercel was the first choice, but its account verification couldn't be completed (2026-11-26).
@@ -72,9 +72,10 @@ The Free plan includes 3,000 build minutes a month, one build at a time. A deplo
 ### 5. Turn on backups
 1. sanity.io/manage → **API → Tokens → Add API token**. Name `GitHub backup`, permission **Viewer**.
 2. In your own terminal: `gh secret set SANITY_AUTH_TOKEN --repo krjeb/rrbmenu`, then paste the token at the prompt. Don't paste it in chat.
-3. After the workflow is on `main`, run it once: `gh workflow run backup.yml`, then `gh run watch`.
+3. Choose a long random passphrase and save it in your password manager first. GitHub can't show a secret again, and without the passphrase the backups can't be read. Then run `gh secret set BACKUP_PASSPHRASE --repo krjeb/rrbmenu` in your own terminal and paste it at the prompt. Don't paste it in chat.
+4. After the workflow is on `main`, run it once: `gh workflow run backup.yml`, then `gh run watch`.
 
-One backup was about 29 MB on 2026-11-26, so 13 weekly copies take about 380 MB. GitHub Free includes 500 MB of artifact storage for private repositories. Replaced photos can make backups grow. If storage runs short, lower `retention-days`.
+One backup was about 29 MB on 2026-11-26, so 13 weekly copies take about 380 MB. GitHub Free includes 500 MB of artifact storage for private repositories; on a public repository artifacts don't count against it. Replaced photos can make backups grow. If storage runs short, lower `retention-days`.
 
 GitHub emails you if a scheduled run fails.
 
@@ -115,7 +116,13 @@ If the allowance runs out, the build fails and the previous version stays live. 
 After `npm run build`, `npx wrangler dev` serves `app/dist` the way Cloudflare does, without an account (http://localhost:8787). `npx wrangler deploy --dry-run` checks the config and uploads nothing. The sold-out list doesn't load locally, because port 8787 isn't a CORS origin. After stopping `wrangler dev`, check that the port has closed: its child processes can keep running.
 
 ## Restoring from a backup
-Download the artifact from the workflow run (**Actions → Sanity backup**) and unzip it to get `sanity-production.tar.gz`. From `studio/`:
+Download the artifact from the workflow run (**Actions → Sanity backup**) and unzip it to get `sanity-production.tar.gz.gpg`. Decrypt it with the `BACKUP_PASSPHRASE` from your password manager (gpg asks for it):
+
+```sh
+gpg --output sanity-production.tar.gz --decrypt sanity-production.tar.gz.gpg
+```
+
+Then, from `studio/`:
 
 ```sh
 npx sanity datasets import <path>/sanity-production.tar.gz --dataset production --missing
